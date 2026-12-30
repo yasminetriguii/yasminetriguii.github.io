@@ -1,9 +1,14 @@
 <header class="topbar">
-  <a class="mark" href="/">Yasmine Trigui</a>
+  <a class="mark" href="/"{% if page.home %} aria-current="page"{% endif %}>Yasmine Trigui</a>
   <nav aria-label="Site">
-    <a href="/#work">Projects</a>
-    <a href="/#experience">Experience</a>
-    <a href="/resume/"{% if page.url == "/resume/" %} aria-current="page"{% endif %}>Résumé</a>
-    <a href="/#contact">Contact</a>
+    {% for link in site.data.nav %}<a href="{{ link.url }}"{% if page.url == link.url %} aria-current="page"{% endif %}>{{ link.name }}</a>
+    {% endfor %}
   </nav>
+  <details class="menu">
+    <summary>Menu</summary>
+    <nav aria-label="Site menu">
+      {% for link in site.data.nav %}<a href="{{ link.url }}">{{ link.name }}</a>
+      {% endfor %}
+    </nav>
+  </details>
 </header>
