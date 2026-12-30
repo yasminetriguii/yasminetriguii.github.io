@@ -1,104 +1,19 @@
-# Positions are percentages of the axis, which runs from January 2024 to April 2030.
+# The trajectory figure. from and to are percentages of an axis that runs from January 2024 to April 2030.
+# The incoming position has no published dates, so its bar only shows that it comes next.
 years:
-- label: '2024'
-  at: 0.0
-- label: '2025'
-  at: 15.79
-- label: '2026'
-  at: 31.58
-- label: '2027'
-  at: 47.37
-- label: '2028'
-  at: 63.16
-- label: '2029'
-  at: 78.95
-- label: '2030'
-  at: 94.74
+  - { label: "2024", at: 0.0 }
+  - { label: "2025", at: 15.79 }
+  - { label: "2026", at: 31.58 }
+  - { label: "2027", at: 47.37 }
+  - { label: "2028", at: 63.16 }
+  - { label: "2029", at: 78.95 }
+  - { label: "2030", at: 94.74 }
 items:
-- kind: work
-  what: Data Scientist, Public Health Agency of Canada
-  when: December 2026
-  from: 46.05
-  to: 47.37
-  open: true
-  detail: |
-    Financial Modernization and Data Analytics team. I worked on an assessment of where artificial intelligence could help financial operations, built in R. It began as a business case presented to the director and grew into a full project.
-- kind: work
-  what: Data Engineer, Public Health Agency of Canada
-  when: July to November 2026
-  from: 39.47
-  to: 46.05
-  open: true
-  detail: |
-    Data Analytics and Modelling team.
-
-    - Built and optimized Microsoft Fabric pipelines for financial data, behind Power BI reports with more than 500 users and 2,500 views a month.
-    - Developed an unsupervised pipeline in PySpark and scikit-learn, using K-Means and Isolation Forest, to flag unusual spending patterns for review.
-    - Turned an approval process that ran on email into a Power Apps tracker, and presented it to more than 150 senior stakeholders. Twenty-one federal organizations expressed interest.
-    - Ran the full accessibility testing for an internal application, logging each defect in Jira and following it to closure.
-- kind: study
-  what: Honours Mathematics and Honours Computer Science (Data Science), University of Ottawa
-  when: September 2025 to April 2030
-  from: 26.32
-  to: 100
-  open: false
-  detail: |
-    Two honours degrees taken together. Courses so far include linear algebra, calculus, discrete mathematics, data structures and algorithms, digital systems, computer architecture and technical report writing.
-- kind: research
-  what: Synthetic health data, TELUS and Vector Institute
-  when: May to September 2026
-  from: 36.84
-  to: 43.42
-  open: false
-  detail: |
-    Undergraduate research assistant with Dr. Colin Bellinger. The project asks whether generated clinical records keep their analytical value while protecting patients, using train-on-synthetic, test-on-real evaluation and privacy attacks such as membership inference.
-- kind: research
-  what: Risk in digital assets, independent research
-  when: November 2024 to May 2026
-  from: 13.16
-  to: 38.16
-  open: false
-  detail: |
-    Compared five digital assets with Canada’s proof-of-funds requirements across more than seven kinds of risk. Used GARCH volatility models on over ten years of prices. Dr. David Moffette of the University of Ottawa gave advisory input.
-- kind: build
-  what: Hackathon prototypes
-  when: November 2026 onward
-  from: 44.74
-  to: 47.37
-  open: false
-  detail: |
-    **Groundwork**, for the IBM AI Builders Challenge, turns customer feedback into product specifications whose code references are checked against the real codebase. It is a team entry in React, TypeScript and Node.js.
-
-    **ClaimWeave**, for LaunchPad Hacks, links synthetic evidence of income, residency and enrolment to the rules of three fictional benefit programs. Both are still in development.
-- kind: lead
-  what: President, Medical Technology Society
-  when: 2026 to 2027
-  from: 42.11
-  to: 57.89
-  open: false
-  detail: |
-    Leading the executive team of the University of Ottawa’s student society for medicine and technology. There is more under [Community](#community).
-- kind: lead
-  what: Instructor, Engineering Outreach, University of Ottawa
-  when: May to July 2026
-  from: 36.84
-  to: 40.79
-  open: false
-  detail: |
-    Hands-on engineering and technology sessions for young people, including IBM Cyber Range activities. The programs welcomed 3,349 young people in total.
-- kind: lead
-  what: Youth program support, Children’s Village of Ottawa-Carleton
-  when: July to August 2025
-  from: 23.68
-  to: 26.32
-  open: false
-  detail: |
-    Summer camps for young people from low-income families, including the Transitions camp.
-- kind: lead early
-  what: Technovation Girls, competitor then mentor
-  when: 2019 to 2026
-  from: 0
-  to: 44.74
-  open: false
-  detail: |
-    Three seasons as a competitor, then a mentor. The 2026 team reached the global semifinals.
+  - { kind: next, what: "Skyworks Solutions", when: "Incoming", id: skyworks, from: 47.37, to: 59.21 }
+  - { kind: work, what: "Public Health Agency of Canada", when: "July to December 2026", id: phac, from: 39.47, to: 47.37 }
+  - { kind: study, what: "University of Ottawa, two honours degrees", when: "2025 to 2030", id: education, from: 26.32, to: 100 }
+  - { kind: research, what: "TELUS and Vector Institute", when: "May to September 2026", id: vector, from: 36.84, to: 43.42 }
+  - { kind: research, what: "Digital asset risk research", when: "2024 to 2026", id: assets, from: 13.16, to: 38.16 }
+  - { kind: lead, what: "Medical Technology Society", when: "2026 to 2027", id: medtech, from: 42.11, to: 57.89 }
+  - { kind: lead, what: "Engineering Outreach", when: "May to July 2026", id: outreach, from: 36.84, to: 40.79 }
+  - { kind: lead early, what: "Technovation Girls", when: "2019 to 2026", id: technovation, from: 0, to: 44.74 }

@@ -48,6 +48,9 @@
   - term: Microsoft Fabric
     refs:
     - phac
+  - term: MLflow
+    refs:
+    - phac
   - term: Model calibration
     refs:
     - prog
@@ -61,6 +64,9 @@
     refs:
     - phac
     - prog
+  - term: Retrieval-augmented generation
+    refs:
+    - phac
   - term: SPSS
     refs:
     - prog
@@ -90,6 +96,9 @@
   - term: Queueing theory
     refs:
     - sep
+  - term: Simulated annealing
+    refs:
+    - hall
   - term: Survival analysis
     refs:
     - prog
@@ -123,6 +132,9 @@
   - term: Power Apps
     refs:
     - phac
+  - term: React and Node.js
+    refs:
+    - hack
   - term: SOLIDWORKS
     refs:
     - plate

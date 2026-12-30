@@ -138,7 +138,7 @@ export default function () {
   document.querySelector("[data-act=all]")?.addEventListener("click", e => {
     openers.forEach(o => o(null, true));
     const note = document.createElement("span");
-    note.textContent = "All results are showing."; note.setAttribute("role", "status"); note.tabIndex = -1;
+    note.textContent = "Every answer is showing."; note.setAttribute("role", "status"); note.tabIndex = -1;
     e.target.replaceWith(note); note.focus({ preventScroll: true });
   });
 }

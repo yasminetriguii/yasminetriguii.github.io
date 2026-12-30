@@ -1,0 +1,8 @@
+{% assign p = site.work | where: "key", include.key | first %}<header class="p-head">
+      <h3><a href="{{ p.url }}">{{ p.title }}</a></h3>
+      <div>
+        <p class="key">{{ p.finding }}{% if include.key == "zoned-cold-plate" %} In progress.{% endif %}</p>
+        <p>{{ p.significance }}</p>
+        <p class="links"><a href="{{ p.url }}">Case study</a>{% if p.report %} <a href="{{ p.report }}">Report</a>{% endif %} <a href="{{ p.repo }}">Code</a>{% if p.live %} <a href="{{ p.live }}">Live application</a>{% endif %}</p>
+      </div>
+    </header>
