@@ -3,5 +3,5 @@
 .run path{stroke-width:6}.lost path{stroke:#f4a85e}.lost circle{fill:#f4a85e}
 .rounded{stroke:#f4a85e;stroke-width:9}.exact{stroke-width:4}.axis,.tick{stroke-width:2}.diag{stroke-dasharray:3 6;opacity:.6}
 .model circle{fill:#f4a85e}.model path{stroke:#f4a85e;stroke-width:5}.doctor circle{fill:#edf6ee}.doctor path{stroke-width:5}
-.wall{fill:none;stroke:#edf6ee;stroke-width:3}.column{fill:#f4a85e}.cables path{stroke-width:1;opacity:.55}
+.wall{fill:none}.column{fill:#f4a85e}.cables path{stroke-width:1;opacity:.55}
 .racks rect{stroke:#edf6ee;stroke-width:1.4}.u1{fill:#8fb4d3}.u2{fill:#fff}.u3{fill:#f0c98a}.u4{fill:#5f86a8}.net{fill:#edf6ee}</style><rect width="600" height="600" fill="#2c5a4c"/><rect x="2" y="457.4" width="140.6" height="140.6" fill="none" stroke="#edf6ee" stroke-width="3" stroke-dasharray="8 6"/><rect y="487.6" width="112.4" height="112.4" fill="#f4a85e"/></svg>

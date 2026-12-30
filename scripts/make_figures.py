@@ -37,7 +37,7 @@ PLATE_STYLE = """path{fill:none;stroke:INK;stroke-width:1.6}text{display:none}
 .run path{stroke-width:6}.lost path{stroke:HOT}.lost circle{fill:HOT}
 .rounded{stroke:HOT;stroke-width:9}.exact{stroke-width:4}.axis,.tick{stroke-width:2}.diag{stroke-dasharray:3 6;opacity:.6}
 .model circle{fill:HOT}.model path{stroke:HOT;stroke-width:5}.doctor circle{fill:INK}.doctor path{stroke-width:5}
-.wall{fill:none;stroke:INK;stroke-width:3}.column{fill:HOT}.cables path{stroke-width:1;opacity:.55}
+.wall{fill:none}.column{fill:HOT}.cables path{stroke-width:1;opacity:.55}
 .racks rect{stroke:INK;stroke-width:1.4}.u1{fill:#8fb4d3}.u2{fill:#fff}.u3{fill:#f0c98a}.u4{fill:#5f86a8}.net{fill:INK}"""
 
 
