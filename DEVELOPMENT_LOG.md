@@ -77,3 +77,26 @@ In the Codespace, 111 checks passed and 9 were skipped because they apply to one
 | Limited-angle CT | 99 | 100 | 100 | 100 |
 | Separatrix | 100 | 100 | 100 | 100 |
 | Résumé | 100 | 100 | 100 | 100 |
+
+## 7. A new look and a rewrite
+
+The off-white pages and book typeface of the redesign read like a textbook, and much of the writing was résumé facts in sentence form. Both were replaced, on the `publication` branch.
+
+| Decision | Reason |
+|---|---|
+| White page, near-black ink, and a separate field of colour for each project | Contrast and variety, with each colour tied to its subject: black for X-ray images, copper for the cold plate |
+| Headlines in Schibsted Grotesk, reading text in Source Serif 4 | A news typeface over a screen serif is closer to a current publication than to a journal |
+| Seven covers on the front page | They replace the contents list and its hover preview |
+| Case studies written as articles with their own headings | The reasoning is easier to follow than under fixed labels such as Approach and Validation |
+| Opening paragraph about the work, with qualifications further down | The first screen should give a reason to keep reading |
+
+Figures no longer hold any colours of their own. They read them from the field they stand on, so the same chart works on the home page and at the top of an article.
+
+Problems found:
+
+- Tabular numerals in Schibsted Grotesk left wide gaps around commas and decimal points. They were switched off.
+- The degree sign broke on one preview image, because the card had no character set.
+- Two articles have fewer headings than the test expected. The test now asks for at least five.
+- The outline of the room was cut off at the foot of one cover, so the cover version leaves it out.
+
+In the Codespace, 113 checks passed and 7 were skipped because they apply to one screen size only. Lighthouse, mobile settings, gave performance scores of 98 for the home page, 99 for the CT article, and 100 for Separatrix and the résumé. Accessibility, best practices and SEO were 100 on all four.
