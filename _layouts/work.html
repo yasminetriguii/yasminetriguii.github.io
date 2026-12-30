@@ -3,24 +3,16 @@ layout: default
 ---
 {% include topbar.html %}
 <main id="main" class="case">
-  <header class="case-head field f-{{ page.field }}" style="view-transition-name:{{ page.key }}">
+  <header class="case-head">
     <h1>{{ page.title }}</h1>
     <p class="standfirst">{{ page.lead }}</p>
-    <p class="byline"><b>{{ page.name }}.</b> {{ page.tools }}.</p>
-    <p class="links"><a href="{{ page.repo }}">Code</a>{% if page.report %} <a href="{{ page.report }}">Report (PDF)</a>{% endif %}{% if page.live %} <a href="{{ page.live }}">Live application</a>{% endif %}</p>
-    <figure class="case-fig">
-      {% case page.figure %}
-      {% when "surges" %}{% include figures/surges.svg %}
-      {% when "ones" %}{% include figures/ones.svg %}
-      {% when "hall" %}{% include hall-toggle.html %}
-      {% when "calibration" %}{% include figures/calibration.svg %}
-      {% when "archive" %}{% include archive.html %}
-      {% when "ct" %}{% include ct-trio.html %}
-      {% when "plate" %}{% include plate.html %}
-      {% endcase %}
-      <figcaption>{{ page.caption }}</figcaption>
-    </figure>
+    <dl class="card">
+      <div><dt>Result</dt><dd>{{ page.finding }}</dd></div>
+      <div><dt>Made with</dt><dd>{{ page.tools }}</dd></div>
+      <div><dt>Read or run</dt><dd class="links"><a href="{{ page.repo }}">Code</a>{% if page.report %} <a href="{{ page.report }}">Report (PDF)</a>{% endif %}{% if page.live %} <a href="{{ page.live }}">Live application</a>{% endif %}</dd></div>
+    </dl>
   </header>
+  {% include try/{{ page.key }}.html %}
   <div class="prose">
 {{ content }}
 <h2 id="evidence">Evidence</h2>
@@ -30,6 +22,6 @@ layout: default
 {% assign e = site.residuals | where_exp: "x", "x.url contains page.essay" | first %}{% if e %}<div class="also"><p>There is a longer essay about this in Residuals.</p><p><a href="{{ e.url }}"><b>{{ e.title }}</b></a></p></div>{% endif %}
   </div>
   {% assign items = site.work | sort: "order" %}{% assign next = items[page.order] | default: items[0] %}
-  <p class="next field f-{{ next.field }}"><a href="{{ next.url }}"><span>Next</span> <b>{{ next.title }}</b> {{ next.finding }}</a></p>
+  <p class="next"><a href="{{ next.url }}"><span>Next project</span> <b>{{ next.title }}</b> {{ next.finding }}</a></p>
 </main>
 {% include contact.html %}

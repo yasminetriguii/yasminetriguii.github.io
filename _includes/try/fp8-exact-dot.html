@@ -1,0 +1,12 @@
+<section class="q q-ones field f-pale" id="try" data-q="entry" data-answer="1024">
+<h2>Add the number one 4,096 times, rounding the total to 8 significant bits as you go. What do you get?</h2>
+<div class="ask">
+  <p>AI chips do sums like this billions of times a second. This one adds four ones at each step.</p>
+  <div class="guess"><label for="g-ones">Your guess</label><input id="g-ones" type="text" inputmode="numeric" autocomplete="off" size="6" placeholder="4096"></div>
+  <div class="result">
+    <p class="finding">1,024.</p>
+    <p>Once the total reaches 1,024, the next number the format can hold is 1,032. Adding four lands exactly halfway, rounds back down, and the sum stays there for the remaining three thousand additions.</p>
+  </div>
+</div>
+<figure>{% include figures/ones.svg %}<figcaption>{{ page.caption }}</figcaption></figure>
+</section>

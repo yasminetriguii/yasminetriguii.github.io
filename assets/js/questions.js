@@ -58,7 +58,6 @@ function hall(root) {
 
 export default function () {
   const halls = new Map([...document.querySelectorAll("[data-hall]")].map(el => [el, hall(el)]));
-  const openers = [];
 
   document.querySelectorAll("[data-plate]").forEach(p => p.querySelector(".toggle").addEventListener("click", e => {
     const s = e.target.dataset.state;
@@ -110,14 +109,14 @@ export default function () {
       const text = guess.querySelector("input[type=text]")?.value.replace(/[\s,]/g, "");
       return text && /^\d+$/.test(text) ? +text : null;
     }
-    function open(answered, instant) {
+    function open(answered) {
       yours.textContent = answered ?? "";
       if (!answered) q.querySelector(".guess-line")?.remove();
       if (q.classList.contains("open")) return;
       q.classList.add("open");
       result.hidden = false;
       acts.hidden = true; guess.hidden = true;
-      if (go) go("d", instant || still.matches);
+      if (go) go("d", still.matches);
       archive?.style.setProperty("--k", 28.5);
     }
     check.addEventListener("click", () => {
@@ -132,13 +131,5 @@ export default function () {
     });
     show.addEventListener("click", () => { open(); result.tabIndex = -1; result.focus({ preventScroll: true }); });
     guess.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); check.click(); } });
-    openers.push(open);
-  });
-
-  document.querySelector("[data-act=all]")?.addEventListener("click", e => {
-    openers.forEach(o => o(null, true));
-    const note = document.createElement("span");
-    note.textContent = "Every answer is showing."; note.setAttribute("role", "status"); note.tabIndex = -1;
-    e.target.replaceWith(note); note.focus({ preventScroll: true });
   });
 }
