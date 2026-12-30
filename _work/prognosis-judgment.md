@@ -1,11 +1,12 @@
 ---
 key: "prognosis-judgment"
-title: "Physician and model prognosis"
+title: "What a doctor knows that a model does not"
+name: "Physician and model prognosis"
 order: 4
 description: "A survival analysis comparing physicians with a physiology-based model at predicting six-month outcomes in 7,472 patients."
-lead: "If a doctor and a statistical model both estimate a patient’s chances, does the model tell the doctor anything new?"
-finding: "Showed that doctors and a model hold different information. Combined, their AUC rises to 0.826."
-significance: "Clinical models are usually judged alone, as if no doctor were in the room. This study asks what a model adds for someone who has already examined the patient, across 7,472 seriously ill adults whose outcomes are known."
+lead: "On paper, physicians and a statistical model were equally good at predicting who would survive six months. They were right about different patients."
+finding: "Equally accurate apart, better together. Combining the two raised the AUC from about 0.79 to 0.826."
+significance: "Clinical models are usually judged alone, as though no physician had already seen the patient. The SUPPORT study makes a fairer comparison possible, because it recorded a doctor’s estimate and a model’s estimate for the same person on the same day. Working with 7,472 seriously ill adults, I asked what each source still adds once the other is known."
 tools: "IBM SPSS Statistics, Python, scikit-learn, statsmodels"
 repo: "https://github.com/yasminetriguii/prognosis-judgment-spss"
 figure: "calibration"
@@ -20,35 +21,21 @@ evidence:
   - {name: "Development log", url: "https://github.com/yasminetriguii/prognosis-judgment-spss/blob/main/DEVELOPMENT_LOG.md"}
 ---
 
-## Problem
+A decision-support tool is normally judged by its own accuracy, but nobody on a ward uses it that way. A physician has already examined the patient by the time the number appears. What matters is whether the model adds anything to that judgment, and which of the two deserves more weight when they disagree.
 
-A decision-support tool is normally judged by its own accuracy. On a ward the useful question is a different one. Does the model add anything to what the clinician already knows, and which should be trusted when they disagree?
+The SUPPORT study is one of very few public datasets that can answer this. It recorded a doctor’s estimate and a model’s estimate for the same patients on the same day, then followed every patient. I worked with the 7,472 adults who had both, of whom 3,468 died within six months, and wrote down the questions and the analysis plan before running any model.
 
-The SUPPORT study recorded a doctor’s estimate and a model’s estimate for the same patients on the same day, then followed every patient. That makes it one of very few public datasets that can answer this.
+## Three things that get called accuracy
 
-## Approach
-
-The cohort is 7,472 seriously ill adults in hospital, of whom 3,468 died within six months. The questions and the analysis plan were written before any model was run.
-
-The analysis separates three things that are often merged into “accuracy”. Discrimination is whether higher-risk patients are ranked above lower-risk ones. Calibration is whether a stated 80% means 80%. Added information is whether one estimate still helps once the other is known.
-
-## Mathematics
+Discrimination asks whether higher-risk patients are ranked above lower-risk ones. Calibration asks whether a stated 80% turns out to mean 80%. Added information asks whether one estimate still helps once the other is known. A tool can do well on the first and badly on the second, and the third is the one that decides whether it is worth having, so the analysis keeps them apart.
 
 Discrimination is compared with a paired ROC analysis, which accounts for both estimates coming from the same patients. Calibration is measured by a slope β:
 
 {% include math/prognosis-calibration.html %}
 
-A slope of 1 is ideal, and a slope below 1 means the estimates are too extreme. Added information is tested with nested Cox proportional hazards models, entered in both orders. Adding the physician to the model gives a likelihood ratio χ² of 982, and adding the model to the physician gives 822, each with one degree of freedom. Each source matters after the other.
+A slope of 1 is ideal, and anything below it means the estimates are too extreme. Added information is tested with nested Cox proportional hazards models, entered in both orders. Adding the physician to the model gives a likelihood ratio χ² of 982, and adding the model to the physician gives 822, each with one degree of freedom. Whichever source comes first, the other still contributes.
 
-## Implementation
-
-Eight stages of SPSS syntax run end to end in about two minutes. The first downloads the data and verifies its checksum, and later stages cover ROC and calibration, survival models, logistic models, the drivers of disagreement and agreement statistics.
-
-## Validation
-
-A separate Python script derives 20 headline estimates again with scikit-learn, statsmodels and SciPy, and all 20 match SPSS within rounding. Diagnostics include proportional-hazards tests, influence analysis with refitting and two alternative versions of the disagreement model.
-
-## Results
+## What the two sources know
 
 | Question | Finding |
 |---|---|
@@ -57,14 +44,18 @@ A separate Python script derives 20 headline estimates again with scikit-learn, 
 | Who is better calibrated? | The model, with a slope of 0.94 against 0.62 |
 | Who is right when they differ by 20 points or more? | Neither. The truth lies between them |
 
-The practical reading is that a tool should show both estimates and treat a large disagreement as a reason to talk. After adjusting for illness, physicians were also about 2.3 points more pessimistic for Black patients. The effect is small, but a system trained on clinical judgment would inherit it.
+I read this as an argument against showing a clinician a single blended score. The disagreement is itself informative, so a useful tool would display both estimates and treat a large gap as a reason to talk about the patient.
 
-## What went wrong
+One result deserves more attention than its size suggests. After adjusting for illness, physicians were about 2.3 points more pessimistic for Black patients. A system trained to imitate clinical judgment would inherit that, and nothing in its accuracy figures would give it away.
 
-Three analyses produced no output and no error. In SPSS a comment runs until a line that ends in a period, and those comments ended in question marks, so the next command was swallowed as part of the comment.
+## Checking the software
 
-A common rule for finding influential patients also flagged 39.8% of them. It belongs to linear regression and does not carry over to logistic models. The replacement flags 4.3%, and removing those patients leaves the conclusions unchanged.
+Eight stages of SPSS syntax run end to end in about two minutes, beginning with a download whose checksum is verified. A separate Python script then derives 20 headline estimates again with scikit-learn, statsmodels and SciPy. All 20 match within rounding.
 
-## Limits
+The checks earned their keep. Three analyses had produced no output and no error, which is easy to miss in a long run. In SPSS a comment continues until a line that ends in a period. Mine ended in question marks, so the next command had been swallowed as part of the comment.
 
-The data are from 1989 to 1994 and this is not clinical guidance. The model was developed on part of the same cohort, which may favour it. Equal discrimination and the gain from combining replicate the original study. The calibration, disagreement and agreement analyses extend it.
+The other mistake was statistical. A common rule for finding influential patients flagged 39.8% of them, and a group that large cannot be exceptional. The rule belongs to linear regression and does not carry over to logistic models. Its replacement flags 4.3%, and removing those patients leaves the conclusions where they were.
+
+## How far this goes
+
+The data are from 1989 to 1994, and none of this is clinical guidance. The model was developed on part of the same cohort, which may favour it. Equal discrimination and the gain from combining replicate the original study, while the calibration, disagreement and agreement analyses extend it.

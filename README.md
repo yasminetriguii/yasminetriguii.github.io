@@ -2,7 +2,7 @@
 
 Source of [yasminetriguii.github.io](https://yasminetriguii.github.io), the portfolio of Yasmine Trigui.
 
-The site presents professional experience, research and seven technical projects. Each project states its result, then gives the visitor something to try. The figures are drawn from the data in each project's repository.
+The site is written as a small publication. The front page opens with a short essay and seven covers, one for each technical project, and every project states its result before giving the visitor something to try. The figures are drawn from the data in each project's repository.
 
 ## How it is built
 
@@ -21,7 +21,6 @@ Every push to `main` runs the [workflow](.github/workflows/site.yml): build, tes
 | `_includes/figures/` | Generated SVG figures |
 | `_includes/math/`, `data/equations.json` | Equations as MathML, and their LaTeX source |
 | `assets/js/phase.js` | Queueing model behind the Separatrix figure |
-| `assets/js/contents.js` | Figures shown by the contents list on the first screen |
 | `assets/js/questions.js` | Guesses, results and figure controls |
 | `assets/js/nav.js` | Top bar, menu and current section |
 | `scripts/make_figures.py`, `data/` | Figure generator and its input data |
@@ -51,6 +50,10 @@ All of these can be done in GitHub's web editor.
 - **Refresh the social previews:** run `npm run build && npm run share`.
 - **Update the résumé:** edit `resume/index.html`, then run `npm run build && npm run resume` in a Codespace to print the PDF again.
 
+## Colour
+
+The page is white. Each project has its own field of colour, defined once in `assets/css/site.css` under "Fields" and used by its cover, its figures and its article. The covers are standalone SVG files, so `scripts/make_figures.py` repeats those colours.
+
 ## Figures
 
 ```
@@ -71,4 +74,4 @@ Every interaction works from the keyboard, results are readable without JavaScri
 
 ## Licences
 
-Code is under the MIT License. Text and résumé are not licensed for reuse. Archivo, STIX Two Text and STIX Two Math are under the SIL Open Font License, included in `assets/fonts/`. CT images derive from the [Helsinki Tomography Challenge 2022 dataset](https://doi.org/10.5281/zenodo.8041800), CC BY 4.0.
+Code is under the MIT License. Text and résumé are not licensed for reuse. Schibsted Grotesk, Source Serif 4 and STIX Two Math are under the SIL Open Font License, included in `assets/fonts/`. CT images derive from the [Helsinki Tomography Challenge 2022 dataset](https://doi.org/10.5281/zenodo.8041800), CC BY 4.0.

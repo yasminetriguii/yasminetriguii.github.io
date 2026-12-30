@@ -1,11 +1,12 @@
 ---
 key: "separatrix"
-title: "Separatrix"
+title: "The outage that outlives its cause"
+name: "Separatrix"
 order: 1
 description: "A queueing model that predicts the longest traffic surge a cloud service can survive, tested by collapsing a real service on Azure."
-lead: "Some outages outlive their cause. This project calculates how long a traffic surge can last before a cloud service can no longer recover without help."
-finding: "Predicted the outcome of all 23 overload experiments on Azure."
-significance: "Retries can hold a service down long after a traffic spike has passed, and ordinary dashboards do not show how close that point is. Separatrix computes it in seconds from six measurable parameters, then tests the answer by collapsing a real service."
+lead: "Once enough clients are retrying, a cloud service can stay down at a load it was handling comfortably a minute earlier. I wanted to know exactly how long it has before that happens."
+finding: "All 23 outcomes on Azure matched the prediction, including the services that never recovered."
+significance: "When a service slows down, its clients give up and ask again, and those repeated requests can keep it overloaded long after the original spike has passed. The effect is well documented. What I could not find was a way to state, in seconds, how much of a surge a particular service can take. I derived one from queueing theory and tested it by overloading a small Azure service 23 times."
 tools: "Python, NumPy, SciPy, Azure Container Apps, Azure Functions, Bicep"
 repo: "https://github.com/yasminetriguii/separatrix"
 figure: "surges"
@@ -20,19 +21,17 @@ evidence:
   - {name: "Development log", url: "https://github.com/yasminetriguii/separatrix/blob/main/DEVELOPMENT_LOG.md"}
 ---
 
-## Problem
+A short surge fills a queue. Clients time out and send the same request again, so the server spends its time answering people who have already left, and the retries that replace them keep the queue full. The surge ends and nothing improves.
 
-A short surge fills a queue. Clients time out and send the same request again. The server spends its time on work nobody is waiting for, and those retries keep the queue full after the surge has ended. The service stays down at a load it was handling comfortably a minute earlier.
+Engineers call this a metastable failure. [A study of public incident reports](https://www.usenix.org/conference/osdi22/presentation/huang-lexiang) linked it to at least 4 of 15 major AWS outages over a decade. Load testing is the usual defence, and it answers a slightly different question. It tells you whether a service passes at a given load, and says nothing about how close that service is to the point where removing the load no longer helps.
 
-These are called metastable failures. [A study of public incident reports](https://www.usenix.org/conference/osdi22/presentation/huang-lexiang) linked them to at least 4 of 15 major AWS outages over a decade. Load testing shows whether a service passes at a given load. It does not show how far the service is from the point where removing the load no longer helps, and that distance is what an operator needs to know.
+## Treating an outage as geometry
 
-## Approach
+The approach that worked was to stop thinking about requests one at a time and treat the service as a dynamical system. It has two states it can settle into, healthy and collapsed. Between them sits a saddle point, and a curve through that saddle divides every situation that recovers from every situation that does not. The curve is called a separatrix, which gave the project its name. Asking how long a surge can last then becomes a question about distance, because it is the time the system takes to be pushed across that line.
 
-The service is treated as a dynamical system with two long-run states, healthy and collapsed. Between them sits a saddle point, and the curve running through the saddle divides every situation that recovers from every situation that does not. That curve is the separatrix. The question of how long a surge can last becomes a geometric one, since it is the time the system takes to be pushed across the curve.
+I did not want to rely on one set of simplifying assumptions, so three models check each other. A fluid model gives closed formulas, a Markov chain gives probabilities, and an event-driven simulator assumes the least and runs the slowest.
 
-Three models check one another. A fluid model gives closed formulas, a Markov chain gives probabilities, and an event-driven simulator makes the fewest assumptions. Agreement between models built on different simplifications is stronger evidence than precision in any one of them.
-
-## Mathematics
+## The equations
 
 Let *q* be the requests in the system and *o* the clients waiting to retry. With arrival rate λ, *c* workers of rate μ, up to *r* retries, and retries returning at rate θ:
 
@@ -42,15 +41,13 @@ Here *p*(*q*) is the probability that a request arriving behind *q* others will 
 
 {% include math/separatrix-saddle.html %}
 
-The same algebra answers practical questions. A retry budget below 1/ρ − 1 retries per new request prevents permanent collapse, and escaping one means cutting traffic below *c*μ/(*r* + 1).
+The algebra has practical consequences. Limiting clients to fewer than 1/ρ − 1 retries per new request rules out permanent collapse, and a service that is already stuck can be released by cutting its traffic below *c*μ/(*r* + 1).
 
-## Implementation
+## Breaking a real service on purpose
 
-A Container Apps job sends the surge to a small service in the same environment and records what happens. Each run is written to Blob Storage, and a queue message triggers an Azure Function that estimates the parameters from telemetry, predicts the limit and compares it with the outcome. Storage keys are disabled, every connection uses a managed identity, and one Bicep template defines the whole system. A 30-minute campaign costs about 0.10 USD at list price.
+A model of an outage is not worth much until it has met an actual one. On Azure, a Container Apps job sends the surge to a small service in the same environment and records what happens. Each run lands in Blob Storage, and a queue message wakes an Azure Function that estimates the parameters from telemetry, predicts the limit and compares it with the outcome. Every connection uses a managed identity, storage keys are disabled, and a single Bicep template defines the system. A 30-minute campaign costs about 0.10 USD at list price.
 
-## Validation
-
-The predicted limit was 4.7 to 5.6 seconds. Every surge of 4.5 seconds or less was survived, and every surge of 5.5 seconds or more caused permanent collapse. A further four runs tested safeguards. The suite has 36 automated tests.
+The models put the limit between 4.7 and 5.6 seconds of doubled traffic. Every surge of 4.5 seconds or less was survived, and every surge of 5.5 seconds or more ended in permanent collapse.
 
 | Check | Result |
 |---|---|
@@ -58,10 +55,12 @@ The predicted limit was 4.7 to 5.6 seconds. Every surge of 4.5 seconds or less w
 | Azure runs with a safeguard | 4 of 4 predicted correctly |
 | Twelve simulated configurations | Predicted limit within 8.7% of the simulated one |
 
-## What went wrong
+## The safeguard that does not work
 
-One test asserted that discarding expired requests would bring the service back. It failed, and the test was wrong, not the code. Under overload the queue settles where the first request has waited almost exactly the timeout, so everything is still served just too late. Dropping requests half a second earlier does restore the service. That is a safeguard an engineer could reasonably deploy and be let down by, so both versions were measured on Azure.
+The most useful result came from a failing test. I had asserted that discarding expired requests would bring the service back, since there is no sense in serving clients who have left. The code turned out to be right and the assertion wrong. Under overload the queue settles at a length where the request at the front has waited almost exactly the timeout, so everything is still served, just slightly too late to matter. Discarding requests half a second sooner does restore the service.
 
-## Limits
+An engineer could reasonably deploy the first version and trust it, so I measured both on Azure. The version that waits for the full timeout ended with 3% of its useful throughput. The campaign also showed something I had not anticipated. A retry budget prevents permanent collapse but still leaves about 25 seconds with nothing useful served while the old queue drains, whereas a limit on queue length has no such gap.
 
-The study covers one service and one queue, with random arrivals and exponential service times. Near the limit the outcome is partly chance. The odds of all six near-limit runs matching were about 0.12, so a larger campaign would include some misses.
+## Where the model stops
+
+This is one service with one queue, random arrivals and exponential service times. Close to the limit the outcome is partly chance, and the odds of all six near-limit runs matching were only about 0.12. A longer campaign would include some misses, and a perfect score should be read with that in mind.

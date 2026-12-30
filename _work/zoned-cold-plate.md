@@ -1,11 +1,12 @@
 ---
 key: "zoned-cold-plate"
-title: "Zoned cold plate"
+title: "One cold plate, two very different sources of heat"
+name: "Zoned cold plate"
 order: 7
 description: "A liquid cold plate for a 1,200 W accelerator, with separate channel patterns over the processor and the memory. In progress."
-lead: "An AI accelerator puts a hot processor beside cooler memory under one cold plate. This design gives each its own cooling channels."
-finding: "Lets coolant arrive 3.0 °C warmer at a 1,200 W load, in simulation."
-significance: "Warmer supply water means less energy spent on chilling. Sizing the channels separately sends more of the flow to where the heat is. The design is in progress, since its flow simulations have to be repeated with a stronger cover."
+lead: "An AI accelerator puts a hot processor and cooler memory under the same piece of copper. Most of the design effort went into treating them differently."
+finding: "Coolant can arrive 3.0 °C warmer at a 1,200 W load, in simulation. Still in progress."
+significance: "Under a single cold plate sit a processor that runs hot and memory that needs far less flow, and uniform channels treat them the same. Giving each its own pattern sends the coolant where the heat is, which allows warmer supply water and less energy spent chilling it. The design is still in progress, because a structural check led me to thicken the cover and the flow simulations have to be repeated."
 tools: "SOLIDWORKS 2025, Flow Simulation, VBA"
 repo: "https://github.com/yasminetriguii/zoned-cold-plate"
 figure: "plate"
@@ -19,19 +20,15 @@ evidence:
   - {name: "Development log", url: "https://github.com/yasminetriguii/zoned-cold-plate/blob/main/DEVELOPMENT_LOG.md"}
 ---
 
-## Status
+Liquid cooling is often described in terms of how much heat it can remove. For a data centre the more useful figure is how warm the water can be when it arrives, because every degree is a degree that somebody does not have to pay to chill.
 
-In progress. The thermal design is simulated and the mounting flange has been revised. The flow simulations have to be repeated with the revised cover. No prototype has been built.
+Evenly spaced channels work against that. They send the memory more coolant than its heat calls for, while the processor beside it sets the limit for the whole plate. If the two regions have different patterns under the same pressure, more of the flow goes to the processor. I measured success by how warm the incoming coolant could be with the processor under 105 °C and the memory under 95 °C.
 
-## Problem
+This project is still in progress. The thermal design has been simulated and the mounting flange revised, the flow simulations have to be repeated with the revised cover, and no prototype has been built.
 
-Evenly spaced channels send the memory more coolant than its heat needs. If the two regions have different patterns under the same pressure, more of the flow goes to the processor. The measure of success is how warm the incoming coolant can be while the processor stays under 105 °C and the memory under 95 °C.
+## A fast model to search, a slow one to check
 
-## Approach
-
-A full fluid simulation is too slow to search hundreds of shapes. A fast finite-difference model did the searching, and three-dimensional simulation then checked the two best designs. Where the two disagree, the simulated number is the one reported.
-
-## Mathematics
+A full fluid simulation takes far too long to try hundreds of shapes. I wrote a finite-difference model, which runs as a SOLIDWORKS macro, to search channel widths, fins, depth and base thickness, and then used three-dimensional simulation on the two best designs. Where the two disagree, I report the simulated number.
 
 The fast model couples heat conduction in the copper with coolant that warms along each channel. All channels share one pressure drop, so each zone draws flow according to its resistance. The main relations are the laminar pressure drop and the overall coolant temperature rise:
 
@@ -39,17 +36,9 @@ The fast model couples heat conduction in the copper with coolant that warms alo
 
 Friction and heat transfer use the Shah and London fits for rectangular ducts. At the chosen design the processor channels run at a Reynolds number of 179, well inside laminar flow.
 
-## Implementation
-
-The model runs as a SOLIDWORKS macro and searches channel widths, fins, depth and base thickness. The parts are parametric, so either design can be rebuilt by changing two variables. Flow Simulation solved each design with about 0.8 million cells, and the mounting load was checked separately.
-
 ![Exploded view of the cold plate over the processor, stiffener and backplate.](/assets/img/plate-exploded.webp){: width="590" height="675" loading="lazy"}
 
-## Validation
-
-The two methods agree on processor temperature within 1.3 °C and on memory temperature within 3.1 °C. The simulation gives a higher pressure drop, because the fast model has no ports or plenums. This compares two calculations and is not an experimental test.
-
-## Results so far
+## What zoning buys
 
 | Simulated at 1,200 W and 2 litres a minute | Uniform | Zoned |
 |---|---|---|
@@ -58,14 +47,14 @@ The two methods agree on processor temperature within 1.3 °C and on memory temp
 | Warmest usable supply | 42.1 °C | 45.1 °C |
 | Pressure drop | 2.46 kPa | 3.69 kPa |
 
-Zoning gains 3.0 °C of supply temperature for 50% more pressure drop. The fast model had predicted 4.7.
+Zoning gains 3.0 °C of supply temperature and costs 50% more pressure drop. The fast model had promised 4.7. The two methods agree on processor temperature within 1.3 °C and on memory within 3.1 °C, and the simulated pressure drop is higher because the fast model has no ports or plenums. That is a comparison between two calculations, and it should not be mistaken for an experiment.
 
-## What went wrong
+## An optimizer with a suspicious preference
 
-The optimizer kept choosing the thickest base it was allowed. The model had left out conduction through the base, which is worth about 17 °C at 4 mm. With that included the best base became the thinnest one, and every earlier number was discarded.
+For a while the optimizer kept choosing the thickest base it was allowed. An answer pressed against the edge of its range usually means the model is missing a cost, and here it was conduction through the base, worth about 17 °C at 4 mm. Once that was included, the thickest base stopped winning and the thinnest one took its place. I threw out every earlier number.
 
-The original 1.5 mm flange was then found to exceed the yield stress of the copper at the screw load. A 4 mm flange brings the peak from 303 MPa to 62.
+The second correction was structural. My hand estimate for the original 1.5 mm mounting flange was comfortable. The stress model put the peak at 303 MPa, above the yield strength of the copper. Thickening the flange to 4 mm brings the peak down to 62 MPa, and it is also the reason the flow simulations have to be run again.
 
-## Limits
+## Before this could be built
 
-Chip powers, sizes and contact resistances are assumptions. No mesh sensitivity study has been run.
+Chip powers, sizes and contact resistances are assumptions, and no mesh sensitivity study has been run. Those come next, along with a check on the cover’s strength under internal pressure.

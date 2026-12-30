@@ -3,29 +3,24 @@ layout: default
 ---
 {% include topbar.html %}
 <main id="main" class="case">
-  <header class="case-head">
+  <header class="case-head field f-{{ page.key }}">
     <h1>{{ page.title }}</h1>
-    <p class="lead">{{ page.lead }}</p>
-    <div class="case-facts">
-      <p class="key">{{ page.finding }}{% if page.key == "zoned-cold-plate" %} In progress.{% endif %}</p>
-      <div>
-        <p class="tools">Made with {{ page.tools }}.</p>
-        <p class="links"><a href="{{ page.repo }}">Code</a>{% if page.report %} <a href="{{ page.report }}">Report (PDF)</a>{% endif %}{% if page.live %} <a href="{{ page.live }}">Live application</a>{% endif %}</p>
-      </div>
-    </div>
+    <p class="standfirst">{{ page.lead }}</p>
+    <p class="byline"><b>{{ page.name }}.</b> {{ page.tools }}.</p>
+    <p class="links"><a href="{{ page.repo }}">Code</a>{% if page.report %} <a href="{{ page.report }}">Report (PDF)</a>{% endif %}{% if page.live %} <a href="{{ page.live }}">Live application</a>{% endif %}</p>
+    <figure class="case-fig">
+      {% case page.figure %}
+      {% when "surges" %}{% include figures/surges.svg %}
+      {% when "ones" %}{% include figures/ones.svg %}
+      {% when "hall" %}{% include hall-toggle.html %}
+      {% when "calibration" %}{% include figures/calibration.svg %}
+      {% when "archive" %}{% include archive.html %}
+      {% when "ct" %}{% include ct-trio.html %}
+      {% when "plate" %}{% include plate.html %}
+      {% endcase %}
+      <figcaption>{{ page.caption }}</figcaption>
+    </figure>
   </header>
-  <figure class="case-fig case-fig-{{ page.figure }}">
-    {% case page.figure %}
-    {% when "surges" %}{% include figures/surges.svg %}
-    {% when "ones" %}{% include figures/ones.svg %}
-    {% when "hall" %}{% include hall-toggle.html %}
-    {% when "calibration" %}{% include figures/calibration.svg %}
-    {% when "archive" %}{% include archive.html %}
-    {% when "ct" %}{% include ct-trio.html %}
-    {% when "plate" %}{% include plate.html %}
-    {% endcase %}
-    <figcaption>{{ page.caption }}</figcaption>
-  </figure>
   <div class="prose">
 {{ content }}
 <h2 id="evidence">Evidence</h2>
@@ -34,6 +29,6 @@ layout: default
 {% endfor %}</ul>
   </div>
   {% assign items = site.work | sort: "order" %}{% assign next = items[page.order] | default: items[0] %}
-  <p class="next"><a href="{{ next.url }}"><span>Next project</span> <b>{{ next.title }}</b> {{ next.finding }}</a></p>
+  <p class="next field f-{{ next.key }}"><a href="{{ next.url }}"><span>Next</span> <b>{{ next.title }}</b> {{ next.finding }}</a></p>
 </main>
 {% include contact.html %}
