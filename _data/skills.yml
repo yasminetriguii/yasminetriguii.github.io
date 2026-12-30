@@ -1,0 +1,128 @@
+# Each entry lists where the skill was used. Keys are defined in refs.yml.
+- group: Languages
+  entries:
+  - term: AutoLISP
+    refs:
+    - hall
+  - term: C++
+    refs:
+    - log
+  - term: Java
+    refs:
+    - course
+  - term: MATLAB
+    refs:
+    - ct
+  - term: Python
+    refs:
+    - phac
+    - sep
+    - prog
+    - course
+  - term: R
+    refs:
+    - phac
+  - term: SQL
+    refs:
+    - phac
+  - term: SystemVerilog
+    refs:
+    - fp8
+  - term: TypeScript
+    refs:
+    - hack
+  - term: VBA
+    refs:
+    - plate
+- group: Data and machine learning
+  entries:
+  - term: Anomaly detection
+    refs:
+    - phac
+  - term: Clustering
+    refs:
+    - phac
+  - term: Generative models
+    refs:
+    - synth
+  - term: Microsoft Fabric
+    refs:
+    - phac
+  - term: Model calibration
+    refs:
+    - prog
+  - term: Power BI and DAX
+    refs:
+    - phac
+  - term: PySpark
+    refs:
+    - phac
+  - term: scikit-learn
+    refs:
+    - phac
+    - prog
+  - term: SPSS
+    refs:
+    - prog
+- group: Mathematics
+  entries:
+  - term: Convex optimization
+    refs:
+    - ct
+  - term: Differential equations
+    refs:
+    - sep
+  - term: Dynamic programming
+    refs:
+    - hall
+  - term: GARCH models
+    refs:
+    - risk
+  - term: Inverse problems
+    refs:
+    - ct
+  - term: Markov chains
+    refs:
+    - sep
+  - term: Numerical linear algebra
+    refs:
+    - ct
+  - term: Queueing theory
+    refs:
+    - sep
+  - term: Survival analysis
+    refs:
+    - prog
+- group: Systems and engineering
+  entries:
+  - term: Accessibility testing
+    refs:
+    - phac
+  - term: AutoCAD
+    refs:
+    - hall
+  - term: Azure and Bicep
+    refs:
+    - sep
+  - term: Compression and indexing
+    refs:
+    - log
+  - term: Computational fluid dynamics
+    refs:
+    - plate
+  - term: Hardware verification
+    refs:
+    - fp8
+  - term: Jira
+    refs:
+    - phac
+  - term: ModelSim and Quartus
+    refs:
+    - fp8
+    - course
+  - term: Power Apps
+    refs:
+    - phac
+  - term: SOLIDWORKS
+    refs:
+    - plate

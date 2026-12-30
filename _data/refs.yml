@@ -1,0 +1,37 @@
+# Places that the skills index can point to.
+phac:
+  name: Public Health Agency
+  url: '#experience'
+sep:
+  name: Separatrix
+  url: /work/separatrix/
+fp8:
+  name: FP8 dot product
+  url: /work/fp8-exact-dot/
+hall:
+  name: GPU hall
+  url: /work/gpu-hall-layout/
+prog:
+  name: Prognosis
+  url: /work/prognosis-judgment/
+ct:
+  name: Limited-angle CT
+  url: /work/limited-angle-ct/
+log:
+  name: Log search
+  url: /work/compressed-log-search/
+plate:
+  name: Cold plate
+  url: /work/zoned-cold-plate/
+synth:
+  name: Synthetic health data
+  url: '#research'
+risk:
+  name: Digital assets
+  url: '#experience'
+hack:
+  name: Hackathons
+  url: '#experience'
+course:
+  name: Coursework
+  url: '#experience'

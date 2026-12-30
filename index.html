@@ -1,0 +1,210 @@
+---
+layout: default
+home: true
+body: home
+---
+<nav class="rail" aria-label="Sections">
+  <ol>
+    <li><a href="#main">Yasmine Trigui</a></li>
+    <li><a href="#work">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#research">Research</a></li>
+    <li><a href="#community">Community</a></li>
+    <li><a href="#index">Skills index</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li class="rail-cv"><a href="/resume/">Résumé</a></li>
+  </ol>
+</nav>
+<main id="main">
+
+<section class="opening" aria-label="Introduction">
+  <div class="who">
+    <h1>Yasmine Trigui</h1>
+    <p class="lead">I study mathematics and computer science at the University of Ottawa, and I work with data.</p>
+    <p>I am joining <strong>Skyworks Solutions</strong> as a data analyst. Before that I built data pipelines and machine learning models for finance teams at the <strong>Public Health Agency of Canada</strong>. I am president of the university’s <strong>Medical Technology Society</strong>.</p>
+    <p class="jump"><a href="#work">See the projects</a> <a href="/resume/">Read my résumé</a></p>
+    <p class="short">In short: a model that <a href="/work/separatrix/">called 23 of 23 cloud test runs</a> correctly, a log archive <a href="/work/compressed-log-search/">28.5 times smaller</a> than the text and still searchable, and a server hall that needs <a href="/work/gpu-hall-layout/">48.9% less cable</a>.</p>
+  </div>
+  <figure class="portrait" data-phase>
+    {% include figures/phase.svg %}
+    <figcaption>
+      <p>Each point is a web service under load, with more requests waiting to the right and more retries above. Click or tap anywhere to start one there. Some recover. Some never do.</p>
+      <p class="fate" role="status"></p>
+      <p class="controls"><button type="button" data-act="random">Pick a point for me</button> <button type="button" data-act="boundary" aria-pressed="false">Show the boundary</button></p>
+    </figcaption>
+  </figure>
+</section>
+
+<section class="work" id="work" aria-labelledby="work-h">
+  <header class="work-head">
+    <h2 id="work-h">Seven projects, each built around a question. Take a guess before you look.</h2>
+    <p class="all"><button type="button" data-act="all">Show every result</button></p>
+  </header>
+
+  <article class="q q-surges" data-q="number" data-answer="5" data-unit="seconds">
+    <div class="ask">
+      <h3>Traffic to a healthy cloud service doubles. How long can that last before the service can never recover by itself?</h3>
+      <p>The service handles its normal load easily. Clients give up after two seconds and try again.</p>
+      <div class="guess"><label for="g-surge">Your guess</label><input id="g-surge" type="range" min="0" max="30" step="1" value="15"><output for="g-surge">15 seconds</output></div>
+      <div class="result">
+        <p class="finding">About five seconds.</p>
+        <p>The retries keep the queue full after the extra traffic is gone. Separatrix predicts the limit from six measurable parameters. It called all 23 test runs on Azure correctly.</p>
+      </div>
+      <p class="more"><a href="/work/separatrix/">Separatrix, the full case study</a></p>
+    </div>
+    <figure>{% include figures/surges.svg %}</figure>
+  </article>
+
+  <article class="q q-ones" data-q="entry" data-answer="1024">
+    <h3>Add the number one 4,096 times, rounding the total to 8 significant bits as you go. What do you get?</h3>
+    <div class="ask">
+      <p>AI chips do sums like this billions of times a second. This one adds four ones at each step.</p>
+      <div class="guess"><label for="g-ones">Your guess</label><input id="g-ones" type="text" inputmode="numeric" autocomplete="off" size="6" placeholder="4096"></div>
+      <div class="result">
+        <p class="finding">1,024.</p>
+        <p>At 1,024 the next number the format can hold is 1,032. Adding four lands halfway, rounds back down, and the total never moves again. This hardware unit keeps the sum exact and rounds once.</p>
+      </div>
+      <p class="more"><a href="/work/fp8-exact-dot/">Exact FP8 dot product, the full case study</a></p>
+    </div>
+    <figure>{% include figures/ones.svg %}</figure>
+  </article>
+
+  <article class="q q-hall" data-q="number" data-answer="48.9" data-unit="%">
+    <figure>{% include hall-toggle.html %}</figure>
+    <h3>This room holds a 127-server AI cluster. How much cable can you save by rearranging it?</h3>
+    <div class="ask">
+      <p>Same room, same aisles, same number of racks. Only the position of each rack and of two cable trays can change. Lines join every server to its network switch.</p>
+      <div class="guess"><label for="g-hall">Your guess</label><input id="g-hall" type="range" min="0" max="100" step="1" value="10"><output for="g-hall">10%</output></div>
+      <div class="result">
+        <p class="finding">48.9% of it, about 21 kilometres.</p>
+        <p>The search runs inside AutoCAD. A separate audit reads the finished drawing back, routes every cable again and checks twelve design rules.</p>
+      </div>
+      <p class="more"><a href="/work/gpu-hall-layout/">GPU hall layout, the full case study</a></p>
+    </div>
+  </article>
+
+  <article class="q q-calibration" data-q="choice" data-answer="neither">
+    <figure>{% include figures/calibration.svg %}</figure>
+    <div class="ask">
+      <h3>Doctors and a statistical model each estimated who would survive six months. Who was better at telling patients apart?</h3>
+      <p>7,472 seriously ill adults in hospital, estimated on the same day by both. One line on the chart is the doctors and the other is the model.</p>
+      <fieldset class="guess"><legend>Your guess</legend>
+        <label><input type="radio" name="g-prog" value="doctors"> The doctors</label>
+        <label><input type="radio" name="g-prog" value="model"> The model</label>
+        <label><input type="radio" name="g-prog" value="neither"> Neither</label>
+      </fieldset>
+      <div class="result">
+        <p class="finding">Neither. Together they beat both.</p>
+        <p>The two were level, with an AUC of 0.787 for doctors and 0.785 for the model. Combined, they reached 0.826. The doctors were also overconfident, which is why their line is flatter.</p>
+      </div>
+      <p class="more"><a href="/work/prognosis-judgment/">Physician and model prognosis, the full case study</a></p>
+    </div>
+  </article>
+
+  <article class="q q-ct" data-q="wipe">
+    <div class="ask">
+      <h3>A CT scanner normally circles its subject. This one could only cover 50 of 360 degrees.</h3>
+      <p>Drag across the image. On the left is the standard method. On the right is this one, given the same measurements and no training data.</p>
+      <p>On the public Helsinki test scans it scores above the third-placed challenge entry at all seven difficulty levels. The two trained networks that came first and second are still ahead overall.</p>
+      <p class="more"><a href="/work/limited-angle-ct/">Limited-angle CT, the full case study</a></p>
+    </div>
+    <figure class="wipe" data-wipe>
+      <img src="/assets/img/ct-method.webp" width="722" height="722" alt="Reconstruction with this method: a white disc with nine clear holes." loading="lazy">
+      <img class="over" src="/assets/img/ct-standard.webp" width="722" height="722" alt="Standard reconstruction from the same data: a grey, smeared disc." loading="lazy">
+      <input type="range" min="0" max="100" value="55" aria-label="How much of the standard reconstruction to show">
+    </figure>
+  </article>
+
+  <article class="q q-archive" data-q="number" data-answer="28.5" data-unit="times">
+    <figure>{% include archive.html %}</figure>
+    <div class="ask">
+      <h3>How small can you make a server log and still search it without unpacking it?</h3>
+      <p>The large square is a 14.6 MB Hadoop log. Set the yellow one to the size you expect, index included.</p>
+      <div class="guess"><label for="g-log">Your guess</label><input id="g-log" type="range" min="1" max="60" step="0.5" value="4"><output for="g-log">4 times smaller</output></div>
+      <div class="result">
+        <p class="finding">28.5 times smaller.</p>
+        <p>The strongest xz setting manages 18.2 with no index at all. On a 111 MB log, finding one identifier takes 9.4 milliseconds. On 2,000 random searches the answers matched grep exactly.</p>
+      </div>
+      <p class="more"><a href="/work/compressed-log-search/">Compressed log search, the full case study</a></p>
+    </div>
+  </article>
+
+  <article class="q q-plate" data-q="plate">
+    <div class="ask">
+      <h3>One cold plate, two kinds of chip. Should every cooling channel be the same?</h3>
+      <p>No. Spacing the channels differently over the processor and the memory lets the coolant arrive 3.0 °C warmer at the same 1,200 W load, for 50% more pressure drop. That is simulated. The flow runs still have to be repeated with a thicker cover, so this project is in progress.</p>
+      <p class="more"><a href="/work/zoned-cold-plate/">Zoned cold plate, the case study so far</a></p>
+    </div>
+    <figure>{% include plate.html %}</figure>
+  </article>
+</section>
+
+<section class="experience" id="experience" aria-labelledby="exp-h">
+  <h2 id="exp-h">Experience, drawn to scale</h2>
+  <p class="intro">The next entry is <strong>Skyworks Solutions</strong> in Ottawa, where I am an incoming data analyst co-op in quality systems. Everything below has already started. Open any line for the detail.</p>
+  <div class="scale">
+    <div class="years" aria-hidden="true">{% for y in site.data.timeline.years %}<span style="--at:{{ y.at }}">{{ y.label }}</span>{% endfor %}</div>
+    {% for item in site.data.timeline.items %}
+    <details class="k-{{ item.kind }}"{% if item.open %} open{% endif %}>
+      <summary>
+        <span class="what">{{ item.what }}</span>
+        <span class="when">{{ item.when }}</span>
+        <span class="bar" aria-hidden="true" style="--from:{{ item.from }};--to:{{ item.to }}"></span>
+      </summary>
+      <div class="detail">{{ item.detail | markdownify }}</div>
+    </details>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="research" id="research" aria-labelledby="res-h">
+  <h2 id="res-h">What I want to work on</h2>
+  <div class="columns">
+    <p class="lead">Computational medicine, and the brain in particular.</p>
+    <div>
+      <p>I am interested in neurological conditions, in how far you can trust a model that a clinician will act on, and in health data that can be shared without exposing the people in it.</p>
+      <p>In 2026 I was an undergraduate research assistant with Dr. Colin Bellinger on a TELUS and Vector Institute project about synthetic health records. The question is whether generated patient data stays useful for analysis while giving away less about real patients. Two tests matter most: training a model on synthetic records and testing it on real ones, and attacking the data to see who can be identified.</p>
+      <p>Two projects above come from the same interest. <a href="/work/prognosis-judgment/">One</a> compares doctors with a survival model. <a href="/work/limited-angle-ct/">The other</a> reconstructs scans from incomplete measurements.</p>
+    </div>
+  </div>
+</section>
+
+<section class="community" id="community" aria-labelledby="com-h">
+  <h2 id="com-h">Community</h2>
+  <div class="story big">
+    <h3>Medical Technology Society, University of Ottawa</h3>
+    <p>I am president for 2026 to 2027 and lead the executive team across finance, outreach, marketing and logistics. In the fall 2026 term the society raised more than $1,000 for CHEO, the children’s hospital in Ottawa, and brought in about $1,400 in donated goods from local businesses.</p>
+    <p>For winter 2027 we are organizing a pitch competition, a campus eyeglasses drive and structured study sessions before midterms and finals.</p>
+  </div>
+  <div class="story">
+    <h3>Technovation Girls</h3>
+    <p>I competed for three seasons, then came back as a mentor. The team I mentored reached the 2026 global semifinals, from more than 3,600 projects in over 100 countries.</p>
+  </div>
+  <div class="story">
+    <h3>Engineering Outreach, University of Ottawa</h3>
+    <p>I taught hands-on engineering to young people through EngTech and Go ENG Girl, and led four workshops at Girl Guide Engineering Day.</p>
+  </div>
+  <div class="story">
+    <h3>Philanthropy</h3>
+    <p>I do sponsorship and donation outreach for uO BetterHope, a student philanthropy club. In 2025 I supported the Children’s Village of Ottawa-Carleton’s summer camps for young people from low-income families.</p>
+  </div>
+  <div class="story">
+    <h3>Certifications</h3>
+    <p>TCPS 2: CORE, on the ethics of research with people. Standard First Aid with CPR and AED, Level C, valid to May 2028. WHMIS, December 2024.</p>
+  </div>
+</section>
+
+<section class="book-index" id="index" aria-labelledby="ix-h">
+  <h2 id="ix-h">Skills index</h2>
+  <p class="intro">Like the back of a textbook. Each entry points to where I used it.</p>
+  <div class="entries">
+  {% for group in site.data.skills %}
+    <div class="letter"><h3>{{ group.group }}</h3>
+    <ul>{% for e in group.entries %}
+      <li><b>{{ e.term }}</b> {% for ref in e.refs %}{% assign r = site.data.refs[ref] %}<a href="{{ r.url }}">{{ r.name }}</a>{% unless forloop.last %}, {% endunless %}{% endfor %}</li>{% endfor %}
+    </ul></div>
+  {% endfor %}
+  </div>
+</section>
+</main>
+{% include contact.html %}
