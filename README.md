@@ -2,7 +2,7 @@
 
 Source of [yasminetriguii.github.io](https://yasminetriguii.github.io), the portfolio of Yasmine Trigui.
 
-The site turns seven technical projects into questions. Visitors guess the answer, then see the measured result. The figures are drawn from the data in each project's repository.
+The site presents professional experience, research and seven technical projects. Each project states its result, then gives the visitor something to try. The figures are drawn from the data in each project's repository.
 
 ## How it is built
 
@@ -19,9 +19,11 @@ Every push to `main` runs the [workflow](.github/workflows/site.yml): build, tes
 | `resume/index.html` | Résumé page, also the source of the PDF |
 | `_layouts/`, `_includes/` | Page templates and shared parts |
 | `_includes/figures/` | Generated SVG figures |
-| `assets/js/phase.js` | Queueing model behind the opening figure |
+| `_includes/math/`, `data/equations.json` | Equations as MathML, and their LaTeX source |
+| `assets/js/phase.js` | Queueing model behind the Separatrix figure |
+| `assets/js/contents.js` | Figures shown by the contents list on the first screen |
 | `assets/js/questions.js` | Guesses, results and figure controls |
-| `assets/js/rail.js` | Section navigation, placed to scale |
+| `assets/js/nav.js` | Top bar, menu and current section |
 | `scripts/make_figures.py`, `data/` | Figure generator and its input data |
 | `tests/` | Playwright and axe tests |
 | `DEVELOPMENT_LOG.md` | Decisions, bugs and fixes, in order |
@@ -45,6 +47,8 @@ All of these can be done in GitHub's web editor.
 - **Add a job or role:** copy an entry in `_data/timeline.yml`. `from` and `to` are percentages of the axis, which runs from January 2024 to April 2030.
 - **Add a skill:** add it to `_data/skills.yml` with the keys of the places it was used.
 - **Edit a case study:** change its file in `_work/`.
+- **Change an equation:** edit `data/equations.json` and run `npm run math`.
+- **Refresh the social previews:** run `npm run build && npm run share`.
 - **Update the résumé:** edit `resume/index.html`, then run `npm run build && npm run resume` in a Codespace to print the PDF again.
 
 ## Figures
@@ -67,4 +71,4 @@ Every interaction works from the keyboard, results are readable without JavaScri
 
 ## Licences
 
-Code is under the MIT License. Text and résumé are not licensed for reuse. Archivo and STIX Two Text are under the SIL Open Font License, included in `assets/fonts/`. CT images derive from the [Helsinki Tomography Challenge 2022 dataset](https://doi.org/10.5281/zenodo.8041800), CC BY 4.0.
+Code is under the MIT License. Text and résumé are not licensed for reuse. Archivo, STIX Two Text and STIX Two Math are under the SIL Open Font License, included in `assets/fonts/`. CT images derive from the [Helsinki Tomography Challenge 2022 dataset](https://doi.org/10.5281/zenodo.8041800), CC BY 4.0.
