@@ -3,27 +3,31 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-{% assign desc = page.description | default: site.description %}{% if page.home %}{% assign heading = "Yasmine Trigui, mathematics and computer science" %}{% else %}{% capture heading %}{{ page.title }}, Yasmine Trigui{% endcapture %}{% endif %}
+{% assign desc = page.description | default: site.description %}{% if page.home %}{% assign heading = "Yasmine Trigui, mathematics, computer science and machine learning" %}{% else %}{% capture heading %}{{ page.title }}, Yasmine Trigui{% endcapture %}{% endif %}{% assign share = page.key | default: "home" %}
 <title>{{ heading }}</title>
 <meta name="description" content="{{ desc }}">
+<meta name="author" content="Yasmine Trigui">
 <link rel="canonical" href="{{ site.url }}{{ page.url }}">
-<meta property="og:type" content="website">
+<meta property="og:type" content="{% if page.key %}article{% else %}website{% endif %}">
+<meta property="og:site_name" content="Yasmine Trigui">
 <meta property="og:title" content="{{ heading }}">
 <meta property="og:description" content="{{ desc }}">
 <meta property="og:url" content="{{ site.url }}{{ page.url }}">
-<meta property="og:image" content="{{ site.url }}/assets/img/share.png">
+<meta property="og:image" content="{{ site.url }}/assets/img/share/{{ share }}.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Yasmine Trigui, beside flow lines from a queueing model on yellow">
+<meta property="og:image:alt" content="{% if page.key %}{{ page.title }}. {{ page.finding }}{% else %}Yasmine Trigui, beside flow lines from a queueing model{% endif %}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#ffcf24">
+<meta name="theme-color" content="#f8f6f2">
 <link rel="icon" href="/assets/img/icon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/stix-two-text.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/site.css">
 <script>document.documentElement.classList.add("js")</script>
 {% if page.home %}<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Person","name":"Yasmine Trigui","url":"{{ site.url }}/","email":"mailto:{{ site.email }}","sameAs":["{{ site.github }}","{{ site.linkedin }}"],"affiliation":{"@type":"CollegeOrUniversity","name":"University of Ottawa"},"knowsAbout":["Data science","Machine learning","Mathematics","Health data"]}
+{"@context":"https://schema.org","@type":"ProfilePage","mainEntity":{"@type":"Person","name":"Yasmine Trigui","url":"{{ site.url }}/","email":"mailto:{{ site.email }}","description":{{ site.description | jsonify }},"address":{"@type":"PostalAddress","addressLocality":"Ottawa","addressCountry":"CA"},"sameAs":["{{ site.github }}","{{ site.linkedin }}"],"affiliation":{"@type":"CollegeOrUniversity","name":"University of Ottawa"},"knowsLanguage":["en","fr"],"knowsAbout":["Machine learning","Data engineering","Applied mathematics","Queueing theory","Inverse problems","Survival analysis","Health data"]}}
+</script>{% elsif page.key %}<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"TechArticle","headline":{{ page.title | jsonify }},"description":{{ desc | jsonify }},"url":"{{ site.url }}{{ page.url }}","image":"{{ site.url }}/assets/img/share/{{ share }}.png","author":{"@type":"Person","name":"Yasmine Trigui","url":"{{ site.url }}/"}}
 </script>{% endif %}
 </head>
 <body class="{{ page.body }}">

@@ -66,6 +66,35 @@ test("the scan comparison and the cold plate respond", async ({ page }) => {
   await expect(page.locator(".q-plate img.on")).toHaveAttribute("src", /zoned/);
 });
 
+test("every project states its title and finding before any interaction", async ({ page }) => {
+  await expect(page.locator(".project")).toHaveCount(7);
+  for (const project of await page.locator(".project").all()) {
+    await expect(project.locator("h3")).toBeVisible();
+    await expect(project.locator(".key")).toBeVisible();
+    await expect(project.getByRole("link", { name: "Case study" })).toBeVisible();
+    await expect(project.getByRole("link", { name: "Code" })).toBeVisible();
+  }
+});
+
+test("pointing at a project in the contents shows its figure", async ({ page }, info) => {
+  test.skip(info.project.name !== "desktop", "only where there is a pointer");
+  await page.locator(".toc a", { hasText: "GPU hall layout" }).hover();
+  await expect(page.locator(".cover img")).toHaveAttribute("src", /hall\.svg/);
+});
+
+test("the menu opens, closes and leads to a section on small screens", async ({ page }, info) => {
+  test.skip(info.project.name === "desktop", "the full navigation is showing");
+  const menu = page.locator(".menu");
+  await menu.locator("summary").click();
+  await expect(menu.getByRole("link", { name: "Projects" })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(menu.getByRole("link", { name: "Projects" })).toBeHidden();
+  await menu.locator("summary").click();
+  await menu.getByRole("link", { name: "Projects" }).click();
+  await expect(page).toHaveURL(/#work$/);
+  await expect(menu.getByRole("link", { name: "Projects" })).toBeHidden();
+});
+
 test("every result can be opened at once", async ({ page }) => {
   await page.locator("[data-act=all]").click();
   for (const r of await page.locator(".result").all()) await expect(r).toBeVisible();

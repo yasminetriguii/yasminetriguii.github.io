@@ -1,4 +1,4 @@
-// The opening figure. Integrates the queueing model from wherever the visitor clicks
+// The figure in the Separatrix project. Integrates the queueing model from wherever the visitor clicks
 // and draws the path it takes. Model and parameters: scripts/make_figures.py.
 import m from "./phase-data.js";
 
@@ -77,6 +77,6 @@ export default function (figure) {
     boundary.textContent = on ? "Hide the boundary" : "Show the boundary";
   });
 
-  run(92, 150, false);
-  run(136, 190, false);
+  run(112, 104, false);
+  run(176, 92, false);
 }

@@ -1,7 +1,7 @@
 # Places that the skills index can point to.
 phac:
   name: Public Health Agency
-  url: '#experience'
+  url: '#phac'
 sep:
   name: Separatrix
   url: /work/separatrix/
@@ -25,13 +25,13 @@ plate:
   url: /work/zoned-cold-plate/
 synth:
   name: Synthetic health data
-  url: '#research'
+  url: '#vector'
 risk:
   name: Digital assets
-  url: '#experience'
+  url: '#assets'
 hack:
   name: Hackathons
-  url: '#experience'
+  url: '#prototypes'
 course:
   name: Coursework
-  url: '#experience'
+  url: '#education'

@@ -1,0 +1,12 @@
+{
+  "separatrix-model": "\\dot q=\\lambda+\\theta o-\\mu\\min(q,c),\\qquad \\dot o=\\frac{r}{r+1}\\,p(q)\\,(\\lambda+\\theta o)-\\theta o",
+  "separatrix-saddle": "\\frac{1}{r+1}<\\rho<1,\\qquad p(q^{*})=(1-\\rho)\\,\\frac{r+1}{r}",
+  "fp8-capacity": "4N\\cdot 49\\cdot 2^{58}<2^{79}\\quad\\Longrightarrow\\quad N\\le 10{,}699",
+  "fp8-exact": "\\max_k\\,|S_k|<2^{24}\\,u_{\\min}",
+  "hall-assignment": "\\min_{P}\\;\\min_{x}\\;\\sum_{i}\\sum_{s} d\\big(s,L_i(P)\\big)\\,x_{is}\\quad\\text{with}\\quad \\sum_s x_{is}=1,\\;\\sum_i x_{is}\\le 1",
+  "prognosis-calibration": "\\operatorname{logit}\\Pr(\\text{death})=\\alpha+\\beta\\,\\operatorname{logit}(\\hat p)",
+  "ct-objective": "\\min_{x\\in[0,1]^n}\\;\\tfrac12\\big\\|W^{1/2}(Ax-b)\\big\\|_2^2+\\lambda\\sum_i\\big\\|D_\\phi(\\nabla x)_i\\big\\|_2+\\gamma\\sum_i x_i(1-x_i)",
+  "ct-visible": "\\nu\\in[\\theta_1-\\beta,\\;\\theta_2+\\beta],\\qquad \\beta=\\arctan(R/d_{SO})\\approx 4.9^\\circ",
+  "logs-filter": "1.23\\times 8=9.84\\ \\text{bits per key},\\qquad \\Pr(\\text{false positive})=2^{-8}\\approx 0.39\\%",
+  "plate-flow": "\\Delta p=\\frac{2\\,(f\\,Re)\\,\\mu L v}{D_h^2},\\qquad \\Delta T=\\frac{Q}{\\rho\\dot V c_p}=10.8\\ \\text{K}"
+}
