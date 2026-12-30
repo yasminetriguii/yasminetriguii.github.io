@@ -48,3 +48,32 @@ Looking at the live site in a browser turned up things that the tests could not:
 - The headline almost touched the opening figure.
 
 The run also gave two warnings. The action versions were out of date. The Pages build action could not use the versions in `Gemfile.lock`, so the workflow now builds with the same locked gems as the Codespace. Those gems are cached inside the project folder, so `vendor` is excluded from the site.
+
+## 6. Redesign
+
+The first version filled the opening screen with yellow and a queueing model. It was hard to tell whose site it was or what the projects had found. The redesign was drafted first, then committed here in stages on the `redesign` branch and tested through a pull request.
+
+| Decision | Reason |
+|---|---|
+| Off-white, charcoal and one burgundy | In a figure, burgundy always marks the part that matters |
+| Introduction beside a contents list of findings | The results are readable before anything is clicked |
+| Queueing model moved into the Separatrix project | It explains that project and distracted from everything else |
+| Result first, guess second | A visitor who never plays still learns what was found |
+| Equations as MathML, generated from LaTeX by `npm run math` | No script is needed to read them |
+| Incoming position drawn with a dashed outline | It should not look like completed work |
+
+Problems found while drafting:
+
+- All eight preview images came out identical, because the browser reused one cached page. Each card now has its own file name.
+- Greek letters fell back to another typeface. The font files only held Latin characters, so a small Greek file was added.
+- The example paths in the queueing figure started outside the part now shown. They were moved.
+- In one question the heading was squeezed into a single narrow column.
+
+In the Codespace, 111 checks passed and 9 were skipped because they apply to one screen size only. Lighthouse, mobile settings:
+
+| Page | Performance | Accessibility | Best practices | SEO |
+|---|---|---|---|---|
+| Home | 97 | 100 | 100 | 100 |
+| Limited-angle CT | 99 | 100 | 100 | 100 |
+| Separatrix | 100 | 100 | 100 | 100 |
+| Résumé | 100 | 100 | 100 | 100 |
