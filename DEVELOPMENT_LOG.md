@@ -135,3 +135,35 @@ In the Codespace, 185 checks passed and 7 were skipped because they apply to one
 On the live site one test clicked a figure before its script had arrived, and passed on its second try. The tests now wait for the network to settle.
 
 On a wide window the last letter of the name was cut off. The section hides its overflow, so the test for sideways scrolling could not see it. The name is now sized from the space between the margins, and a test measures it at seven widths.
+
+## 9. Restraint
+
+The blue version was loud. The headings were stretched, whole screens were cobalt, and the home page opened with a paragraph about cloud outages where an introduction should have been. This round, on the `restraint` branch, replaced the stylesheet and the structure of the home page.
+
+Four openings were drawn with real content before any page was changed:
+
+| Direction | Verdict |
+|---|---|
+| Geist and Source Serif 4 on white, with a figure standing free on the page | Chosen. The figure and the name carry the screen without any ground behind them |
+| Manrope and Source Serif 4, figure in a pale box | Close, but the box made the figure look like an inserted picture |
+| IBM Plex Sans and Newsreader, figure on ink blue | Strong, though half the screen was dark again |
+| Instrument Sans with the name in Newsreader | Elegant, and closer to a fashion magazine than to technical work |
+
+| Decision | Reason |
+|---|---|
+| The opening figure is a CT reconstruction from one of the projects | It shows the common thread, an answer drawn from incomplete data, and it is a real result |
+| Five organizations and roles directly under the introduction | A visitor learns where the work was done before scrolling |
+| Experiments moved from the home page to the top of each project page | The home page went from about 25,000 pixels tall to under 10,000, and each experiment now sits beside its explanation |
+| Job descriptions shortened, the longest from about 600 words to 200 | The details are in the résumé and the case studies |
+| Rust used only in figures | It always means something failed, was flagged or was lost |
+| Five new diagrams in the essays and case studies | The retry loop, the spacing of 8-bit numbers, a log line taken apart, disagreement between doctor and model, and the clipped scan |
+
+Sentences in the essays that described feelings no source supported were taken out.
+
+Problems found while drafting:
+
+- Diagonal lines in the opening figure ran under its caption. Each ray now stops at the ring.
+- The scan comparison collapsed to a few pixels, because its box took its width from an image that has none of its own.
+- Several captions still named colours from two designs ago.
+
+In the Codespace, 188 checks passed and 7 were skipped because they apply to one screen size only. Lighthouse, mobile settings, gave 100 for performance, accessibility, best practices and SEO on the home page, Residuals, the first essay and the CT project.
