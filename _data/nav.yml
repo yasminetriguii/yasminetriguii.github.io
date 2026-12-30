@@ -1,5 +1,5 @@
-- { name: Residuals, url: "/residuals/" }
 - { name: Projects, url: "/#work" }
+- { name: Residuals, url: "/residuals/" }
 - { name: Experience, url: "/#experience" }
 - { name: Research, url: "/#research" }
 - { name: Leadership, url: "/#community" }
