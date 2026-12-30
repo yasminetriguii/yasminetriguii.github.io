@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="{{ site.lang }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{% assign desc = page.description | default: site.description %}{% if page.home %}{% assign heading = "Yasmine Trigui, mathematics and computer science" %}{% else %}{% capture heading %}{{ page.title }}, Yasmine Trigui{% endcapture %}{% endif %}
+<title>{{ heading }}</title>
+<meta name="description" content="{{ desc }}">
+<link rel="canonical" href="{{ site.url }}{{ page.url }}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{ heading }}">
+<meta property="og:description" content="{{ desc }}">
+<meta property="og:url" content="{{ site.url }}{{ page.url }}">
+<meta property="og:image" content="{{ site.url }}/assets/img/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Yasmine Trigui, beside flow lines from a queueing model on yellow">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffcf24">
+<link rel="icon" href="/assets/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/stix-two-text.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css">
+<script>document.documentElement.classList.add("js")</script>
+{% if page.home %}<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Yasmine Trigui","url":"{{ site.url }}/","email":"mailto:{{ site.email }}","sameAs":["{{ site.github }}","{{ site.linkedin }}"],"affiliation":{"@type":"CollegeOrUniversity","name":"University of Ottawa"},"knowsAbout":["Data science","Machine learning","Mathematics","Health data"]}
+</script>{% endif %}
+</head>
+<body class="{{ page.body }}">
+<a class="skip" href="#main">Skip to content</a>
+{{ content }}
+<script type="module" src="/assets/js/site.js"></script>
+</body>
+</html>
