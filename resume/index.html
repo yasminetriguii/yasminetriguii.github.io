@@ -1,0 +1,85 @@
+---
+layout: default
+title: Résumé
+body: resume
+description: Résumé of Yasmine Trigui. Data engineering, machine learning and mathematics at the University of Ottawa.
+---
+{% include topbar.html %}
+<main id="main" class="cv">
+<header>
+  <h1>Yasmine Trigui</h1>
+  <p>Ottawa, Canada. <a href="mailto:{{ site.email }}">{{ site.email }}</a>. <a href="{{ site.linkedin }}">linkedin.com/in/yasminetrigui</a>. <a href="{{ site.github }}">github.com/yasminetriguii</a>. <a href="{{ site.url }}/">yasminetriguii.github.io</a></p>
+  <p class="get"><a href="/assets/Yasmine-Trigui-Resume.pdf" download>Download as PDF</a></p>
+</header>
+
+<h2>Education</h2>
+<section>
+  <h3>University of Ottawa <span>September 2025 to April 2030</span></h3>
+  <p>Honours BSc Mathematics and Honours BSc Computer Science (Data Science). Faculties of Science and Engineering.</p>
+</section>
+
+<h2>Experience</h2>
+<section>
+  <h3>Skyworks Solutions, Ottawa <span>Incoming</span></h3>
+  <p>Data Analyst co-op, quality systems.</p>
+  <h3>Public Health Agency of Canada, Ottawa <span>July to December 2026</span></h3>
+  <p><strong>Data Scientist</strong>, Financial Modernization and Data Analytics, December 2026</p>
+  <ul>
+    <li>Worked on an assessment of where artificial intelligence could support financial operations, built in R. It began as a business case presented to the director and became a full project.</li>
+  </ul>
+  <p><strong>Data Engineer</strong>, Data Analytics and Modelling, July to November 2026</p>
+  <ul>
+    <li>Built and optimized Microsoft Fabric pipelines for financial data, supporting Power BI reports with more than 500 users and 2,500 views a month.</li>
+    <li>Developed an unsupervised machine learning pipeline in PySpark and scikit-learn, using K-Means and Isolation Forest, to flag unusual spending patterns for review.</li>
+    <li>Replaced an email approval process with a Power Apps tracker and presented it to more than 150 senior stakeholders. Twenty-one federal organizations expressed interest.</li>
+    <li>Ran full accessibility testing for an internal application, tracking each defect in Jira to closure.</li>
+  </ul>
+</section>
+
+<h2>Research</h2>
+<section>
+  <h3>Synthetic health data, TELUS and Vector Institute <span>May to September 2026</span></h3>
+  <p>Undergraduate research assistant with Dr. Colin Bellinger. Whether generated clinical records keep their analytical value while protecting patients, using train-on-synthetic, test-on-real evaluation and membership inference attacks.</p>
+  <h3>Risk in digital assets <span>November 2024 to May 2026</span></h3>
+  <p>Independent research with advisory input from Dr. David Moffette. Compared five assets with Canadian proof-of-funds requirements across more than seven kinds of risk, with GARCH volatility models on over ten years of data.</p>
+</section>
+
+<h2>Projects</h2>
+<section>
+  <h3><a href="{{ site.url }}/work/separatrix/">Separatrix</a> <span>Python, Azure, Bicep</span></h3>
+  <p>Predicts the longest traffic surge a cloud service can survive. All 23 test runs on Azure matched the prediction.</p>
+  <h3><a href="{{ site.url }}/work/compressed-log-search/">Compressed log search</a> <span>C++17</span></h3>
+  <p>A searchable log archive 28.5 times smaller than the text, against 18.2 for xz. Finds an identifier in 111 MB in 9.4 ms.</p>
+  <h3><a href="{{ site.url }}/work/fp8-exact-dot/">Exact FP8 dot product</a> <span>SystemVerilog, ModelSim, Quartus</span></h3>
+  <p>A hardware unit that sums exactly and rounds once. One million random test beats with no mismatch, and all 25 injected faults caught.</p>
+  <h3><a href="{{ site.url }}/work/limited-angle-ct/">Limited-angle CT</a> <span>MATLAB</span></h3>
+  <p>Image reconstruction from 30 to 90 degrees of real X-ray data, above the third-placed Helsinki challenge entry at all seven levels.</p>
+  <h3><a href="{{ site.url }}/work/prognosis-judgment/">Physician and model prognosis</a> <span>SPSS, Python</span></h3>
+  <p>Six-month survival in 7,472 patients. Doctors and a model perform equally (AUC 0.79) and better together (0.83).</p>
+  <h3><a href="{{ site.url }}/work/gpu-hall-layout/">GPU hall layout</a> <span>AutoLISP, AutoCAD</span></h3>
+  <p>Rack placement for a 127-node cluster that cuts installed cable by 48.9% and passes all twelve design checks.</p>
+  <h3><a href="{{ site.url }}/work/zoned-cold-plate/">Zoned cold plate</a> <span>SOLIDWORKS, in progress</span></h3>
+  <p>Liquid cooling for a 1,200 W accelerator, simulated to accept coolant 3.0 °C warmer than a uniform design.</p>
+</section>
+
+<h2>Leadership</h2>
+<section>
+  <h3>President, Medical Technology Society, University of Ottawa <span>2026 to 2027</span></h3>
+  <p>Leads the executive team. In fall 2026 the society raised more than $1,000 for CHEO and brought in about $1,400 in donated goods.</p>
+  <h3>Mentor and former three-season competitor, Technovation Girls <span>2019 to 2026</span></h3>
+  <p>Mentored a team that reached the 2026 global semifinals, from more than 3,600 projects in over 100 countries.</p>
+  <h3>Instructor, Engineering Outreach, University of Ottawa <span>May to July 2026</span></h3>
+  <p>Taught engineering and technology to young people, including Go ENG Girl and four Girl Guide workshops.</p>
+</section>
+
+<h2>Skills</h2>
+<section>
+  <p>Python, SQL, R, Java, C++, MATLAB, SystemVerilog. Microsoft Fabric, Power BI, DAX, PySpark, scikit-learn, pandas, SPSS. Azure, Bicep, Git, Jira, Power Apps. English and French.</p>
+</section>
+
+<h2>Certifications</h2>
+<section>
+  <p>TCPS 2: CORE. Standard First Aid with CPR and AED, Level C, to May 2028. WHMIS, December 2024.</p>
+</section>
+</main>
+{% include contact.html %}
