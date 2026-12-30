@@ -151,6 +151,8 @@ input::placeholder { color: #66709f; opacity: 1; }
 .standfirst + .piece { margin-top: 2.5rem; }
 .piece > * { max-width: 40rem; }
 .piece > :last-child { margin-bottom: 0; }
+
+.piece img.logo { margin: 1.25rem 0 1.5rem; }
 .piece h4 { margin: 2em 0 .5em; }
 .pieces { display: grid; gap: 4.5rem clamp(2.5rem, 7vw, 7rem); margin-top: 4.5rem; }
 .pieces h3 { font-size: clamp(1.75rem, 2.8vw, 2.375rem); }
@@ -363,7 +365,7 @@ html:not(.js) :is(.controls, .guess, .toggle button, .all, .choices, .knobs, .st
 .prose img.wide { max-width: 100%; margin: 0 auto; }
 .prose figure img { width: 100%; }
 .prose pre { background: #070d3a; color: #edf1ff; font: 500 1rem/1.6 ui-monospace, "Cascadia Code", Menlo, Consolas, monospace; padding: 1.4rem 1.5rem; margin-block: 2rem; white-space: pre-wrap; overflow-wrap: anywhere; max-width: 52rem; }
-.prose div.highlighter-rouge { max-width: 52rem; }
+.prose div.highlighter-rouge { max-width: 52rem; margin-block: 2rem; }
 .prose div.highlighter-rouge pre { margin-block: 0; }
 .prose div.highlight { margin: 0; }
 .prose :not(pre) > code { font: 600 .84em ui-monospace, Menlo, Consolas, monospace; background: #e3ebff; padding: .1em .3em; }
