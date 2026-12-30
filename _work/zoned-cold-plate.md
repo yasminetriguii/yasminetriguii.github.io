@@ -3,6 +3,8 @@ key: "zoned-cold-plate"
 title: "One cold plate, two very different sources of heat"
 name: "Zoned cold plate"
 order: 7
+field: "ice"
+essay: "four-errors-that-raised-no-error"
 description: "A liquid cold plate for a 1,200 W accelerator, with separate channel patterns over the processor and the memory. In progress."
 lead: "An AI accelerator puts a hot processor and cooler memory under the same piece of copper. Most of the design effort went into treating them differently."
 finding: "Coolant can arrive 3.0 °C warmer at a 1,200 W load, in simulation. Still in progress."
@@ -54,6 +56,11 @@ Zoning gains 3.0 °C of supply temperature and costs 50% more pressure drop. The
 For a while the optimizer kept choosing the thickest base it was allowed. An answer pressed against the edge of its range usually means the model is missing a cost, and here it was conduction through the base, worth about 17 °C at 4 mm. Once that was included, the thickest base stopped winning and the thinnest one took its place. I threw out every earlier number.
 
 The second correction was structural. My hand estimate for the original 1.5 mm mounting flange was comfortable. The stress model put the peak at 303 MPa, above the yield strength of the copper. Thickening the flange to 4 mm brings the peak down to 62 MPa, and it is also the reason the flow simulations have to be run again.
+
+<figure>
+<img src="/assets/img/evidence/plate-stress.webp" width="1100" height="780" loading="lazy" alt="Simulated stress in the cold plate flange, mostly deep blue with small bright areas at the inner corners.">
+<figcaption>Stress in the revised 4 mm flange, simulated in SOLIDWORKS.</figcaption>
+</figure>
 
 ## Before this could be built
 

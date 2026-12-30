@@ -1,7 +1,7 @@
-- { name: Experience, url: "/#experience" }
+- { name: Residuals, url: "/residuals/" }
 - { name: Projects, url: "/#work" }
+- { name: Experience, url: "/#experience" }
 - { name: Research, url: "/#research" }
 - { name: Leadership, url: "/#community" }
-- { name: Skills, url: "/#index" }
 - { name: Résumé, url: "/resume/" }
 - { name: Contact, url: "/#contact" }

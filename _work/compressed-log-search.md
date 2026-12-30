@@ -3,6 +3,8 @@ key: "compressed-log-search"
 title: "Searching a log without unpacking it"
 name: "Compressed log search"
 order: 5
+field: "night"
+essay: "a-search-engine-that-says-no"
 description: "A C++17 storage engine that compresses system logs and answers exact searches without unpacking the archive."
 lead: "Logs are expensive to keep searchable and tedious to search once compressed. The way out begins with noticing that they were never really text."
 finding: "9.4 milliseconds to find one identifier in a 111 MB log, with the archive still compressed."

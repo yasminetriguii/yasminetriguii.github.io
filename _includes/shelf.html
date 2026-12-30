@@ -1,0 +1,3 @@
+<ol class="shelf">
+{% assign essays = site.residuals | sort: "order" %}{% for e in essays limit: include.limit %}<li><a href="{{ e.url }}"><b>{{ e.title }}</b><div><p>{{ e.deck }}</p><p class="meta">{{ e.topics }}. {% assign words = e.content | strip_html | number_of_words %}{{ words | divided_by: 220 | round }} minutes.</p></div></a></li>
+{% endfor %}</ol>

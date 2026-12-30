@@ -2,7 +2,7 @@
 
 Source of [yasminetriguii.github.io](https://yasminetriguii.github.io), the portfolio of Yasmine Trigui.
 
-The site is written as a small publication. The front page opens with a short essay and seven covers, one for each technical project, and every project states its result before giving the visitor something to try. The figures are drawn from the data in each project's repository.
+The site is written as a small publication. The front page opens with a live queueing model and seven covers, one for each technical project, and every project states its result before giving the visitor something to try. Longer essays are collected in [Residuals](https://yasminetriguii.github.io/residuals/). The figures are drawn from the data in each project's repository.
 
 ## How it is built
 
@@ -13,13 +13,17 @@ Every push to `main` runs the [workflow](.github/workflows/site.yml): build, tes
 | Path | Contents |
 |---|---|
 | `index.html` | Home page |
+| `_residuals/` | One Markdown file per essay |
 | `_work/` | One Markdown file per case study |
 | `_data/timeline.yml` | Experience, with dates |
+| `_data/logos.yml` | Official logos and the permission each one needs |
 | `_data/skills.yml`, `_data/refs.yml` | Skills index and the places it points to |
 | `resume/index.html` | Résumé page, also the source of the PDF |
 | `_layouts/`, `_includes/` | Page templates and shared parts |
 | `_includes/figures/` | Generated SVG figures |
 | `_includes/math/`, `data/equations.json` | Equations as MathML, and their LaTeX source |
+| `_includes/fig/`, `assets/js/essays.js` | Figures inside the essays |
+| `assets/js/hero.js` | Opening figure on the home page |
 | `assets/js/phase.js` | Queueing model behind the Separatrix figure |
 | `assets/js/questions.js` | Guesses, results and figure controls |
 | `assets/js/nav.js` | Top bar, menu and current section |
@@ -39,6 +43,39 @@ npm run build && npm test
 
 The tests cover three screen sizes. They check for console errors, broken links, sideways scrolling, accessibility violations found by axe, page weight, and every interaction on the home page.
 
+## Publish an essay
+
+1. On GitHub, open `_residuals/`, choose **Add file**, then **Create new file**. The file name becomes the address, so `my-next-essay.md` is published at `/residuals/my-next-essay/`.
+2. Paste this at the top and fill it in. Keep the quotation marks.
+
+```
+---
+title: "A title"
+deck: "One or two sentences shown under the title and in lists."
+summary: "A sentence of at least 50 characters for search engines."
+date: 2027-01-15
+order: 8
+field: "cobalt"
+project: "separatrix"
+thumb: "/assets/img/plates/phase.svg"
+topics: "Queueing theory"
+---
+```
+
+3. Write the essay in Markdown underneath and commit to `main`. It joins the list, the feed and the sitemap when the workflow finishes.
+
+`field` is the colour of the opening: `cobalt`, `night`, `sky` or `ice`. `order` sets its place in the list, lowest first. `project` is the key of a project in `_work/`; leave the line out if there isn't one. The word count and reading time are automatic.
+
+| To add | Write |
+|---|---|
+| A section | `## Heading` |
+| A reference | `[^1]` in the text, and `[^1]: Author, title, year.` at the end |
+| Code | A block between lines of three backticks |
+| A picture | Put the file in `assets/img/evidence/` and copy a `<figure>` from another essay |
+| An equation | Add its LaTeX to `data/equations.json`, run `npm run math`, then `{% include math/name.html %}` |
+
+Links shared on social media show the general preview image until `npm run build && npm run share` has been run in a Codespace. The tests pick up new essays by themselves.
+
 ## Common edits
 
 All of these can be done in GitHub's web editor.
@@ -50,9 +87,15 @@ All of these can be done in GitHub's web editor.
 - **Refresh the social previews:** run `npm run build && npm run share`.
 - **Update the résumé:** edit `resume/index.html`, then run `npm run build && npm run resume` in a Codespace to print the PDF again.
 
-## Colour
+## Colour and type
 
-The page is white. Each project has its own field of colour, defined once in `assets/css/site.css` under "Fields" and used by its cover, its figures and its article. The covers are standalone SVG files, so `scripts/make_figures.py` repeats those colours.
+Everything is printed in one ink, blue, at four strengths: cobalt `#1238e0`, night `#070d3a`, sky `#9cbdff` and ice `#e3ebff`, with white paper. There is no black or grey. The only other colour is orange, and it always marks something that failed, was flagged or was lost. The fields are defined once in `assets/css/site.css`. The covers are standalone SVG files, so `scripts/make_figures.py` repeats those colours.
+
+Headings use Anybody, a variable typeface that can change width. Labels use Schibsted Grotesk and reading text uses Source Serif 4.
+
+## Logos
+
+`_data/logos.yml` holds one entry per organization, with the permission each logo needs. Adding a file name to an entry shows the logo beside the matching role. Logos stay in their official colours on white.
 
 ## Figures
 
@@ -74,4 +117,4 @@ Every interaction works from the keyboard, results are readable without JavaScri
 
 ## Licences
 
-Code is under the MIT License. Text and résumé are not licensed for reuse. Schibsted Grotesk, Source Serif 4 and STIX Two Math are under the SIL Open Font License, included in `assets/fonts/`. CT images derive from the [Helsinki Tomography Challenge 2022 dataset](https://doi.org/10.5281/zenodo.8041800), CC BY 4.0.
+Code is under the MIT License. Text and résumé are not licensed for reuse. Anybody, Schibsted Grotesk, Source Serif 4 and STIX Two Math are under the SIL Open Font License, included in `assets/fonts/`. CT images derive from the [Helsinki Tomography Challenge 2022 dataset](https://doi.org/10.5281/zenodo.8041800), CC BY 4.0. The Technovation logo belongs to Technovation and is used unaltered under its brand guide.

@@ -1,0 +1,20 @@
+---
+layout: default
+---
+<div class="read" aria-hidden="true"></div>
+{% include topbar.html %}
+<main id="main" class="case">
+<article>
+  <header class="case-head field f-{{ page.field }}">
+    <h1>{{ page.title }}</h1>
+    <p class="standfirst">{{ page.deck }}</p>
+    {% assign words = content | strip_html | number_of_words %}<p class="byline"><b>{{ page.date | date: "%-d %B %Y" }}.</b> {{ page.topics }}. {{ words | divided_by: 220 | round }} minutes.</p>
+    {% if page.project %}{% assign p = site.work | where: "key", page.project | first %}<p class="links"><a href="{{ p.url }}">The project behind it</a> <a href="{{ p.repo }}">Code and data</a></p>{% endif %}
+  </header>
+  <div class="prose">
+{{ content | remove: ' role="doc-noteref"' | remove: ' role="doc-endnote"' }}
+  </div>
+</article>
+{% assign items = site.residuals | sort: "order" %}{% assign next = items[page.order] | default: items[0] %}<p class="next field f-{{ next.field }}"><a href="{{ next.url }}"><span>Next in Residuals</span> <b>{{ next.title }}</b> {{ next.deck }}</a></p>
+</main>
+{% include contact.html %}

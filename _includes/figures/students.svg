@@ -1,0 +1,3 @@
+<svg class="fig count-dots-svg" viewBox="0 0 850 400" role="img" aria-label="3,349 dots, one for each young person in the programs.">
+<defs><pattern id="students" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="2.9"/></pattern></defs><rect width="850" height="390" fill="url(#students)"/><rect y="390" width="340" height="10" fill="url(#students)"/>
+</svg>

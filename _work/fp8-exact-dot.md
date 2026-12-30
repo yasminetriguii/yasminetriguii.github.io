@@ -3,6 +3,8 @@ key: "fp8-exact-dot"
 title: "Why two correct chips can disagree"
 name: "Exact FP8 dot product"
 order: 3
+field: "sky"
+essay: "the-sum-that-stopped"
 description: "An FP8 dot-product unit in SystemVerilog that sums exactly and rounds once, with a fault-injection study of its own testbench."
 lead: "Give two AI accelerators the same numbers and they may return different sums, with neither of them at fault. This hardware unit removes the disagreement, and then turns to the harder matter of whether its own tests can be believed."
 finding: "One answer for all 440 test vectors, in whatever order the numbers were added."

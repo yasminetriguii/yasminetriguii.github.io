@@ -3,6 +3,8 @@ key: "gpu-hall-layout"
 title: "Nearly half the cable was a choice"
 name: "GPU hall layout"
 order: 6
+field: "cobalt"
+essay: "a-hundred-millimetres-of-concrete"
 description: "Rack placement and cable routing for a 127-node GPU cluster, solved and audited inside AutoCAD."
 lead: "An AI cluster needs a great deal of cable, and it is easy to assume the hardware dictates how much. In this hall, the floor plan was responsible for almost half of it."
 finding: "Cables over the recommended length went from 111 to none, without moving an aisle."
@@ -53,6 +55,11 @@ The best layout uses 48.9% less cable with the aisles exactly where they were. S
 ## A hundred millimetres of concrete
 
 I added a check on column size late in the project as a sanity test, and it turned out to be one of the more important results. With columns of 600 mm where I had assumed 500, the six rows drop to 125 rack positions and the cluster no longer fits. A detail that belongs to the structural engineer decides whether the network engineer’s problem has a solution.
+
+<figure class="wide">
+<img src="/assets/img/evidence/hall-tray.webp" width="1270" height="927" loading="lazy" alt="AutoCAD window showing a plan of the hall in which a horizontal cable tray passes through a line of columns.">
+<figcaption>The first drawing of the final layout in AutoCAD, with the tray running through the columns. The auditor found it.</figcaption>
+</figure>
 
 ## What the drawing leaves out
 

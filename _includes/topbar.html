@@ -1,7 +1,7 @@
-<header class="topbar">
+<header class="topbar{% if page.field %} field f-{{ page.field }}{% endif %}">
   <a class="mark" href="/"{% if page.home %} aria-current="page"{% endif %}>Yasmine Trigui</a>
   <nav aria-label="Site">
-    {% for link in site.data.nav %}<a href="{{ link.url }}"{% if page.url == link.url %} aria-current="page"{% endif %}>{{ link.name }}</a>
+    {% for link in site.data.nav %}<a href="{{ link.url }}"{% if page.url == link.url or page.collection == "residuals" and link.name == "Residuals" %} aria-current="page"{% endif %}>{{ link.name }}</a>
     {% endfor %}
   </nav>
   <details class="menu">
