@@ -71,15 +71,17 @@ test("every project states its title and finding before any interaction", async 
   for (const project of await page.locator(".project").all()) {
     await expect(project.locator("h3")).toBeVisible();
     await expect(project.locator(".key")).toBeVisible();
-    await expect(project.getByRole("link", { name: "Case study" })).toBeVisible();
+    await expect(project.getByRole("link", { name: "Read the full story" })).toBeVisible();
     await expect(project.getByRole("link", { name: "Code" })).toBeVisible();
   }
 });
 
-test("pointing at a project in the contents shows its figure", async ({ page }, info) => {
-  test.skip(info.project.name !== "desktop", "only where there is a pointer");
-  await page.locator(".toc a", { hasText: "GPU hall layout" }).hover();
-  await expect(page.locator(".cover img")).toHaveAttribute("src", /hall\.svg/);
+test("the front page has a cover for every project, and each leads to its article", async ({ page }) => {
+  const covers = page.locator(".cover");
+  await expect(covers).toHaveCount(7);
+  const title = await covers.nth(4).locator("b").innerText();
+  await covers.nth(4).click();
+  await expect(page.locator("h1")).toHaveText(title);
 });
 
 test("the menu opens, closes and leads to a section on small screens", async ({ page }, info) => {

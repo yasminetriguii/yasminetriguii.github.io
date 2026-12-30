@@ -30,11 +30,11 @@ for (const path of pages) {
 }
 
 for (const w of work) {
-  test(`${w} explains its mathematics, validation and limits`, async ({ page }) => {
+  test(`${w} shows its mathematics, results and evidence`, async ({ page }) => {
     await page.goto(`/work/${w}/`);
-    for (const name of ["Mathematics", "Validation", "Limits", "Evidence"]) {
-      await expect(page.getByRole("heading", { name, exact: true })).toBeVisible();
-    }
+    expect(await page.locator(".prose h2").count()).toBeGreaterThanOrEqual(5);
+    await expect(page.locator(".prose table")).toHaveCount(1);
+    expect(await page.locator(".evidence a").count()).toBeGreaterThanOrEqual(4);
     expect(await page.locator(".eq math").count()).toBeGreaterThan(0);
   });
 }
