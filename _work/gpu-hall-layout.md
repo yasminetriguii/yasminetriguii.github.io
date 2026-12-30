@@ -1,11 +1,12 @@
 ---
 key: "gpu-hall-layout"
-title: "GPU hall layout"
+title: "Nearly half the cable was a choice"
+name: "GPU hall layout"
 order: 6
 description: "Rack placement and cable routing for a 127-node GPU cluster, solved and audited inside AutoCAD."
-lead: "Fitting a 127-server AI cluster around six structural columns, and finding out how much of its cabling is decided by where the racks go."
-finding: "Brought 111 over-length cables down to zero without moving an aisle."
-significance: "Cable length limits how a GPU cluster can be built, and rack positions are usually chosen by convention. This project treats them as an optimization problem, solves it inside AutoCAD and has a separate program audit the finished drawing."
+lead: "An AI cluster needs a great deal of cable, and it is easy to assume the hardware dictates how much. In this hall, the floor plan was responsible for almost half of it."
+finding: "Cables over the recommended length went from 111 to none, without moving an aisle."
+significance: "NVIDIA’s design guide says how long a cable may be. It does not say how much cable the floor plan is responsible for, which struck me as the more useful thing to know. I set the problem in a hall with six awkward columns, solved it inside AutoCAD, and wrote a separate auditor that reads the finished drawing without trusting the solver. The auditor found a cable tray running straight through a column."
 tools: "AutoLISP, AutoCAD 2023"
 repo: "https://github.com/yasminetriguii/gpu-hall-layout"
 figure: "hall"
@@ -18,31 +19,27 @@ evidence:
   - {name: "Development log", url: "https://github.com/yasminetriguii/gpu-hall-layout/blob/main/DEVELOPMENT_LOG.md"}
 ---
 
-## Problem
+NVIDIA’s design guide for the DGX H100 SuperPOD allows 50 metres on its multimode links and recommends 30. Rack positions, meanwhile, are often settled by convention. I wanted to know what that convention costs, so I set up a test case: a 24 by 18 metre hall, interrupted by six structural columns, that must hold 127 servers and eight network racks.
 
-NVIDIA’s design guide for the DGX H100 SuperPOD allows 50 metres on its multimode links and recommends 30. It does not say how much cable the layout itself is responsible for. The test case is a 24 by 18 metre hall with six columns that must hold 127 servers and eight network racks.
+## Eight racks instead of 135
 
-## Approach
+My first idea was to let simulated annealing move all 135 racks at once. It would have run, and there would have been no good way of telling whether the answer was any good.
 
-An early plan was to anneal all 135 racks at once. Splitting the problem was better. If the eight network racks are fixed, placing the servers is an assignment problem that can be solved exactly, so the random search only has to move eight racks. A search over eight positions with an exact answer inside it is far easier to trust than a search over 135.
+Splitting the problem changed that. Once the eight network racks are fixed, placing the servers is an assignment problem, and assignment problems can be solved exactly. The random search is left with eight racks to move and an exact answer waiting inside every step.
 
-## Mathematics
+## The optimization
 
 For network rack positions *P*, let *L*<sub>*i*</sub>(*P*) be the switch that server *i* must reach and *d* the cable length along the trays. The layout solves
 
 {% include math/hall-assignment.html %}
 
-The inner minimum is a transportation problem, solved exactly by cancelling negative cycles. The outer one uses simulated annealing. Before either, a dynamic program registers the rows against the column grid to find how many rack positions the hall can hold.
+The inner minimum is a transportation problem, solved by cancelling negative cycles. The outer one uses simulated annealing. Before either begins, a dynamic program lines the rows up against the column grid to find how many rack positions the hall can hold. I had expected that step to show a gain from shifting the rows. It showed that the conventional spacing already gives the most positions six rows can have, so convention was right about that part.
 
-## Implementation
+## An auditor that does not trust the solver
 
-Everything is written in AutoLISP and runs in the drawing. The solver places racks and trays, draws the finished plan with dimensions, and exports schedules. The audit shares no data with the solver. It reads racks, trays and columns back from the drawing, routes every cable again with Dijkstra’s algorithm and checks twelve rules.
+Everything is written in AutoLISP and runs inside the drawing. The solver places racks and trays, draws the finished plan with dimensions and exports the schedules. A second program then starts from the drawing alone. It reads back the racks, trays and columns, routes every cable again with Dijkstra’s algorithm and checks twelve design rules.
 
-## Validation
-
-Eighteen boundary tests, most of them one millimetre either side of a rule, all gave the right verdict. None of 24,875 rack swaps shortened a finished layout. Solver and audit totals agree to 0.1 metres on all five layouts.
-
-## Results
+It justified itself almost immediately. The tightest layout passed the solver and failed the audit, because a cable tray ran straight through a line of columns. The solver had placed trays at a fixed distance from the racks and had never been told that columns were solid. I changed the tray rule and solved that layout again from the start.
 
 | Layout | Installed cable | Cables over 30 m | Audit |
 |---|---|---|---|
@@ -51,12 +48,12 @@ Eighteen boundary tests, most of them one millimetre either side of a rule, all 
 | Rack positions optimized | 28,913 m | 0 | 12 of 12 |
 | Racks and cross trays optimized | 21,708 m | 0 | 12 of 12 |
 
-The best layout uses 48.9% less cable with no change to the aisles. It also depends on the columns. At 600 mm instead of 500 mm, the six rows drop to 125 rack positions and the cluster no longer fits.
+The best layout uses 48.9% less cable with the aisles exactly where they were. Solver and audit totals agree to 0.1 metres on all five layouts, and none of 24,875 rack swaps shortened a finished one. Eighteen boundary tests, most of them a millimetre either side of a rule, all gave the right verdict.
 
-## What went wrong
+## A hundred millimetres of concrete
 
-The tightest layout passed the solver and failed the audit, because a cable tray ran straight through a line of columns. The tray rule was changed and the layout solved again. That one defect justified building the audit as a separate program.
+I added a check on column size late in the project as a sanity test, and it turned out to be one of the more important results. With columns of 600 mm where I had assumed 500, the six rows drop to 125 rack positions and the cluster no longer fits. A detail that belongs to the structural engineer decides whether the network engineer’s problem has a solution.
 
-## Limits
+## What the drawing leaves out
 
-The hall is synthetic. Airflow, power, floor loading and fire code are not assessed. The search does not prove that the best layout found is the best possible one, and pulling network racks together also concentrates the risk of a leak or power fault.
+The hall is synthetic, and airflow, power, floor loading and fire code are not assessed. The search does not prove that the best layout found is the best possible one. Pulling the network racks together also has a cost that cable length cannot express, since a single leak or power fault could now reach more of them.
