@@ -1,0 +1,13 @@
+{
+  "name": "yasminetriguii.github.io",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "bundle exec jekyll build",
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.10.0",
+    "@playwright/test": "^1.50.0"
+  }
+}
