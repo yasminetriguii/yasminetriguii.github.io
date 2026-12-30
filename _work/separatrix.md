@@ -3,6 +3,8 @@ key: "separatrix"
 title: "The outage that outlives its cause"
 name: "Separatrix"
 order: 1
+field: "night"
+essay: "serve-everyone-help-nobody"
 description: "A queueing model that predicts the longest traffic surge a cloud service can survive, tested by collapsing a real service on Azure."
 lead: "Once enough clients are retrying, a cloud service can stay down at a load it was handling comfortably a minute earlier. I wanted to know exactly how long it has before that happens."
 finding: "All 23 outcomes on Azure matched the prediction, including the services that never recovered."
@@ -54,6 +56,11 @@ The models put the limit between 4.7 and 5.6 seconds of doubled traffic. Every s
 | Azure runs without safeguards | 19 of 19 predicted correctly |
 | Azure runs with a safeguard | 4 of 4 predicted correctly |
 | Twelve simulated configurations | Predicted limit within 8.7% of the simulated one |
+
+<figure class="wide">
+<img src="/assets/img/evidence/separatrix-app.webp" width="1120" height="660" loading="lazy" alt="The Separatrix web application. Sliders on the left set traffic, workers and retries, and the chart shows the boundary between recovering and never recovering.">
+<figcaption>The live application. With these settings, five seconds of doubled traffic is enough.</figcaption>
+</figure>
 
 ## The safeguard that does not work
 

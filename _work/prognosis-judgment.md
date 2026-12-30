@@ -3,6 +3,8 @@ key: "prognosis-judgment"
 title: "What a doctor knows that a model does not"
 name: "Physician and model prognosis"
 order: 4
+field: "ice"
+essay: "right-about-different-people"
 description: "A survival analysis comparing physicians with a physiology-based model at predicting six-month outcomes in 7,472 patients."
 lead: "On paper, physicians and a statistical model were equally good at predicting who would survive six months. They were right about different patients."
 finding: "Equally accurate apart, better together. Combining the two raised the AUC from about 0.79 to 0.826."
