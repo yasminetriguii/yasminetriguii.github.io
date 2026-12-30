@@ -20,4 +20,4 @@ defaults:
   - scope: { path: "", type: work }
     values: { layout: work }
 
-exclude: [README.md, LICENSE, DEVELOPMENT_LOG.md, Gemfile, Gemfile.lock, package.json, package-lock.json, playwright.config.js, node_modules, tests, test-results, playwright-report, scripts, data]
+exclude: [README.md, LICENSE, DEVELOPMENT_LOG.md, Gemfile, Gemfile.lock, package.json, package-lock.json, playwright.config.js, node_modules, vendor, tests, test-results, playwright-report, scripts, data]
