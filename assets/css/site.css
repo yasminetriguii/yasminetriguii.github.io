@@ -94,7 +94,7 @@ input::placeholder { color: #66709f; opacity: 1; }
 
 /* Opening: the name at full measure, and under it the model the first paragraph describes */
 .hero { position: relative; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr); padding: 0 var(--pad); }
-.hero h1 { font-size: 7.35vw; font-size: min(7.35vw, 9.6rem); font-weight: 900; font-stretch: 150%; line-height: .9; letter-spacing: -.05em; margin: .12em 0 .28em -.05em; white-space: nowrap; }
+.hero h1 { font-size: calc((100vw - 2 * var(--pad)) / 12.3); font-weight: 900; font-stretch: 150%; line-height: .9; letter-spacing: -.05em; margin: .12em 0 .28em -.05em; white-space: nowrap; }
 .letter { position: relative; z-index: 1; padding-bottom: clamp(2rem, 5vw, 4.5rem); }
 .letter > * { max-width: 35rem; }
 .letter p:not(.standfirst, .links) { color: var(--soft); }
