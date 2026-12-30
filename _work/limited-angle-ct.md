@@ -40,7 +40,7 @@ Scores are out of 3, for three test objects at each level.
 
 It scores above third place at all seven levels. The errors also sit where the theory says they must. Where a ray touches the edge side-on, 96% of the boundary is within half a millimetre. For the least visible directions it is 18%.
 
-![All 21 test reconstructions, three at each of seven angular ranges. Errors are marked in colour and grow as the range shrinks.](/assets/img/ct-gallery.webp){: width="1797" height="932" loading="lazy" .wide}
+![All 21 test reconstructions, three at each of seven angular ranges. Errors are marked in colour and grow as the range shrinks.](/assets/img/ct-gallery.webp){: srcset="/assets/img/ct-gallery-small.webp 900w, /assets/img/ct-gallery.webp 1797w" sizes="(min-width: 60rem) 70vw, 92vw" width="1797" height="932" loading="lazy" .wide}
 
 ## Limits
 
