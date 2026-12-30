@@ -4,9 +4,8 @@ deck: "When a scanner sees only part of the circle, some edges leave no trace in
 summary: "Which edges a partial CT scan can see is decided by geometry before any algorithm is chosen. That makes it possible to predict where an image will be wrong."
 date: 2026-12-30
 order: 4
-field: cobalt
 project: limited-angle-ct
-thumb: /assets/img/ct-method-small.webp
+thumb: /assets/img/ct-split.webp
 topics: "Inverse problems, medical imaging"
 ---
 

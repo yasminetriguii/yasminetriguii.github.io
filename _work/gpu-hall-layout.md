@@ -3,7 +3,6 @@ key: "gpu-hall-layout"
 title: "Nearly half the cable was a choice"
 name: "GPU hall layout"
 order: 6
-field: "cobalt"
 essay: "a-hundred-millimetres-of-concrete"
 description: "Rack placement and cable routing for a 127-node GPU cluster, solved and audited inside AutoCAD."
 lead: "An AI cluster needs a great deal of cable, and it is easy to assume the hardware dictates how much. In this hall, the floor plan was responsible for almost half of it."
@@ -11,9 +10,8 @@ finding: "Cables over the recommended length went from 111 to none, without movi
 significance: "NVIDIA’s design guide says how long a cable may be. It does not say how much cable the floor plan is responsible for, which struck me as the more useful thing to know. I set the problem in a hall with six awkward columns, solved it inside AutoCAD, and wrote a separate auditor that reads the finished drawing without trusting the solver. The auditor found a cable tray running straight through a column."
 tools: "AutoLISP, AutoCAD 2023"
 repo: "https://github.com/yasminetriguii/gpu-hall-layout"
-figure: "hall"
 plate: "/assets/img/plates/hall.svg"
-caption: "Drawn from the project’s rack schedule. The four tints mark the server groups, black marks the network racks and burgundy marks the columns. Real cables follow overhead trays, so the straight lines show which rack connects to which switch."
+caption: "Drawn from the project’s rack schedule. The four tints mark the server groups, the darkest racks hold the network switches and the grey squares are columns. Real cables follow overhead trays, so the straight lines show which rack connects to which switch."
 evidence:
   - {name: "Results summary", url: "https://github.com/yasminetriguii/gpu-hall-layout/blob/main/results/summary.csv"}
   - {name: "Data dictionary and sources", url: "https://github.com/yasminetriguii/gpu-hall-layout/blob/main/docs/DATA_DICTIONARY.md"}

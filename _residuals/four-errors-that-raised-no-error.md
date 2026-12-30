@@ -4,8 +4,7 @@ deck: "Across seven projects, the bugs that crashed were a nuisance. The ones th
 summary: "A swallowed command, a shortened scan, a macro that did nothing and a success rate above 100%. Each was caught by a number that could not be true."
 date: 2026-12-30
 order: 7
-field: ice
-thumb: /assets/img/evidence/plate-stress.webp
+thumb: /assets/img/plate-uniform.webp
 topics: "Method, scientific software"
 ---
 
@@ -28,7 +27,7 @@ COXREG time180 WITH logit_model logit_phys ...
 
 A question mark is not a period. As far as SPSS was concerned the comment was still going, so it read the next command as further commentary, politely, to its end. The analysis had been turned into prose by a punctuation mark.
 
-The gap showed only when the output was read against the plan, which said that a test belonged in that place. If the plan had been written after the results, as plans sometimes are, I might never have noticed that anything was missing.
+The gap showed only when the output was read against the plan, which said that a test belonged in that place. If the plan had been written after the results, nothing would have looked missing.
 
 ## 2. More data, no better
 
@@ -38,6 +37,8 @@ One detail was odd. The 60-degree scans were doing no better than the 30-degree 
 
 Twice the data ought to help. If it doesn't, either the method is ignoring the data or the data are not what you think. Plotting the reconstructions showed whole holes displaced along the beam, which 60 degrees of measurements should make impossible. The explanation was that some of the arcs had been told to start near the end of the scan. They ran past 360 degrees, there was nothing there, and the code gave me whatever remained. In one case my 60-degree arc was 10 degrees long.
 
+{% include fig/clipped.html %}
+
 Selecting too much of an array and receiving a shorter array is a perfectly ordinary convenience. This is what replaced it:
 
 ```matlab
@@ -45,7 +46,7 @@ assert(startDeg >= a(1) - 1e-9 && startDeg + arcDeg <= a(end) + 1e-9, ...
     'Arc %g to %g deg leaves the measured range.', startDeg, startDeg + arcDeg);
 ```
 
-The entire parameter search was thrown away and repeated. The unsettling part is that the scores had been good. Had I looked only at the average, which was the number I had asked for, the mistake would have been built into everything afterwards.
+The entire parameter search was thrown away and repeated. The scores had been good, and anyone checking only the average would have kept them. The mistake would then have been built into everything afterwards.
 
 ## 3. The macro that changed nothing
 

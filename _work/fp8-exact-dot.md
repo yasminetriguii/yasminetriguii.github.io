@@ -3,7 +3,6 @@ key: "fp8-exact-dot"
 title: "Why two correct chips can disagree"
 name: "Exact FP8 dot product"
 order: 3
-field: "sky"
 essay: "the-sum-that-stopped"
 description: "An FP8 dot-product unit in SystemVerilog that sums exactly and rounds once, with a fault-injection study of its own testbench."
 lead: "Give two AI accelerators the same numbers and they may return different sums, with neither of them at fault. This hardware unit removes the disagreement, and then turns to the harder matter of whether its own tests can be believed."
@@ -11,9 +10,8 @@ finding: "One answer for all 440 test vectors, in whatever order the numbers wer
 significance: "The specification for 8-bit floating point defines the numbers and leaves the arithmetic to whoever builds the chip. Because rounding depends on order, two correct designs can return different sums for the same inputs. The range of FP8 is small enough that an exact accumulator needs only 80 bits, so I built one. Then I injected 25 deliberate faults to find out which mistakes my own tests would have missed."
 tools: "SystemVerilog, ModelSim-Altera 10.1d, Quartus II 13.0sp1"
 repo: "https://github.com/yasminetriguii/fp8-exact-dot"
-figure: "ones"
 plate: "/assets/img/plates/ones.svg"
-caption: "Adding 4,096 ones, four per step. The rounded total reaches 1,024 and stops."
+caption: "The total is rounded after every step of four, as a chip with an 8-bit accumulator would do it."
 report: "https://github.com/yasminetriguii/fp8-exact-dot/blob/main/docs/fp8_exact_dot_report.pdf"
 evidence:
   - {name: "Technical report (PDF)", url: "https://github.com/yasminetriguii/fp8-exact-dot/blob/main/docs/fp8_exact_dot_report.pdf"}
@@ -24,6 +22,8 @@ evidence:
 ---
 
 AI accelerators spend most of their time on dot products, and 8-bit floating point has become a common input format for them. The specification settles what the numbers are and leaves the arithmetic open. Since rounding depends on order, two correct chips can disagree about the same inputs, and a single chip can disagree with itself when the work is divided differently.
+
+{% include fig/spacing.html %}
 
 That raised a question about numbers and another about testing. How often does order change the answer, and can it be predicted from the format alone? And if my unit had a bug, how long would it take my tests to notice?
 

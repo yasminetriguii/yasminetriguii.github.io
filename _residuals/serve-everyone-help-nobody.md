@@ -4,7 +4,6 @@ deck: "During one experiment on Azure, eight workers spent almost a minute answe
 summary: "The obvious safeguard against a retry storm is to throw away expired requests. It failed, and the reason is a small piece of queueing theory."
 date: 2026-12-30
 order: 1
-field: night
 project: separatrix
 thumb: /assets/img/plates/phase.svg
 topics: "Queueing theory, cloud reliability"
@@ -22,13 +21,15 @@ Some numbers make the trap easier to see. The service had 8 workers, each finish
 
 Now suppose everything times out and clients retry up to three times. Each original request becomes four attempts, and 56 a second becomes 224. The service is now almost three times over capacity, and the thing keeping it there is its own slowness. Removing the surge that started this changes nothing, because the surge is no longer what is feeding the queue.
 
+{% include fig/retries.html %}
+
 In general, a service at load ρ whose clients make up to *r* retries can become stuck when
 
 {% include math/separatrix-saddle.html %}
 
 The left-hand condition says when the trap exists at all. The right-hand one locates its edge, by giving the backlog *q*\* at which the probability of timing out, *p*, reaches a critical value. With ρ = 0.7 and three retries that value is exactly 0.4. Once two in five arrivals are timing out, the retries they generate use up all the spare capacity, and the service is balanced on a point from which it can fall either way.
 
-There is something pleasing about how exact that balance is. At the tipping point the retries arrive at 24 a second. The spare capacity is 80 minus 56, which is also 24. The equilibrium comes out of a page of probability, and it can be checked with one line of subtraction.
+The balance is exact. At the tipping point the retries arrive at 24 a second. The spare capacity is 80 minus 56, which is also 24. The equilibrium comes out of a page of probability, and it can be checked with one line of subtraction.
 
 ## The sensible fix
 

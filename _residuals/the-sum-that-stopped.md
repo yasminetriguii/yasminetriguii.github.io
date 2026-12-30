@@ -4,7 +4,6 @@ deck: "Ask one common kind of AI arithmetic to add the number one 4,096 times an
 summary: "Rounding makes addition depend on order. Working out exactly when it matters turned out to be easier than finding out whether my own tests could be trusted."
 date: 2026-12-30
 order: 2
-field: sky
 project: fp8-exact-dot
 thumb: /assets/img/plates/ones.svg
 topics: "Computer arithmetic, hardware verification"
@@ -20,13 +19,15 @@ No overflow has occurred and no flag is raised. The format can represent numbers
 
 Floating-point numbers are not evenly spaced. With 8 significant bits there are 128 representable values between 512 and 1,024, so neighbours are 4 apart. Between 1,024 and 2,048 there are again 128, and neighbours are 8 apart. Adding 4 to 1,024 therefore lands exactly halfway between two numbers that exist. The standard rule sends ties to whichever neighbour has an even last digit. That is 1,024, so the total rounds back to where it started, and it will do so every time.
 
+{% include fig/spacing.html %}
+
 You can move the wall by changing the precision or the size of each step.
 
 {% include fig/stagnation.html %}
 
-The pattern is worth a moment. A single extra bit doubles the reach. Adding more ones per step also helps, which is slightly absurd when you consider that the ones themselves have not changed, only the order in which they are combined.
+A single extra bit doubles the reach. Adding more ones per step also helps, which is slightly absurd when you consider that the ones themselves have not changed, only the order in which they are combined.
 
-And that is the real subject. Addition is supposed to be indifferent to order. Rounded addition is not, which means that two chips can both follow the rules and still disagree.
+Addition is supposed to be indifferent to order. Rounded addition is not, which means that two chips can both follow the rules and still disagree.
 
 ## Whose fault is that?
 
@@ -59,7 +60,7 @@ To find out, I sabotaged the design. Twenty-five realistic mistakes were built i
 <figcaption>Each row is a deliberate fault and each column a kind of random input. The cells show how long the bug took to be noticed. The cells marked "never" are the ones worth worrying about.</figcaption>
 </figure>
 
-The reason was slightly embarrassing. FP8 has few numbers, and a noticeable share of them are infinities or "not a number". A long packet of random bytes will probably contain at least one, and once it does, the answer is decided and the arithmetic underneath no longer matters. Only 41% of the packets had a finite result. The remaining 59% were testing whether the unit could recognise nonsense.
+The reason is simple. FP8 has few numbers, and a noticeable share of them are infinities or "not a number". A long packet of random bytes will probably contain at least one, and once it does, the answer is decided and the arithmetic underneath no longer matters. Only 41% of the packets had a finite result. The remaining 59% were testing whether the unit could recognise nonsense.
 
 So I rationed the special values, which exposed the arithmetic and promptly hid the faults in how special values are handled. No single recipe for random input was best at everything.
 

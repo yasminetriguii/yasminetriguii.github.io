@@ -3,7 +3,6 @@ key: "prognosis-judgment"
 title: "What a doctor knows that a model does not"
 name: "Physician and model prognosis"
 order: 4
-field: "ice"
 essay: "right-about-different-people"
 description: "A survival analysis comparing physicians with a physiology-based model at predicting six-month outcomes in 7,472 patients."
 lead: "On paper, physicians and a statistical model were equally good at predicting who would survive six months. They were right about different patients."
@@ -11,7 +10,6 @@ finding: "Equally accurate apart, better together. Combining the two raised the 
 significance: "Clinical models are usually judged alone, as though no physician had already seen the patient. The SUPPORT study makes a fairer comparison possible, because it recorded a doctor’s estimate and a model’s estimate for the same person on the same day. Working with 7,472 seriously ill adults, I asked what each source still adds once the other is known."
 tools: "IBM SPSS Statistics, Python, scikit-learn, statsmodels"
 repo: "https://github.com/yasminetriguii/prognosis-judgment-spss"
-figure: "calibration"
 plate: "/assets/img/plates/calibration.svg"
 caption: "Ten groups of patients, by predicted risk. Points on the diagonal would be perfect."
 report: "https://github.com/yasminetriguii/prognosis-judgment-spss/blob/main/report/technical_report.pdf"
@@ -45,6 +43,8 @@ A slope of 1 is ideal, and anything below it means the estimates are too extreme
 | Do they know the same things? | No. Combined, the AUC rises to 0.826 |
 | Who is better calibrated? | The model, with a slope of 0.94 against 0.62 |
 | Who is right when they differ by 20 points or more? | Neither. The truth lies between them |
+
+{% include fig/disagreement.html %}
 
 I read this as an argument against showing a clinician a single blended score. The disagreement is itself informative, so a useful tool would display both estimates and treat a large gap as a reason to talk about the patient.
 
