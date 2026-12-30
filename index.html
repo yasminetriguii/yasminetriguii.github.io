@@ -6,29 +6,46 @@ body: home
 {% include topbar.html %}
 <main id="main">
 {% assign projects = site.work | sort: "order" %}
-<section class="front" aria-label="Introduction">
+<section class="hero field f-cobalt" aria-label="Introduction">
   <h1>Yasmine Trigui</h1>
   <div class="letter">
     <p class="standfirst">Partway through an outage, a cloud service that is about to recover and one that never will can look nearly identical on a dashboard. What separates them is how many clients are waiting to try again, and with the right model that can be worked out before anything breaks.</p>
-    <p>A surprising number of problems turn out to have that shape, where the fact that decides the outcome is not the one being displayed. A CT scanner that can only travel partway around an object has to account for edges its rays never touched. A public agency with 1,351 budget profiles, and no record of which ones were ever a problem, still has to choose where a reviewer should look first.</p>
-    <p>Most of my work sits in that gap between what can be measured and what somebody needs to know. This site collects it, from hardware arithmetic to public health finance, along with the wrong turns, which usually explain the method better than the result does.</p>
-    <p class="links"><a href="#experience">Experience</a> <a href="#work">Projects</a> <a href="/resume/">Résumé</a> <a href="mailto:{{ site.email }}">Email</a></p>
+    <p>A surprising number of problems have that shape, where the fact that decides the outcome is not the one being displayed. A CT scanner that can only travel partway around an object has to account for edges its rays never touched. A public agency with 1,351 budget profiles, and no record of which ones were ever a problem, still has to choose where a reviewer should look first.</p>
+    <p>Most of my work sits in that gap between what can be measured and what somebody needs to know. This site collects it, along with the wrong turns, which usually explain the method better than the result does.</p>
+    <p class="links"><a href="/residuals/">Essays</a> <a href="#work">Projects</a> <a href="#experience">Experience</a> <a href="/resume/">Résumé</a></p>
   </div>
-  {% for p in projects %}<a class="cover field f-{{ p.key }}{% if forloop.first %} lead-cover{% endif %}" href="{{ p.url }}"><img src="{{ p.plate }}" alt=""{% if forloop.first == false %} loading="lazy"{% endif %}><span><b>{{ p.title }}</b> <i>{{ p.finding }}</i></span></a>
+  <div class="stream" aria-hidden="true"><img src="/assets/img/plates/stream.svg" width="1000" height="860" alt=""><canvas></canvas>
+    <p>Point anywhere to start a service there. White paths recover. <b>Orange ones never do.</b></p>
+  </div>
+</section>
+
+<section class="covers" aria-label="The seven projects">
+  {% for p in projects %}<a class="cover field f-{{ p.field }} c-{{ p.key }}" href="{{ p.url }}" style="view-transition-name:{{ p.key }}"><img src="{{ p.plate }}" alt="" loading="lazy"><span><b>{{ p.title }}</b> <i>{{ p.finding }}</i></span></a>
   {% endfor %}
+</section>
+
+<section class="section" id="residuals" aria-labelledby="rs-h">
+  <h2 id="rs-h">Residuals</h2>
+  <p class="defn">In statistics, a residual is what is left over once a model has explained everything it can. These essays are about that part of each project: the failures, the surprises and the results nobody asked for.</p>
+{% include shelf.html limit=4 %}
+  <p class="links" style="margin:1.5rem 0 0"><a href="/residuals/">All {{ site.residuals | size }} essays</a></p>
 </section>
 
 <section class="section" id="experience" aria-labelledby="exp-h">
   <h2 id="exp-h">What I have worked on</h2>
   <p class="standfirst">On a project of my own I get to choose the question. At work the question already belongs to somebody, and so do the consequences of answering it badly.</p>
 
+  <figure class="dots field f-night">{% include figures/profiles.svg %}<figcaption>One dot for each profile, with the 68 flagged ones picked out. The counts are real and the positions are random.</figcaption></figure>
+
   <article class="piece long" id="phac">
-    <h3>Which of 1,351 budgets deserves a second look</h3>
+    <header>
+    <p class="kind k-work">Employment</p>
+    {% include logo.html of="phac" %}<h3>Which of 1,351 budgets deserves a second look</h3>
     <p class="byline"><b>Public Health Agency of Canada, Ottawa.</b> Data Engineer, Data Analytics and Modelling, July to November 2026. Data Scientist, Financial Modernization and Data Analytics, December 2026.</p>
+    </header>
     <p>A laboratory and a policy office can be given the same amount of money and spend it on completely different schedules, both of them perfectly reasonable. That makes “unusual” a slippery word in public finance, and it was the word my main project at the agency depended on.</p>
     <p>There were 1,351 cost-centre fiscal profiles to examine and no labels saying which had been a problem in the past, so nothing existed for a classifier to learn from. Before choosing an algorithm I had to settle what a profile should be compared with. Its own history is one sensible answer, and other centres like it at the same point in the fiscal year is another. K-Means handles the second by grouping profiles that behave alike, while Isolation Forest finds the ones that are easy to separate from everything else.</p>
     <p>The finished pipeline, in PySpark and scikit-learn, flagged 68 profiles for financial review. A flag carries no accusation. It moves a profile up the pile, where a person who knows the program can decide whether the pattern has an ordinary explanation.</p>
-    <figure class="dots field f-night">{% include figures/profiles.svg %}<figcaption>One dot for each profile, with the 68 flagged ones picked out. The counts are real and the positions are random.</figcaption></figure>
 
     <h4>Underneath the reports</h4>
     <p>A model like that is only as good as the data arriving beneath it. I built and tuned the Microsoft Fabric pipelines that move the financial data into Power BI reports with more than 500 users and over 2,500 views a month, an audience large enough that a quiet error upstream reaches a lot of people before anyone questions it. Computing capacity was finite, so I also measured what the automated reports cost to run.</p>
@@ -38,13 +55,15 @@ body: home
     <p>Approvals were being tracked by email, which works for as long as everybody remembers the exceptions. Moving them into a central Power Apps tracker meant writing the business rules down first, and that proved to be most of the design. I presented the result to more than 150 senior stakeholders, deputy chief financial officers among them, and 21 federal organizations expressed interest. A related question, who may see which financial report, became a SQL workflow for handling row-level security requests by branch. I also ran the full accessibility testing for an internal application and followed each defect through Jira until it was closed.</p>
 
     <h4>An assistant that admits doubt</h4>
-    <p>With the National Research Council of Canada, I led the proposal for an assistant that would answer financial coding questions in plain language. The guidance it needs is spread across more than 1,000 reference documents, so the design retrieves the relevant passages before answering and reports how confident it is. I cared about that score more than about fluency, because a persuasive wrong answer in this setting ends up in the accounts. The proposal sets out the architecture and what it would need to run within real computing limits. It has not been deployed.</p>
+    <p>With the National Research Council of Canada, I led the proposal for an assistant that would answer financial coding questions in plain language. The guidance it needs is spread across more than 1,000 reference documents, so the design retrieves the relevant passages before answering and reports how confident it is. The score matters more than fluency, because a persuasive wrong answer in this setting ends up in the accounts. The proposal sets out the architecture and what it would need to run within real computing limits. It has not been deployed.</p>
     <p>My last project at the agency asked the wider version of the same question. Working in R, I assessed where artificial intelligence could support the agency’s financial operations. It started as a business case for the director and was taken up as a full project.</p>
   </article>
 
   <div class="pieces">
     <article class="piece" id="vector">
-      <h3>The privacy problem in synthetic patients</h3>
+      <figure class="sketch"><svg viewBox="0 0 540 190" role="img" aria-label="Synthetic records are tested twice. A model trained on them is evaluated on real patients, and an attacker tries to tell whether a given patient was in the original data."><rect class="solid" x="2" y="62" width="130" height="66"/><text x="67" y="90" text-anchor="middle" style="fill:#fff">Synthetic</text><text x="67" y="110" text-anchor="middle" style="fill:#fff">records</text><path d="M132 80C190 80 180 32 236 32h54m-10-8 10 8-10 8"/><rect x="292" y="6" width="246" height="54"/><text x="306" y="29">Useful? Train a model on them,</text><text x="306" y="49">then test it on real patients.</text><path class="hot" d="M132 110c58 0 48 48 104 48h54m-10-8 10 8-10 8"/><rect class="hot" x="292" y="132" width="246" height="54"/><text x="306" y="155">Private? Try to tell whose</text><text x="306" y="175">records they were made from.</text></svg></figure>
+      <p class="kind k-research">Research affiliation</p>
+      {% include logo.html of="vector" %}<h3>The privacy problem in synthetic patients</h3>
       <p class="byline"><b>TELUS and Vector Institute.</b> Undergraduate Research Assistant with Dr. Colin Bellinger, May to September 2026.</p>
       <p>The case for synthetic health data is easy to make. Train a generator on real records, release the artificial ones, and researchers get the statistics without the patients. The trouble is that the two goals pull against each other, since a generator that reproduces its training data too faithfully can begin to reveal the people in it.</p>
       <p>I studied how each side is tested. Usefulness is measured by training a model on synthetic records and evaluating it on real ones. Privacy is measured by attack, with the evaluator trying to establish whether a particular patient was in the training set. I also prepared a technical briefing on HALO, a method for generating long electronic health records, and on how NVIDIA’s NeMo tools could be used to produce comparable data.</p>
@@ -52,14 +71,17 @@ body: home
     </article>
 
     <article class="piece" id="skyworks">
-      <h3>Next, the evidence behind a chip</h3>
+      <figure class="sketch"><svg viewBox="0 0 540 170" role="img" aria-label="A control chart with upper and lower limits and no points on it."><path d="M10 8v154h524"/><path class="dash" d="M10 34h524M10 130h524"/><path d="M10 82h524" style="stroke-width:1"/><text x="530" y="26" text-anchor="end">Upper limit</text><text x="530" y="150" text-anchor="end">Lower limit</text></svg><figcaption>A control chart waiting for its first point.</figcaption></figure>
+      <p class="kind k-next">Incoming position, not yet started</p>
+      {% include logo.html of="skyworks" %}<h3>Next, the evidence behind a chip</h3>
       <p class="byline"><b>Skyworks Solutions, Ottawa.</b> Incoming Data Analyst co-op.</p>
       <p>Skyworks makes the analog semiconductors that connect phones, cars and networks. My position is in quality systems and centres on the production part approval process, in which a manufacturer has to show that a part, and the process that makes it, will meet specification every time.</p>
       <p>That amounts to a statistical argument made on behalf of a factory, and it interests me for the same reason the budget work did. A claim about thousands of parts has to be supported by the ones that were measured. The position has not started yet, so this entry is short on purpose.</p>
     </article>
 
     <article class="piece" id="education">
-      <h3>Two degrees that check each other</h3>
+      <p class="kind k-study">Education</p>
+      {% include logo.html of="uottawa" %}<h3>Two degrees that check each other</h3>
       <p class="byline"><b>University of Ottawa.</b> Honours BSc Mathematics and Honours BSc Computer Science (Data Science), September 2025 to April 2030.</p>
       <p>A proof settles a question for every case at once. A program has to survive the particular machine and the particular data it is given. Studying both means that neither kind of confidence goes unchallenged for long, and nearly every project on this site needed the two together. Courses so far include honours linear algebra, calculus, discrete mathematics, data structures and algorithms, digital systems, computer architecture and technical report writing.</p>
     </article>
@@ -82,7 +104,7 @@ body: home
 
   <section class="project" id="separatrix">
     {% include project-head.html key="separatrix" %}
-    <div class="q q-surges field f-separatrix" data-q="number" data-answer="5" data-unit="seconds">
+    <div class="q q-surges field f-night" data-q="number" data-answer="5" data-unit="seconds">
     <div class="ask">
       <h4>Traffic to a healthy cloud service doubles. How long can that last before the service can no longer recover by itself?</h4>
       <p>The service handles its normal load easily. Clients give up after two seconds and try again.</p>
@@ -106,13 +128,13 @@ body: home
 
   <section class="project" id="limited-angle-ct">
     {% include project-head.html key="limited-angle-ct" %}
-    <div class="q q-ct field f-limited-angle-ct" data-q="wipe">
+    <div class="q q-ct field f-cobalt" data-q="wipe">
     <div class="ask">
       <h4>Drag across the scan to compare two reconstructions of the same 50 degrees of data.</h4>
       <p>The standard method is on the left and mine is on the right, working from identical measurements. The object is a disc with nine holes in it.</p>
     </div>
     <figure class="wipe" data-wipe>
-      <img src="/assets/img/ct-method.webp" width="722" height="722" alt="Reconstruction with this method: a white disc with nine clear holes." loading="lazy">
+      <img class="under" src="/assets/img/ct-method.webp" width="722" height="722" alt="Reconstruction with this method: a white disc with nine clear holes." loading="lazy">
       <img class="over" src="/assets/img/ct-standard.webp" width="722" height="722" alt="Standard reconstruction from the same data: a grey, smeared disc." loading="lazy">
       <input type="range" min="0" max="100" value="55" aria-label="How much of the standard reconstruction to show">
     </figure>
@@ -121,7 +143,7 @@ body: home
 
   <section class="project" id="fp8-exact-dot">
     {% include project-head.html key="fp8-exact-dot" %}
-    <div class="q q-ones field f-fp8-exact-dot" data-q="entry" data-answer="1024">
+    <div class="q q-ones field f-sky" data-q="entry" data-answer="1024">
     <h4>Add the number one 4,096 times, rounding the total to 8 significant bits as you go. What do you get?</h4>
     <div class="ask">
       <p>AI chips do sums like this billions of times a second. This one adds four ones at each step.</p>
@@ -137,7 +159,7 @@ body: home
 
   <section class="project" id="prognosis-judgment">
     {% include project-head.html key="prognosis-judgment" %}
-    <div class="q q-calibration field f-prognosis-judgment" data-q="choice" data-answer="neither">
+    <div class="q q-calibration field f-ice" data-q="choice" data-answer="neither">
     <figure>{% include figures/calibration.svg %}</figure>
     <div class="ask">
       <h4>Doctors and a statistical model each estimated who would survive six months. Who was better at telling patients apart?</h4>
@@ -157,7 +179,7 @@ body: home
 
   <section class="project" id="compressed-log-search">
     {% include project-head.html key="compressed-log-search" %}
-    <div class="q q-archive field f-compressed-log-search" data-q="number" data-answer="28.5" data-unit="times">
+    <div class="q q-archive field f-night" data-q="number" data-answer="28.5" data-unit="times">
     <figure>{% include archive.html %}</figure>
     <div class="ask">
       <h4>How small can a server log get and still be searched without unpacking it?</h4>
@@ -173,7 +195,7 @@ body: home
 
   <section class="project" id="gpu-hall-layout">
     {% include project-head.html key="gpu-hall-layout" %}
-    <div class="q q-hall field f-gpu-hall-layout" data-q="number" data-answer="48.9" data-unit="%">
+    <div class="q q-hall field f-cobalt" data-q="number" data-answer="48.9" data-unit="%">
     <h4>This room holds a 127-server AI cluster. How much cable can you save by rearranging it?</h4>
     <div class="ask">
       <p>The room, the aisles and the number of racks stay the same. Only the position of each rack and of two cable trays can change. Lines join every server to its network switch.</p>
@@ -189,7 +211,7 @@ body: home
 
   <section class="project" id="zoned-cold-plate">
     {% include project-head.html key="zoned-cold-plate" %}
-    <div class="q q-plate field f-zoned-cold-plate" data-q="plate">
+    <div class="q q-plate field f-ice" data-q="plate">
     <div class="ask">
       <h4>Switch between the two channel layouts.</h4>
       <p>The uniform block spreads coolant evenly. The zoned one keeps fine channels over the processor and leaves a few wide fins over the memory, at the cost of 50% more pressure drop.</p>
@@ -199,7 +221,7 @@ body: home
   </section>
 </section>
 
-<section class="section" id="research" aria-labelledby="res-h">
+<section class="section full field f-cobalt" id="research" aria-labelledby="res-h">
   <h2 id="res-h">The research I want to do more of</h2>
   <p class="standfirst">Computational medicine, and neurological conditions in particular. The evidence there is indirect, the measurements are noisy, and an error in a model can end up as part of someone’s care.</p>
 
@@ -210,6 +232,7 @@ body: home
 
   <div class="pieces">
     <article class="piece" id="assets">
+      <p class="kind k-research">Independent research</p>
       <h3>What a volatile asset can prove</h3>
       <p class="byline"><b>Independent research.</b> Advisory input from Dr. David Moffette, November 2024 to May 2026.</p>
       <p>Canadian proof-of-funds rules ask applicants to show that they have enough money, which is a simple thing to demonstrate with a bank balance. A digital asset complicates it, because the amount on the day of the application says little about the amount a few months later.</p>
@@ -217,6 +240,7 @@ body: home
     </article>
 
     <article class="piece" id="prototypes">
+      <p class="kind k-research">Independent projects, in development</p>
       <h3>Two prototypes about evidence</h3>
       <p class="byline"><b>Groundwork and ClaimWeave.</b> In development since November 2026.</p>
       <p>Groundwork is a team entry to the IBM AI Builders Challenge. By the time customer feedback becomes an engineering ticket, the connection to what the customer said is often gone. Groundwork keeps it, turning feedback into specifications and tickets whose code references are checked against the actual codebase. It is written in React, TypeScript and Node.js, with an MCP server that hands the results to IBM Bob.</p>
@@ -225,30 +249,36 @@ body: home
   </div>
 </section>
 
-<section class="section full field f-pale" id="community" aria-labelledby="com-h">
+<section class="section" id="community" aria-labelledby="com-h">
   <h2 id="com-h">Working with other people</h2>
 
   <div class="pieces">
+    <article class="piece" id="technovation">
+      <figure class="counted">{% include figures/projects.svg %}<figcaption>3,600 dots, for the more than 3,600 projects entered in 2026. The team I mentored reached the global semifinals.</figcaption></figure>
+      <p class="kind k-lead">Volunteering</p>
+      {% include logo.html of="technovation" %}<h3>From competitor to mentor</h3>
+      <p class="byline"><b>Technovation Girls.</b> Three-season competitor, then team mentor, 2019 to 2026.</p>
+      <p>Competing and mentoring draw on different skills. A competitor who sees the bug can fix it, while a mentor has to find the question that leads the team there. After three seasons on one side of that line I came back on the other, helping a team choose a problem worth solving, build the product and defend it to judges. They reached the 2026 global semifinals, from a field of app and artificial intelligence projects in over 100 countries.</p>
+    </article>
+
+    <article class="piece" id="outreach">
+      <figure class="counted">{% include figures/students.svg %}<figcaption>One dot for each of the 3,349 young people the programs welcomed.</figcaption></figure>
+      <p class="kind k-work">Employment</p>
+      <h3>Teaching engineering by letting it break</h3>
+      <p class="byline"><b>Engineering Outreach, University of Ottawa.</b> Instructor, May to July 2026.</p>
+      <p>Hands-on sessions work best when something can go wrong in front of the students, because that is when the engineering questions start. I taught in programs that welcomed 3,349 young people overall, with activities that included cybersecurity exercises on the IBM Cyber Range. I also taught Go ENG Girl sessions for girls and non-binary students in Grades 7 to 12, and led four workshops at Girl Guide Engineering Day.</p>
+    </article>
+
     <article class="piece" id="medtech">
+      <p class="kind k-lead">Student leadership</p>
       <h3>Running a student society</h3>
       <p class="byline"><b>Medical Technology Society, University of Ottawa.</b> President, 2026 to 2027.</p>
       <p>Leading an executive team is mostly the work of making other people’s ideas possible, which in practice means recruitment, budgets, room bookings and a great deal of follow-up. In fall 2026 the society raised more than $1,000 for CHEO, Ottawa’s children’s hospital, and local businesses contributed about $1,400 in donated goods.</p>
       <p>Hybrid meetings, accommodation requests and image descriptions are planned from the beginning, since they are much harder to add afterwards. For winter 2027 I created a research portfolio on the executive, and the term’s plans include a pitch competition judged by professionals, a campus eyeglasses drive and study sessions before midterms and finals.</p>
     </article>
 
-    <article class="piece" id="technovation">
-      <h3>From competitor to mentor</h3>
-      <p class="byline"><b>Technovation Girls.</b> Three-season competitor, then team mentor, 2019 to 2026.</p>
-      <p>Competing and mentoring draw on different skills. A competitor who sees the bug can fix it, while a mentor has to find the question that leads the team there. After three seasons on one side of that line I came back on the other, helping a team choose a problem worth solving, build the product and defend it to judges. They reached the 2026 global semifinals, from more than 3,600 app and artificial intelligence projects in over 100 countries.</p>
-    </article>
-
-    <article class="piece" id="outreach">
-      <h3>Teaching engineering by letting it break</h3>
-      <p class="byline"><b>Engineering Outreach, University of Ottawa.</b> Instructor, May to July 2026.</p>
-      <p>Hands-on sessions work best when something can go wrong in front of the students, because that is when the engineering questions start. I taught in programs that welcomed 3,349 young people overall, with activities that included cybersecurity exercises on the IBM Cyber Range. I also taught Go ENG Girl sessions for girls and non-binary students in Grades 7 to 12, and led four workshops at Girl Guide Engineering Day.</p>
-    </article>
-
     <article class="piece" id="philanthropy">
+      <p class="kind k-lead">Volunteering</p>
       <h3>Asking on someone else’s behalf</h3>
       <p class="byline"><b>uO BetterHope and Children’s Village of Ottawa-Carleton.</b></p>
       <p>For uO BetterHope, a student club, I approach businesses for the sponsorships and donations behind causes such as care packages for children at CHEO. In the summer of 2025 I supported camps run by the Children’s Village of Ottawa-Carleton for young people from low-income families.</p>
@@ -256,7 +286,7 @@ body: home
   </div>
 </section>
 
-<section class="section" id="index" aria-labelledby="ix-h">
+<section class="section full field f-ice" id="index" aria-labelledby="ix-h">
   <h2 id="ix-h">Tools and methods</h2>
   <p class="intro">Every tool or method below links to the place where I used it.</p>
   <div class="entries">
