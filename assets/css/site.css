@@ -97,7 +97,7 @@ html:not(.js) .controls, html:not(.js) .guess, html:not(.js) .toggle button, htm
 @media (min-width: 60rem) {
   .opening { min-height: min(100svh, 62rem); grid-template-columns: minmax(23rem, 5fr) 6fr; grid-template-rows: 1fr auto; }
   .who { grid-row: 1 / 3; padding: 2rem 2.5rem 2.5rem 0; }
-  .who h1 { font-size: clamp(4.2rem, 7.7vw, 8.2rem); margin-bottom: 2.4rem; }
+  .who h1 { font-size: clamp(4.1rem, 7.2vw, 8rem); margin-bottom: 2.4rem; }
   .portrait { grid-column: 2; grid-row: 1 / 3; margin: 0; display: flex; flex-direction: column; }
   .phase { flex: 1; min-height: 24rem; height: 0; }
   .portrait figcaption { padding: 1.1rem var(--pad) 1.6rem 0; display: grid; grid-template-columns: 1.3fr 1fr; gap: 0 2rem; }
