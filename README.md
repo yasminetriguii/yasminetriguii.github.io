@@ -89,7 +89,7 @@ All of these can be done in GitHub's web editor.
 
 ## Colour and type
 
-Everything is printed in one ink, blue, at four strengths: cobalt `#1238e0`, night `#070d3a`, sky `#9cbdff` and ice `#e3ebff`, with white paper. There is no black or grey. The only other colour is orange, and it always marks something that failed, was flagged or was lost. The fields are defined once in `assets/css/site.css`. The covers are standalone SVG files, so `scripts/make_figures.py` repeats those colours.
+Everything is printed in one ink, blue, at four strengths: cobalt `#1238e0`, night `#070d3a`, sky `#9cbdff` and ice `#e3ebff`, with white paper. There is no black or grey. The only other colour is orange, kept for the thing to look at, which is usually a failure, a flag or a limit. The fields are defined once in `assets/css/site.css`. The covers are standalone SVG files, so `scripts/make_figures.py` repeats those colours.
 
 Headings use Anybody, a variable typeface that can change width. Labels use Schibsted Grotesk and reading text uses Source Serif 4.
 
