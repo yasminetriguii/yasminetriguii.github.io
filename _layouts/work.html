@@ -3,7 +3,7 @@ layout: default
 ---
 {% include topbar.html %}
 <main id="main" class="case">
-  <header class="case-head field f-{{ page.key }}">
+  <header class="case-head field f-{{ page.field }}" style="view-transition-name:{{ page.key }}">
     <h1>{{ page.title }}</h1>
     <p class="standfirst">{{ page.lead }}</p>
     <p class="byline"><b>{{ page.name }}.</b> {{ page.tools }}.</p>
@@ -27,8 +27,9 @@ layout: default
 <ul class="evidence">
 {% for e in page.evidence %}<li><a href="{{ e.url }}">{{ e.name }}</a></li>
 {% endfor %}</ul>
+{% assign e = site.residuals | where_exp: "x", "x.url contains page.essay" | first %}{% if e %}<div class="also"><p>There is a longer essay about this in Residuals.</p><p><a href="{{ e.url }}"><b>{{ e.title }}</b></a></p></div>{% endif %}
   </div>
   {% assign items = site.work | sort: "order" %}{% assign next = items[page.order] | default: items[0] %}
-  <p class="next field f-{{ next.key }}"><a href="{{ next.url }}"><span>Next</span> <b>{{ next.title }}</b> {{ next.finding }}</a></p>
+  <p class="next field f-{{ next.field }}"><a href="{{ next.url }}"><span>Next</span> <b>{{ next.title }}</b> {{ next.finding }}</a></p>
 </main>
 {% include contact.html %}

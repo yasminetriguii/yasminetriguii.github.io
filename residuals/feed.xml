@@ -1,0 +1,19 @@
+---
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+<title>Residuals, by Yasmine Trigui</title>
+<link>{{ site.url }}/residuals/</link>
+<atom:link href="{{ site.url }}/residuals/feed.xml" rel="self" type="application/rss+xml"/>
+<description>Essays on the mathematics, failures and unexpected findings behind technical projects.</description>
+<language>en-ca</language>
+{% assign essays = site.residuals | sort: "order" %}{% for e in essays %}<item>
+<title>{{ e.title | xml_escape }}</title>
+<link>{{ site.url }}{{ e.url }}</link>
+<guid>{{ site.url }}{{ e.url }}</guid>
+<pubDate>{{ e.date | date_to_rfc822 }}</pubDate>
+<description>{{ e.deck | xml_escape }}</description>
+</item>
+{% endfor %}</channel>
+</rss>

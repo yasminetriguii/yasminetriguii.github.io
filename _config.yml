@@ -15,9 +15,14 @@ collections:
   work:
     output: true
     permalink: /work/:name/
+  residuals:
+    output: true
+    permalink: /residuals/:name/
 
 defaults:
   - scope: { path: "", type: work }
     values: { layout: work }
+  - scope: { path: "", type: residuals }
+    values: { layout: essay }
 
 exclude: [README.md, LICENSE, DEVELOPMENT_LOG.md, Gemfile, Gemfile.lock, package.json, package-lock.json, playwright.config.js, node_modules, vendor, tests, test-results, playwright-report, scripts, data]
