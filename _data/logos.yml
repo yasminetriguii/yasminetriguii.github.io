@@ -1,0 +1,19 @@
+# Official logos, shown beside the matching entry on the home page.
+# An entry without a file shows nothing. To add one, save the official file in assets/img/logos/
+# and give its file name, the size to show it at, and where permission comes from.
+technovation:
+  file: technovation-navy.svg
+  alt: Technovation
+  width: 230
+  height: 31
+  permission: Technovation external brand guide, 2026 edition, which covers mentors and volunteers.
+vector:
+  permission: Files are offered at vectorinstitute.ai/about/media/brand/. Download by hand, since the site refuses scripts.
+uottawa:
+  permission: Policy 57 requires prior written consent from the Communications Directorate.
+telus:
+  permission: Explicit consent is required. Requests go through the TELUS Brand Resource Centre.
+skyworks:
+  permission: No public policy found. Ask the communications team or your manager.
+phac:
+  permission: Not available. Federal symbols are reserved for the Government of Canada's own communications.
