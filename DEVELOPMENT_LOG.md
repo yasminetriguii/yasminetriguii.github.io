@@ -36,3 +36,15 @@ Lighthouse, mobile settings, run in a Codespace:
 | Separatrix | 99 | 100 | 100 | 100 |
 
 It reported scan images larger than small screens need. Smaller versions cut them from 252 KB to 111 KB there.
+
+## 5. First deployment
+
+The first workflow run passed, deployed the site and repeated the tests on the live address. Every external link answered, apart from LinkedIn, which refuses automated requests and was checked by hand.
+
+Looking at the live site in a browser turned up things that the tests could not:
+
+- On a laptop the rack drawing filled the screen before its question appeared, and it moved out of sight after a guess. The question now comes first, with the drawing directly below it.
+- On a phone the cable count wrapped with a stray indent.
+- The headline almost touched the opening figure.
+
+The run also gave two warnings. The action versions were out of date. The Pages build action could not use the versions in `Gemfile.lock`, so the workflow now builds with the same locked gems as the Codespace. Those gems are cached inside the project folder, so `vendor` is excluded from the site.
