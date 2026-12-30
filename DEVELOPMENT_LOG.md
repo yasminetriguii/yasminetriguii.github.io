@@ -100,3 +100,34 @@ Problems found:
 - The outline of the room was cut off at the foot of one cover, so the cover version leaves it out.
 
 In the Codespace, 113 checks passed and 7 were skipped because they apply to one screen size only. Lighthouse, mobile settings, gave performance scores of 98 for the home page, 99 for the CT article, and 100 for Separatrix and the résumé. Accessibility, best practices and SEO were 100 on all four.
+
+## 8. Blue, and Residuals
+
+White pages with one accent per project still looked like a template with the colours changed. This round, on the `one-ink` branch, gives the site one colour that does the work everywhere, and adds a section for essays.
+
+| Decision | Reason |
+|---|---|
+| Everything printed in one blue ink at four strengths, with no black or grey | The colour is then the structure of the site and not decoration on it |
+| Orange only for what failed, was flagged or was lost | A second colour is useful when it always means the same thing |
+| Headings in Anybody, a typeface with variable width | The name can fill the screen, and long titles can narrow without shrinking |
+| The queueing model runs behind the introduction | The opening paragraph describes it, so the visitor can try the claim while reading it |
+| CT images shown as white on cobalt | An X-ray image is one channel of brightness, so any ink can print it |
+| Counts drawn as one dot for each thing counted | 1,351 profiles with 68 flagged, more than 3,600 projects, 3,349 young people |
+| Essays called Residuals | In statistics, the residual is the part a model did not explain, which is what they are about |
+| Each role labelled as employment, research, education, volunteering or incoming | The reader should not have to infer it from the wording |
+
+**Logos.** Most of these organizations do not allow their logo to be used without written permission, and federal symbols are reserved for the government. Only the Technovation logo is shown, unaltered, because its brand guide addresses mentors. `_data/logos.yml` records what each of the others needs.
+
+**Essays.** Every number comes from a project's repository or a cited source. Subjects without public material were left out.
+
+Problems found:
+
+- Long code lines scrolled sideways inside their box and could not be reached from the keyboard. They now wrap.
+- One wide image was allowed to exceed the page at tablet width, because a rule for wide figures also matched the image inside them.
+- A table in one essay had an empty heading cell.
+- On a phone the name broke in the middle of a word.
+- Sky blue links on cobalt were just under the contrast limit. Links there are white.
+- The first test for essay links listed the essays by hand, so publishing one would have failed the deployment. The tests now read the folder.
+- The Markdown converter gives footnotes two roles that the accessibility checker rejects. The essay layout removes them.
+
+In the Codespace, 185 checks passed and 7 were skipped because they apply to one screen size only. Lighthouse, mobile settings, gave performance scores of 100 for the home page, 100 for Residuals, 100 for the first essay and 99 for the CT article. Accessibility, best practices and SEO were 100 on all four.
