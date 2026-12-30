@@ -207,7 +207,7 @@ html:not(.js) .controls, html:not(.js) .guess, html:not(.js) .toggle button, htm
   .q-ones h3 { grid-column: 1 / 13; font-size: clamp(2.6rem, 5.4vw, 4.7rem); line-height: 1.02; letter-spacing: -.035em; margin-bottom: 3rem; }
   .q-ones figure { grid-column: 1 / 8; grid-row: 2; }
   .q-ones .ask { grid-column: 9 / 13; grid-row: 2; }
-  .q-hall figure { grid-column: 1 / 13; margin: 0 calc(var(--pad) * -1) 2.5rem 0; }
+  .q-hall figure { grid-column: 1 / 13; margin: 3rem calc(var(--pad) * -1) 0 0; }
   .q-hall .hall { width: 100%; }
   .q-hall h3 { grid-column: 1 / 6; }
   .q-hall .ask { grid-column: 7 / 13; }
@@ -340,7 +340,8 @@ html:not(.js) .controls, html:not(.js) .guess, html:not(.js) .toggle button, htm
   .prose > h2 + table { margin-top: 2.3rem; }
 }
 @media (max-width: 59.99rem) {
-  .q-hall h3, .q-calibration .ask { order: -1; }
+  .q-calibration .ask { order: -1; }
+  .count { flex-basis: 100%; margin: .7rem 0 0; }
 }
 @media (max-width: 40rem) {
   .fig text { font-size: 23px; }
