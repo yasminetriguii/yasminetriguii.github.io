@@ -4,12 +4,14 @@
     python scripts/make_figures.py
 
 Output goes to _includes/figures/ and assets/js/phase-data.js. Colours come from
-the stylesheet, so the SVG files carry class names and no fills of their own.
+the stylesheet, so those SVG files carry class names and no fills of their own.
+Small standalone versions for the home page contents go to assets/img/plates/.
 """
 
 import csv
 import json
 import math
+import re
 from pathlib import Path
 
 import matplotlib
@@ -22,6 +24,17 @@ import matplotlib.pyplot as plt  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA, OUT = ROOT / "data", ROOT / "_includes" / "figures"
+PLATES = ROOT / "assets" / "img" / "plates"
+
+# Standalone copies cannot see the stylesheet, so they carry the same rules themselves.
+PLATE_STYLE = """path{fill:none;stroke:#23211f;stroke-width:1.6}text{display:none}
+.flow{stroke-width:1.2;opacity:.55}.boundary{stroke:#6d1a2e;stroke-width:5}.rest,.run circle{fill:#23211f}
+.run path{stroke-width:5}.lost path{stroke:#6d1a2e}.lost circle{fill:#6d1a2e}
+.band{fill:#ead6d6}.up{fill:#f8f6f2;stroke:#23211f;stroke-width:2}.down{fill:#6d1a2e}
+.rounded{stroke:#6d1a2e;stroke-width:7}.exact{stroke-width:2.5}.diag{stroke:#8d867c;stroke-dasharray:3 5}
+.model circle{fill:#6d1a2e}.model path{stroke:#6d1a2e;stroke-width:3}.doctor circle{fill:#23211f}.doctor path{stroke-width:3}
+.wall{fill:none;stroke:#23211f;stroke-width:3}.column{fill:#6d1a2e}.cables path{stroke-width:1;opacity:.7}
+.racks rect{stroke:#23211f;stroke-width:1.4}.u1{fill:#e6cfcf}.u2{fill:#fff}.u3{fill:#d3cdc3}.u4{fill:#aaa399}.net{fill:#23211f}"""
 
 
 def rows(name):
@@ -34,6 +47,12 @@ def write(name, body, w, h, label, cls=""):
            f"{body}\n</svg>\n")
     (OUT / f"{name}.svg").write_text(svg)
     print(name, len(svg))
+
+
+def plate(name, body, w, h):
+    body = re.sub(r' data-[ad]="[^"]*"', "", body)
+    (PLATES / f"{name}.svg").write_text(
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}"><style>{PLATE_STYLE}</style>{body}</svg>\n')
 
 
 def text(x, y, s, anchor="start", cls=""):
@@ -71,6 +90,17 @@ def p(q):
 def rhs(q, o):
     offered = LAM + THETA * o
     return offered - MU * np.minimum(np.maximum(q, 0), C), GAMMA * p(q) * offered - THETA * o
+
+
+def _leaves(t, y):
+    return max(y[0] - Q_MAX, y[1] - O_MAX)
+
+
+def _settles(t, y):
+    return y[1] - 0.5
+
+
+_leaves.terminal = _settles.terminal = True
 
 
 def phase_portrait():
@@ -132,6 +162,17 @@ def phase_portrait():
     write("phase", body, int(W), int(H),
           "Flow lines of a queueing model. Lines on the lower left run back to rest. "
           "Lines on the upper right leave the page.", "phase")
+
+
+    def run(q, o):  # one start followed forward, for the plate
+        sol = solve_ivp(lambda t, y: rhs(y[0], y[1]), (0, 40), (q, o), max_step=0.02,
+                        events=[_leaves, _settles])
+        keep = sol.y.T
+        lost = keep[-1, 0] > Q_MAX * 0.99 or keep[-1, 1] > O_MAX * 0.99
+        line = path(np.column_stack([sx(keep[:, 0]), sy(keep[:, 1])]))
+        return f'<g class="run{" lost" if lost else ""}"><path d="{line}"/><circle cx="{sx(q):.0f}" cy="{sy(o):.0f}" r="11"/></g>'
+
+    plate("phase", body + run(112, 104) + run(176, 92), int(W), int(H))
     data = {"lam": LAM, "mu": MU, "c": C, "gamma": GAMMA, "theta": THETA, "qMax": Q_MAX,
             "oMax": O_MAX, "saddle": [round(qs, 2), os_], "step": 2,
             "p": [float(f"{x:.4g}") for x in TABLE]}
@@ -174,6 +215,7 @@ def hall():
         out.append(f'<rect class="{cls}" x="{-rw / 2:g}" y="{-rd / 2:g}" width="{rw:g}" height="{rd:g}" '
                    f'transform="translate({d[0]:g} {d[1]:g})" data-a="{a[0]:g} {a[1]:g}" data-d="{d[0]:g} {d[1]:g}"/>')
     out.append("</g>")
+    plate("hall", "".join(out), int(w), int(h))
     write("hall", "\n".join(out), int(w), int(h),
           "Plan of a 24 by 18 metre hall with six rows of racks and six columns. "
           "Lines join each server rack to its network switch.", "hall")
@@ -205,6 +247,7 @@ def calibration():
     out.append(text(x(.40), y(.485), "Model", "end", "lab-model"))
     out.append(text(x(.5), h - 6, "Predicted chance of death within six months", "middle"))
     out.append(text(x(0) + 10, y(1) + 12, "Observed"))
+    plate("calibration", "".join(out), w, h)
     write("calibration", "".join(out), w, h,
           "Predicted against observed six month mortality in ten groups. The model stays close to the "
           "diagonal. Physicians fall below it at the high end and above it at the low end.", "calibration")
@@ -278,14 +321,42 @@ def ones():
     out.append(text(x(2900), y(3180), "Exact", "end"))
     out.append(text(x(4096), y(1024) - 14, "Rounded to 8 bits", "end", "lab-down"))
     out.append(text(x(2048), h - 6, "Ones added so far", "middle"))
+    plate("ones", "".join(out), w, h)
     write("ones", "".join(out), w, h,
           "Running total against ones added. The exact sum reaches 4,096. The rounded sum stops at 1,024.", "ones")
 
 
+# --- Cost-centre profiles --------------------------------------------------------------
+def profiles():
+    """One dot per profile. Only the two counts are real. Positions are random."""
+    total, flagged, cols, step = 1351, 68, 64, 14
+    chosen = set(np.random.default_rng(7).choice(total, flagged, replace=False).tolist())
+    nrows = math.ceil(total / cols)
+
+    def dots(keep):
+        return "".join(f"M{i % cols * step + 7} {i // cols * step + 7}h0" for i in range(total) if keep(i))
+
+    write("profiles", f'<path class="rest-dots" d="{dots(lambda i: i not in chosen)}"/>'
+          f'<path class="flagged" d="{dots(chosen.__contains__)}"/>', cols * step, nrows * step,
+          "A field of 1,351 dots, one for each cost-centre fiscal profile. 68 are filled in burgundy.", "profiles")
+
+
+# --- Archive sizes ---------------------------------------------------------------------
+def archive_plate():
+    side = 600
+    xz, arc = side / math.sqrt(18.2), side / math.sqrt(28.5)
+    plate("archive", f'<rect width="{side}" height="{side}" fill="#e4dfd6"/>'
+          f'<rect x="2" y="{side - xz - 2:.1f}" width="{xz:.1f}" height="{xz:.1f}" fill="none" stroke="#23211f" stroke-width="2.5" stroke-dasharray="8 6"/>'
+          f'<rect y="{side - arc:.1f}" width="{arc:.1f}" height="{arc:.1f}" fill="#6d1a2e"/>', side, side)
+
+
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
+    PLATES.mkdir(parents=True, exist_ok=True)
     phase_portrait()
     hall()
     calibration()
     surges()
     ones()
+    profiles()
+    archive_plate()
