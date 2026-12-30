@@ -1,6 +1,6 @@
 """Draw the site's figures as inline SVG from the CSV files in data/.
 
-    pip install numpy scipy matplotlib
+    pip install numpy scipy matplotlib pillow
     python scripts/make_figures.py
 
 Output goes to _includes/figures/ and assets/js/phase-data.js. Colours come from
@@ -16,6 +16,7 @@ from pathlib import Path
 
 import matplotlib
 import numpy as np
+from PIL import Image
 from scipy.integrate import solve_ivp
 from scipy.special import gammainc, gammaincc
 
@@ -27,17 +28,17 @@ DATA, OUT = ROOT / "data", ROOT / "_includes" / "figures"
 PLATES = ROOT / "assets" / "img" / "plates"
 
 # Standalone copies cannot see the stylesheet, so each carries its rules and its project's colours.
-COLOURS = {  # ink, signal
-    "phase": ("#edf1ff", "#ff7d5c"), "stream": ("#ffffff", "#ffffff"), "ones": ("#0a134a", "#c4260c"),
-    "calibration": ("#0b1550", "#d92f14"), "archive": ("#edf1ff", "#ff7d5c"), "hall": ("#ffffff", "#ff7d5c"),
+INK, PALE, BLUE, RUST = "#172d49", "#edf2f7", "#345d8a", "#b4532a"
+COLOURS = {  # line, accent
+    "phase": ("#dfe8f1", "#e8a585"), "ones": (INK, RUST), "calibration": (INK, BLUE), "archive": (INK, BLUE), "hall": (INK, "#8b9bad"),
 }
 PLATE_STYLE = """path{fill:none;stroke:INK;stroke-width:1.6}text{display:none}
-.flow{stroke-width:1.5;opacity:.5}.boundary{stroke:HOT;stroke-width:5}.rest,.run circle{fill:INK}
-.run path{stroke-width:7}.lost path{stroke:HOT}.lost circle{fill:HOT}
-.rounded{stroke:HOT;stroke-width:12}.exact{stroke-width:5}.axis,.tick{stroke-width:2.5}.diag{stroke-dasharray:3 6;opacity:.6}
-.model circle{fill:HOT}.model path{stroke:HOT;stroke-width:6}.doctor circle{fill:INK}.doctor path{stroke-width:6}
+.flow{stroke-width:1.3;opacity:.38}.boundary{stroke-width:3;stroke-dasharray:10 8}.rest,.run circle{fill:INK}
+.run path{stroke-width:5}.lost path{stroke:HOT}.lost circle{fill:HOT}
+.rounded{stroke:HOT;stroke-width:7}.exact{stroke-width:3}.axis,.tick{stroke-width:1.6}.diag{stroke-dasharray:3 6;opacity:.6}
+.model circle{fill:HOT}.model path{stroke:HOT;stroke-width:4}.doctor circle{fill:INK}.doctor path{stroke-width:4}
 .wall{fill:none}.column{fill:HOT}.cables path{stroke-width:1.2;opacity:.6}
-.racks rect{stroke:INK;stroke-width:1.6}.u1{fill:#1238e0}.u2{fill:#fff}.u3{fill:#9cbdff}.u4{fill:#4f74f2}.net{fill:#070d3a}"""
+.racks rect{stroke:INK;stroke-width:1.3}.u1{fill:#345d8a}.u2{fill:#fff}.u3{fill:#c3d1df}.u4{fill:#86a0bb}.net{fill:#172d49}"""
 
 
 def rows(name):
@@ -176,7 +177,6 @@ def phase_portrait():
         line = path(np.column_stack([sx(keep[:, 0]), sy(keep[:, 1])]))
         return f'<g class="run{" lost" if lost else ""}"><path d="{line}"/><circle cx="{sx(q):.0f}" cy="{sy(o):.0f}" r="11"/></g>'
 
-    plate("stream", body, int(W), int(H))
     plate("phase", body + run(112, 104) + run(176, 92), int(W), int(H))
     data = {"lam": LAM, "mu": MU, "c": C, "gamma": GAMMA, "theta": THETA, "qMax": Q_MAX,
             "oMax": O_MAX, "saddle": [round(qs, 2), os_], "step": 2,
@@ -343,7 +343,7 @@ def profiles():
 
     write("profiles", f'<path class="rest-dots" d="{dots(lambda i: i not in chosen)}"/>'
           f'<path class="flagged" d="{dots(chosen.__contains__)}"/>', cols * step, nrows * step,
-          "A field of 1,351 dots, one for each cost-centre fiscal profile. 68 are picked out in orange.", "profiles")
+          "A field of 1,351 dots, one for each cost-centre fiscal profile. 68 are picked out.", "profiles")
 
 
 def count(name, total, cols, label, one=None):
@@ -363,9 +363,53 @@ def archive_plate():
     side = 600
     ink, hot = COLOURS["archive"]
     xz, arc = side / math.sqrt(18.2), side / math.sqrt(28.5)
-    plate("archive", f'<rect width="{side}" height="{side}" fill="#24338c"/>'
+    plate("archive", f'<rect width="{side}" height="{side}" fill="#d3deea"/>'
           f'<rect x="2" y="{side - xz - 2:.1f}" width="{xz:.1f}" height="{xz:.1f}" fill="none" stroke="{ink}" stroke-width="3" stroke-dasharray="8 6"/>'
           f'<rect y="{side - arc:.1f}" width="{arc:.1f}" height="{arc:.1f}" fill="{hot}"/>', side, side)
+
+
+# --- The scan on the home page ----------------------------------------------------------
+def duotone(name, air):
+    """A CT image printed in ink, with the material dark and the air light."""
+    grey = np.asarray(Image.open(ROOT / f"assets/img/{name}.webp").convert("L"), float)[..., None] / 255
+    rgb = lambda h: np.array([int(h[i:i + 2], 16) for i in (1, 3, 5)], float)
+    return Image.fromarray((grey * rgb(INK) + (1 - grey) * rgb(air)).round().astype("uint8"))
+
+
+def scan():
+    """A reconstruction from 50 degrees of data, inside a diagram of the arc the source travelled."""
+    duotone("ct-method", "#ffffff").save(ROOT / "assets/img/ct-disc.webp", quality=86, method=6)
+    left, right = duotone("ct-standard", PALE), duotone("ct-method", PALE)
+    right.paste(left.crop((0, 0, 361, 722)), (0, 0))
+    right.save(ROOT / "assets/img/ct-split.webp", quality=84, method=6)
+
+    c, disc, ring = 400, 262, 372
+    size = disc / 333 * 722  # the disc is 333 pixels in radius at (360, 372) in the 722 pixel image
+
+    def at(deg, r):
+        return c + r * math.cos(math.radians(deg)), c - r * math.sin(math.radians(deg))
+
+    sx, sy = at(152, ring)
+    rays = ""
+    for a in np.radians(np.arange(-14, 72, 4)):  # each ray stops where it meets the ring again
+        along = -2 * ((sx - c) * math.cos(a) + (sy - c) * math.sin(a)) - 14
+        rays += f"M{sx:.1f} {sy:.1f}l{along * math.cos(a):.1f} {along * math.sin(a):.1f}"
+    ticks = {True: "", False: ""}
+    for deg in range(0, 360, 5):
+        on = 130 <= deg <= 180
+        (x, y), (u, v) = at(deg, ring), at(deg, ring + (12 if on else 5))
+        ticks[on] += f"M{x:.1f} {y:.1f}L{u:.1f} {v:.1f}"
+    (x, y), (u, v) = at(180, ring), at(130, ring)
+    write("scan", f'<path class="rays" d="{rays}"/>'
+          f'<clipPath id="disc"><circle cx="{c}" cy="{c}" r="{disc + 1}"/></clipPath>'
+          f'<image href="/assets/img/ct-disc.webp" x="{c - 360 / 722 * size:.1f}" y="{c - 372 / 722 * size:.1f}" '
+          f'width="{size:.1f}" height="{size:.1f}" clip-path="url(#disc)"/>'
+          f'<path class="missing" d="{ticks[False]}"/><path class="ticks" d="{ticks[True]}"/>'
+          f'<path class="arc" d="M{x:.1f} {y:.1f}A{ring} {ring} 0 0 1 {u:.1f} {v:.1f}"/>'
+          f'<circle class="source" cx="{sx:.1f}" cy="{sy:.1f}" r="7"/>'
+          + text(18, 92, "50° measured") + text(782, 726, "310° missing", "end"),
+          800, 790, "A dark disc with nine pale holes, some with ragged edges. Around it, a short arc marks the 50 degrees "
+          "from which it was scanned and faint ticks mark the 310 degrees that were never measured.", "scan")
 
 
 if __name__ == "__main__":
@@ -377,6 +421,7 @@ if __name__ == "__main__":
     surges()
     ones()
     profiles()
-    count("projects", 3600, 90, "3,600 dots, one for each project entered. One is picked out in orange.", (57, 13))
+    count("projects", 3600, 90, "3,600 dots, one for each project entered. One is picked out.", (57, 13))
     count("students", 3349, 85, "3,349 dots, one for each young person in the programs.")
     archive_plate()
+    scan()

@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600"><style>path{fill:none;stroke:#edf1ff;stroke-width:1.6}text{display:none}
-.flow{stroke-width:1.5;opacity:.5}.boundary{stroke:#ff7d5c;stroke-width:5}.rest,.run circle{fill:#edf1ff}
-.run path{stroke-width:7}.lost path{stroke:#ff7d5c}.lost circle{fill:#ff7d5c}
-.rounded{stroke:#ff7d5c;stroke-width:12}.exact{stroke-width:5}.axis,.tick{stroke-width:2.5}.diag{stroke-dasharray:3 6;opacity:.6}
-.model circle{fill:#ff7d5c}.model path{stroke:#ff7d5c;stroke-width:6}.doctor circle{fill:#edf1ff}.doctor path{stroke-width:6}
-.wall{fill:none}.column{fill:#ff7d5c}.cables path{stroke-width:1.2;opacity:.6}
-.racks rect{stroke:#edf1ff;stroke-width:1.6}.u1{fill:#1238e0}.u2{fill:#fff}.u3{fill:#9cbdff}.u4{fill:#4f74f2}.net{fill:#070d3a}</style><rect width="600" height="600" fill="#24338c"/><rect x="2" y="457.4" width="140.6" height="140.6" fill="none" stroke="#edf1ff" stroke-width="3" stroke-dasharray="8 6"/><rect y="487.6" width="112.4" height="112.4" fill="#ff7d5c"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600"><style>path{fill:none;stroke:#172d49;stroke-width:1.6}text{display:none}
+.flow{stroke-width:1.3;opacity:.38}.boundary{stroke-width:3;stroke-dasharray:10 8}.rest,.run circle{fill:#172d49}
+.run path{stroke-width:5}.lost path{stroke:#345d8a}.lost circle{fill:#345d8a}
+.rounded{stroke:#345d8a;stroke-width:7}.exact{stroke-width:3}.axis,.tick{stroke-width:1.6}.diag{stroke-dasharray:3 6;opacity:.6}
+.model circle{fill:#345d8a}.model path{stroke:#345d8a;stroke-width:4}.doctor circle{fill:#172d49}.doctor path{stroke-width:4}
+.wall{fill:none}.column{fill:#345d8a}.cables path{stroke-width:1.2;opacity:.6}
+.racks rect{stroke:#172d49;stroke-width:1.3}.u1{fill:#345d8a}.u2{fill:#fff}.u3{fill:#c3d1df}.u4{fill:#86a0bb}.net{fill:#172d49}</style><rect width="600" height="600" fill="#d3deea"/><rect x="2" y="457.4" width="140.6" height="140.6" fill="none" stroke="#172d49" stroke-width="3" stroke-dasharray="8 6"/><rect y="487.6" width="112.4" height="112.4" fill="#345d8a"/></svg>
