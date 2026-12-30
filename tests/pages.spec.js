@@ -29,6 +29,25 @@ for (const path of pages) {
   });
 }
 
+for (const w of work) {
+  test(`${w} explains its mathematics, validation and limits`, async ({ page }) => {
+    await page.goto(`/work/${w}/`);
+    for (const name of ["Mathematics", "Validation", "Limits", "Evidence"]) {
+      await expect(page.getByRole("heading", { name, exact: true })).toBeVisible();
+    }
+    expect(await page.locator(".eq math").count()).toBeGreaterThan(0);
+  });
+}
+
+test("every page has a social preview image that exists", async ({ page, request }, info) => {
+  test.skip(info.project.name !== "desktop", "the same at every size");
+  for (const path of pages) {
+    await page.goto(path);
+    const image = await page.locator("meta[property='og:image']").getAttribute("content");
+    expect((await request.get(new URL(image).pathname)).status(), image).toBe(200);
+  }
+});
+
 test("every internal link and anchor resolves", async ({ page, request }, info) => {
   test.skip(info.project.name !== "desktop", "the same at every size");
   const seen = new Set();
