@@ -8,7 +8,7 @@ export default defineConfig({
   retries: process.env.CI ? 1 : 0,
   reporter: process.env.CI ? [["github"], ["list"], ["html", { open: "never" }]] : "list",
   use: { baseURL: live ?? "http://localhost:4000", screenshot: "only-on-failure" },
-  webServer: live ? undefined : { command: "python3 -m http.server 4000 --directory _site", port: 4000, reuseExistingServer: true },
+  webServer: live ? undefined : { command: "python3 -m http.server 4000 --directory _site", port: 4000, reuseExistingServer: true, stderr: "ignore" },
   projects: [
     { name: "desktop", use: { viewport: { width: 1440, height: 900 } } },
     { name: "tablet", use: { viewport: { width: 820, height: 1180 }, hasTouch: true } },
