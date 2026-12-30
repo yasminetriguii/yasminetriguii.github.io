@@ -1,10 +1,13 @@
 // Checks that apply to every page, at every screen size.
+import { readdirSync, readFileSync } from "node:fs";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
 const work = ["separatrix", "fp8-exact-dot", "gpu-hall-layout", "prognosis-judgment",
   "limited-angle-ct", "compressed-log-search", "zoned-cold-plate"];
-const pages = ["/", "/resume/", ...work.map(w => `/work/${w}/`)];
+const essays = Object.fromEntries(readdirSync("_residuals").map(f => // each essay, and the project it grew out of
+  [f.replace(".md", ""), readFileSync(`_residuals/${f}`, "utf8").match(/^project: "?(.*?)"?$/m)?.[1]]));
+const pages = ["/", "/resume/", "/residuals/", ...work.map(w => `/work/${w}/`), ...Object.keys(essays).map(e => `/residuals/${e}/`)];
 
 for (const path of pages) {
   test(`${path} loads without errors and fits the screen`, async ({ page }) => {
@@ -38,6 +41,32 @@ for (const w of work) {
     expect(await page.locator(".eq math").count()).toBeGreaterThan(0);
   });
 }
+
+for (const [essay, project] of Object.entries(essays)) {
+  test(`the essay ${essay} is complete and leads onwards`, async ({ page }) => {
+    await page.goto(`/residuals/${essay}/`);
+    await expect(page.locator(".byline")).toContainText(/2026\..* \d+ minutes\./);
+    expect(await page.locator(".prose h2").count()).toBeGreaterThanOrEqual(3);
+    const words = (await page.locator(".prose").innerText()).split(/\s+/).length;
+    expect(words, "words").toBeGreaterThan(500);
+    expect(await page.locator(".prose").innerText()).not.toMatch(/\u2014|\{[%{]/);
+    await expect(page.locator(".next a")).toHaveAttribute("href", /^\/residuals\//);
+    const source = page.locator(".case-head").getByRole("link", { name: "The project behind it" });
+    if (!project) return expect(source).toHaveCount(0);
+    await source.click();
+    await expect(page).toHaveURL(new RegExp(`/work/${project}/$`));
+    await page.locator(".also a").click();
+    await expect(page).toHaveURL(new RegExp(`/residuals/${essay}/$`));
+  });
+}
+
+test("Residuals lists every essay, and so does the feed", async ({ page, request }) => {
+  await page.goto("/residuals/");
+  await expect(page.locator(".shelf a")).toHaveCount(Object.keys(essays).length);
+  const feed = await (await request.get("/residuals/feed.xml")).text();
+  expect(feed.match(/<item>/g)).toHaveLength(Object.keys(essays).length);
+  expect(await page.evaluate(xml => new DOMParser().parseFromString(xml.trimStart(), "text/xml").querySelector("parsererror"), feed)).toBeNull();
+});
 
 test("every page has a social preview image that exists", async ({ page, request }, info) => {
   test.skip(info.project.name !== "desktop", "the same at every size");

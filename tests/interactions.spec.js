@@ -71,7 +71,8 @@ test("every project states its title and finding before any interaction", async 
   for (const project of await page.locator(".project").all()) {
     await expect(project.locator("h3")).toBeVisible();
     await expect(project.locator(".key")).toBeVisible();
-    await expect(project.getByRole("link", { name: "Read the full story" })).toBeVisible();
+    await expect(project.getByRole("link", { name: "The project" })).toBeVisible();
+    await expect(project.getByRole("link", { name: "The essay" })).toBeVisible();
     await expect(project.getByRole("link", { name: "Code" })).toBeVisible();
   }
 });
@@ -81,6 +82,7 @@ test("the front page has a cover for every project, and each leads to its articl
   await expect(covers).toHaveCount(7);
   const title = await covers.nth(4).locator("b").innerText();
   await covers.nth(4).click();
+  await expect(page).toHaveURL(/\/work\//);
   await expect(page.locator("h1")).toHaveText(title);
 });
 
