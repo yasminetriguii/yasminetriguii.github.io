@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "build": "bundle exec jekyll build",
+    "resume": "node scripts/make_resume_pdf.js",
     "test": "playwright test"
   },
   "devDependencies": {
