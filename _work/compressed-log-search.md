@@ -3,7 +3,6 @@ key: "compressed-log-search"
 title: "Searching a log without unpacking it"
 name: "Compressed log search"
 order: 5
-field: "night"
 essay: "a-search-engine-that-says-no"
 description: "A C++17 storage engine that compresses system logs and answers exact searches without unpacking the archive."
 lead: "Logs are expensive to keep searchable and tedious to search once compressed. The way out begins with noticing that they were never really text."
@@ -11,9 +10,8 @@ finding: "9.4 milliseconds to find one identifier in a 111 MB log, with the arch
 significance: "Keeping logs searchable usually means paying for an index about as large as the logs. Compressing them is cheap until somebody has a question, and then everything has to be unpacked. Log lines behave more like rows of a table than like prose, though, and that structure can serve both purposes. This C++17 engine uses it to shrink the text and to decide which blocks are worth opening."
 tools: "C++17 with no third-party libraries, Code::Blocks"
 repo: "https://github.com/yasminetriguii/compressed-log-search"
-figure: "archive"
 plate: "/assets/img/plates/archive.svg"
-caption: "Areas to scale. The large square is the original log, the dashed outline is the strongest xz setting, and burgundy is this archive with its index."
+caption: "Areas to scale. The dashed outline is the strongest xz setting."
 report: "https://github.com/yasminetriguii/compressed-log-search/blob/main/docs/technical-report.pdf"
 evidence:
   - {name: "Technical report (PDF)", url: "https://github.com/yasminetriguii/compressed-log-search/blob/main/docs/technical-report.pdf"}
@@ -27,6 +25,8 @@ Teams keep logs for the day something breaks. A full-text index answers question
 ## Lines that behave like rows
 
 A log looks like text and is written by a small number of print statements, so most of each line is fixed wording with a few values dropped in. The engine separates the two. It learns the templates and stores each variable position as a typed column, where similar values sit next to each other and compress well.
+
+{% include fig/template.html %}
 
 What helped the storage turned out to help the search. A query first asks which templates could contain the text, then which blocks could contain the identifier, and decompression happens only for whatever is left.
 
@@ -50,7 +50,7 @@ The library has no third-party dependencies. Its tests centre on one property, t
 | Unpacking and scanning the same archive | 442 ms |
 | Search time from 6.9 MB to 111 MB | Between 9.2 and 9.4 ms throughout |
 
-The last row is the one I find most satisfying. The log grew sixteenfold and the search time stayed where it was.
+The last row matters most at scale. The log grew sixteenfold and the search time stayed where it was.
 
 ## The word that opened half the archive
 

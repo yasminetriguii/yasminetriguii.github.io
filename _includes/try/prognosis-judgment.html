@@ -1,0 +1,16 @@
+<section class="q q-calibration field f-pale" id="try" data-q="choice" data-answer="neither">
+<figure>{% include figures/calibration.svg %}<figcaption>{{ page.caption }}</figcaption></figure>
+<div class="ask">
+  <h2>Doctors and a statistical model each estimated who would survive six months. Who was better at telling patients apart?</h2>
+  <p>Both estimates were made on the same day for the same 7,472 seriously ill adults. One line on the chart belongs to the doctors and the other to the model.</p>
+  <fieldset class="guess"><legend>Your guess</legend>
+    <label><input type="radio" name="g-prog" value="doctors"> The doctors</label>
+    <label><input type="radio" name="g-prog" value="model"> The model</label>
+    <label><input type="radio" name="g-prog" value="neither"> Neither</label>
+  </fieldset>
+  <div class="result">
+    <p class="finding">Neither.</p>
+    <p>They were level, with an AUC of 0.787 for doctors and 0.785 for the model. Where they differ is in confidence. The doctors’ line is flatter because their estimates were too extreme in both directions.</p>
+  </div>
+</div>
+</section>

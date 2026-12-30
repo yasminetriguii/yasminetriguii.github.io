@@ -4,7 +4,6 @@ deck: "Two forecasters had almost identical records. When they disagreed badly a
 summary: "Physicians and a statistical model predicted six-month survival equally well for 7,472 patients. The useful information was in the cases where they could not agree."
 date: 2026-12-30
 order: 3
-field: ice
 project: prognosis-judgment
 thumb: /assets/img/plates/calibration.svg
 topics: "Survival analysis, clinical prediction"
@@ -26,7 +25,7 @@ The flaw is that an AUC counts the pairs a forecaster got right without recordin
 
 Physicians and model, allowed to confer, reach 0.826. The improvement of 0.041 has a confidence interval from 0.035 to 0.048, which leaves very little room for luck. The same thing appears in a survival model whichever source is entered first. Adding the physician to the model improves the fit by a likelihood ratio χ² of 982, and adding the model to the physician improves it by 822. Each knows something the other does not.
 
-This much was reported by the original investigators in 1995.[^knaus] It was reassuring to find it again. The rest of this is about what they had not reported.
+This much was reported by the original investigators in 1995.[^knaus] The rest of this is about what that comparison leaves open.
 
 ## The cost of sounding sure
 
@@ -54,9 +53,9 @@ The most informative patients are the ones on whom the two sources differ by 20 
 | Within 20 points, 4,261 patients | 46.5% | 46.7% | 43.7% |
 | Physician more hopeful, 1,383 patients | 25.5% | 61.3% | 42.6% |
 
-*Average predicted risk of death within six months, and the share who died.*
+{% include fig/disagreement.html %}
 
-Look at the first row and try averaging the two estimates. You get 58.0%, and 55.5% of those patients died. Do the same for the last row and you get 43.4%, against 42.6%. In both cases neither source was close, and the midpoint very nearly was.
+Take the first group and try averaging the two estimates. You get 58.0%, and 55.5% of those patients died. Do the same for the last group and you get 43.4%, against 42.6%. In both cases neither source was close, and the midpoint very nearly was.
 
 So there was no winner to report. Nor was there an exception to report, because the value of combining the two did not differ detectably between cancer, organ failure, coma and chronic disease. The disagreement itself carried the information. A system that quietly blended the two sources into one tidy score would throw away the clearest signal in the dataset, which is the fact that they did not match.
 

@@ -3,7 +3,6 @@ key: "separatrix"
 title: "The outage that outlives its cause"
 name: "Separatrix"
 order: 1
-field: "night"
 essay: "serve-everyone-help-nobody"
 description: "A queueing model that predicts the longest traffic surge a cloud service can survive, tested by collapsing a real service on Azure."
 lead: "Once enough clients are retrying, a cloud service can stay down at a load it was handling comfortably a minute earlier. I wanted to know exactly how long it has before that happens."
@@ -11,7 +10,6 @@ finding: "All 23 outcomes on Azure matched the prediction, including the service
 significance: "When a service slows down, its clients give up and ask again, and those repeated requests can keep it overloaded long after the original spike has passed. The effect is well documented. What I could not find was a way to state, in seconds, how much of a surge a particular service can take. I derived one from queueing theory and tested it by overloading a small Azure service 23 times."
 tools: "Python, NumPy, SciPy, Azure Container Apps, Azure Functions, Bicep"
 repo: "https://github.com/yasminetriguii/separatrix"
-figure: "surges"
 plate: "/assets/img/plates/phase.svg"
 caption: "Nineteen runs on Azure without safeguards, at double the normal traffic. The shaded band covers the limits predicted from each run’s own telemetry."
 live: "https://func-separatrix-wjpp3rlavrsh6.azurewebsites.net/"
@@ -24,6 +22,8 @@ evidence:
 ---
 
 A short surge fills a queue. Clients time out and send the same request again, so the server spends its time answering people who have already left, and the retries that replace them keep the queue full. The surge ends and nothing improves.
+
+{% include fig/retries.html %}
 
 Engineers call this a metastable failure. [A study of public incident reports](https://www.usenix.org/conference/osdi22/presentation/huang-lexiang) linked it to at least 4 of 15 major AWS outages over a decade. Load testing is the usual defence, and it answers a slightly different question. It tells you whether a service passes at a given load, and says nothing about how close that service is to the point where removing the load no longer helps.
 

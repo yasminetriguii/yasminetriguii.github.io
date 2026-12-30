@@ -3,7 +3,6 @@ key: "limited-angle-ct"
 title: "Rebuilding a scan when most of the circle is missing"
 name: "Limited-angle CT"
 order: 2
-field: "cobalt"
 essay: "what-a-clean-image-hides"
 description: "CT reconstruction from 30 to 90 degrees of real X-ray data using total variation and convex optimization, without training data."
 lead: "CT assumes the scanner can travel all the way around its subject. Often it cannot, and what goes missing is lost in a very particular way."
@@ -11,8 +10,7 @@ finding: "Ahead of the third-placed challenge entry at all seven angular ranges,
 significance: "A scanner that cannot travel all the way around an object leaves some edges almost invisible in its data, and extra computing does not bring them back. The strongest entries in the 2022 Helsinki challenge learned from examples how to fill that gap. I wanted to see how far one plainly stated assumption could go, that the object is a disc of a single material with holes in it. It goes a long way, though the two trained networks at the top are still ahead overall."
 tools: "MATLAB R2024b"
 repo: "https://github.com/yasminetriguii/limited-angle-ct-matlab"
-figure: "ct"
-plate: "/assets/img/ct-method-small.webp"
+plate: "/assets/img/ct-split.webp"
 caption: "One test object from the Helsinki Tomography Challenge 2022. Measurements by Meaney, Silva de Moura, Juvonen and Siltanen, CC BY 4.0."
 report: "https://github.com/yasminetriguii/limited-angle-ct-matlab/blob/main/docs/report/limited_angle_ct_report.pdf"
 evidence:

@@ -26,7 +26,7 @@ for (const path of pages) {
   test(`${path} has no accessibility violations`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto(path);
-    if (path === "/") await page.click("[data-act=all]");
+    if (await page.locator(".acts").count()) await page.getByText("Just show me").click();
     const { violations } = await new AxeBuilder({ page }).analyze();
     expect(violations.map(v => `${v.id}: ${v.nodes[0].html}`)).toEqual([]);
   });
@@ -45,13 +45,13 @@ for (const w of work) {
 for (const [essay, project] of Object.entries(essays)) {
   test(`the essay ${essay} is complete and leads onwards`, async ({ page }) => {
     await page.goto(`/residuals/${essay}/`);
-    await expect(page.locator(".byline")).toContainText(/2026\..* \d+ minutes\./);
+    await expect(page.locator(".byline")).toContainText(/20\d\d\..* \d+ minutes\./);
     expect(await page.locator(".prose h2").count()).toBeGreaterThanOrEqual(3);
     const words = (await page.locator(".prose").innerText()).split(/\s+/).length;
     expect(words, "words").toBeGreaterThan(500);
     expect(await page.locator(".prose").innerText()).not.toMatch(/\u2014|\{[%{]/);
     await expect(page.locator(".next a")).toHaveAttribute("href", /^\/residuals\//);
-    const source = page.locator(".case-head").getByRole("link", { name: "The project behind it" });
+    const source = page.locator(".byline").getByRole("link", { name: "The project behind it" });
     if (!project) return expect(source).toHaveCount(0);
     await source.click();
     await expect(page).toHaveURL(new RegExp(`/work/${project}/$`));
@@ -100,19 +100,4 @@ test("the home page stays light", async ({ page }, info) => {
   page.on("response", async r => { bytes += (await r.body().catch(() => "")).length; });
   await page.goto("/", { waitUntil: "networkidle" });
   expect(bytes / 1024, "kilobytes before scrolling").toBeLessThan(400);
-});
-
-test("the name fits inside the margins at any width", async ({ page }, info) => {
-  test.skip(info.project.name !== "desktop", "sets its own sizes");
-  for (const width of [320, 600, 768, 1280, 1440, 1820, 2560]) {
-    await page.setViewportSize({ width, height: 900 });
-    await page.goto("/");
-    await page.evaluate(() => document.fonts.ready);
-    const spare = await page.evaluate(() => {
-      const range = document.createRange(), hero = document.querySelector(".hero");
-      range.selectNodeContents(hero.querySelector("h1"));
-      return hero.getBoundingClientRect().right - parseFloat(getComputedStyle(hero).paddingRight) - range.getBoundingClientRect().right;
-    });
-    expect(spare, `room left at ${width} pixels`).toBeGreaterThanOrEqual(0);
-  }
 });

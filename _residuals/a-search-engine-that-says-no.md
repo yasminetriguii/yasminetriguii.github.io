@@ -4,7 +4,6 @@ deck: "Finding one identifier among 104,815 log lines took five steps. Four of t
 summary: "It is possible to search a compressed archive without unpacking it, as long as you are willing to spend most of your effort on ruling things out."
 date: 2026-12-30
 order: 5
-field: night
 project: compressed-log-search
 thumb: /assets/img/plates/archive.svg
 topics: "Data structures, compression"
@@ -26,6 +25,8 @@ Read a few thousand log lines in a row and they stop looking like language. The 
 
 So the first thing the engine does is take the lines apart. The fixed wording is stored once. Each changing position becomes a column, with dates beside dates and block numbers beside block numbers, and columns of similar things compress extremely well.
 
+{% include fig/template.html %}
+
 How much of the benefit comes from that rearrangement can be measured, because the compression algorithm underneath stays the same throughout. Given the plain text, my coder shrinks it 11.6 times, exactly level with gzip at its strongest setting. Given the columns, it reaches 24. If identifiers that appear in several kinds of message are also stored only once, it reaches 31.9.
 
 Nothing about the compressor improved along the way. It was handed a better description of the same data, and that was worth nearly three times as much as the algorithm on its own.
@@ -46,7 +47,7 @@ If the fingerprint doesn't match, the identifier was never in the block. If it d
 
 Only then is anything decompressed. One block of seven is opened, 16,384 lines are rebuilt, and 13 are returned. On a 111 MB log the whole process takes 9.4 milliseconds, against 442 to unpack and scan everything. The time hardly changes as the log grows, because a bigger log mostly means more places to rule out, and ruling one out costs almost nothing.
 
-The most satisfying measurement concerns failure. Searching for an identifier that exists takes about 4 milliseconds in the comparison I ran. Searching for one that doesn't exist takes 0.07. The engine is more than fifty times faster at telling you that you are wrong.
+The oddest measurement concerns failure. Searching for an identifier that exists takes about 4 milliseconds in the comparison I ran. Searching for one that doesn't exist takes 0.07. The engine is more than fifty times faster at telling you that you are wrong.
 
 ## The word PacketResponder
 

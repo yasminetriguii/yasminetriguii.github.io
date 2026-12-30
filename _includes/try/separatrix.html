@@ -1,0 +1,20 @@
+<section class="q q-surges field f-ink" id="try" data-q="number" data-answer="5" data-unit="seconds">
+<div class="ask">
+  <h2>Traffic to a healthy cloud service doubles. How long can that last before the service can no longer recover by itself?</h2>
+  <p>The service handles its normal load easily. Clients give up after two seconds and try again.</p>
+  <div class="guess"><label for="g-surge">Your guess</label><input id="g-surge" type="range" min="0" max="30" step="1" value="15"><output for="g-surge">15 seconds</output></div>
+  <div class="result">
+    <p class="finding">About five seconds.</p>
+    <p>Retries keep the queue full after the extra traffic has gone. On Azure, every surge of 4.5 seconds or less was survived and every surge of 5.5 seconds or more was not.</p>
+  </div>
+</div>
+<figure>{% include figures/surges.svg %}<figcaption>{{ page.caption }}</figcaption></figure>
+<figure class="portrait" data-phase>
+  {% include figures/phase.svg %}
+  <figcaption>
+    <p>This is the model behind that answer. Every point is a service under load, with more requests queued towards the right and more clients retrying towards the top. Click or tap anywhere to start a service there and see where it ends up.</p>
+    <p class="fate" role="status"></p>
+    <p class="controls"><button type="button" data-act="random">Pick a point for me</button> <button type="button" data-act="boundary" aria-pressed="false">Show the boundary</button></p>
+  </figcaption>
+</figure>
+</section>

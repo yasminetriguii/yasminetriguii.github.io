@@ -1,0 +1,12 @@
+<section class="q q-ct field f-ink" id="try" data-q="wipe">
+<div class="ask">
+  <h2>Drag across the scan to compare two reconstructions of the same 50 degrees of data.</h2>
+  <p>The standard method is on the left and mine is on the right, working from identical measurements. The object is a disc with nine holes in it.</p>
+</div>
+<figure class="wipe-box"><div class="wipe" data-wipe>
+  <img class="under" src="/assets/img/ct-method.webp" width="722" height="722" alt="Reconstruction with this method: a white disc with nine clear holes." loading="lazy">
+  <img class="over" src="/assets/img/ct-standard.webp" width="722" height="722" alt="Standard reconstruction from the same data: a grey, smeared disc." loading="lazy">
+  <input type="range" min="0" max="100" value="55" aria-label="How much of the standard reconstruction to show">
+</div></figure>
+<figure class="all">{% include ct-trio.html %}<figcaption>{{ page.caption }}</figcaption></figure>
+</section>

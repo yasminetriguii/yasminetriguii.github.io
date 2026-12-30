@@ -5,28 +5,26 @@ import { chromium } from "@playwright/test";
 
 const field = (text, name) => text.match(new RegExp(`^${name}: "?(.*?)"?$`, "m"))[1];
 const cards = [
-  { key: "home", field: "cobalt", title: "Yasmine Trigui", line: "Machine learning, computational research and decisions made with incomplete information.", plate: "/assets/img/plates/stream.svg" },
-  { key: "residuals", field: "cobalt", title: "Residuals", line: "Essays on what is left over once a model has explained everything it can.", plate: "/assets/img/plates/stream.svg" },
+  { key: "home", title: "Yasmine Trigui", line: "Mathematics, computer science, and problems where the data are incomplete.", plate: "/assets/img/ct-disc.webp" },
+  { key: "residuals", title: "Residuals", line: "Essays on the part a model leaves unexplained.", plate: "/assets/img/ct-split.webp" },
 ];
-const plates = {};
 for (const f of readdirSync("_work")) {
-  const t = readFileSync(`_work/${f}`, "utf8"), key = field(t, "key");
-  plates[key] = field(t, "plate");
-  cards.push({ key, field: field(t, "field"), title: field(t, "title"), line: field(t, "finding"), plate: plates[key] });
+  const t = readFileSync(`_work/${f}`, "utf8");
+  cards.push({ key: field(t, "key"), title: field(t, "title"), line: field(t, "finding"), plate: field(t, "plate") });
 }
 for (const f of readdirSync("_residuals")) {
   const t = readFileSync(`_residuals/${f}`, "utf8");
-  cards.push({ key: `essay-${f.replace(".md", "")}`, field: field(t, "field"), title: field(t, "title"), line: field(t, "deck"), plate: field(t, "thumb") });
+  cards.push({ key: `essay-${f.replace(".md", "")}`, title: field(t, "title"), line: field(t, "deck"), plate: field(t, "thumb") });
 }
 
+const ground = c => c.key === "home" ? "" : c.plate.includes("phase") ? "f-ink" : "f-pale";
 const card = c => `<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="/assets/css/site.css"><style>
-body{width:1200px;height:630px;display:grid;grid-template-columns:660px 540px;overflow:hidden}
-div{padding:54px 30px 48px 56px;display:flex;flex-direction:column}
-h1{font-size:${c.title.length > 34 ? 66 : 80}px;font-weight:900;font-stretch:${c.title.length < 16 ? 120 : 100}%;line-height:.94;letter-spacing:-.045em}
-p{font-size:28px;line-height:1.35;margin:26px 0 0} small{font:750 24px "Schibsted Grotesk Variable",Schibsted,sans-serif;margin-top:auto}
-img{width:540px;height:630px;object-fit:contain;padding:44px 44px 44px 0} img[src$=webp]{object-fit:cover;padding:0} .f-ice img[src$=webp]{mix-blend-mode:multiply} .f-cobalt img[src$=webp]{mix-blend-mode:screen}
-img[src$="phase.svg"],img[src$="stream.svg"]{object-fit:cover;object-position:left bottom;padding:0}
-</style><body class="field f-${c.field}"><div><h1>${c.title}</h1><p>${c.line}</p><small>${c.key === "home" ? "yasminetriguii.github.io" : c.key.startsWith("essay") ? "Residuals, by Yasmine Trigui" : "Yasmine Trigui"}</small></div><img src="${c.plate}">`;
+body{width:1200px;height:630px;display:grid;grid-template-columns:640px 560px;overflow:hidden}
+.t{padding:60px 48px 52px 64px;display:flex;flex-direction:column}
+h1{font-size:${c.key === "home" ? 76 : 60}px;line-height:1.08;letter-spacing:-.035em}
+p{font-size:27px;line-height:1.42;margin:24px 0 0;color:var(--soft)} small{font:500 23px Geist;margin-top:auto;color:var(--head)}
+img{width:560px;height:630px;object-fit:contain;padding:52px} img[src*=phase]{object-fit:cover;object-position:left bottom;padding:0} img[src*=plate-]{object-fit:cover;padding:0;mix-blend-mode:multiply}
+</style><body><div class="t"><h1>${c.title}</h1><p>${c.line}</p><small>${c.key === "home" ? "yasminetriguii.github.io" : c.key.startsWith("essay") ? "Residuals, by Yasmine Trigui" : "Yasmine Trigui"}</small></div><div class="field ${ground(c)}"><img src="${c.plate}"></div>`;
 
 mkdirSync("assets/img/share", { recursive: true });
 const server = spawn("python3", ["-m", "http.server", "4100", "--directory", "_site"], { stdio: "ignore" });

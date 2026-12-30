@@ -4,7 +4,6 @@ deck: "I set out to optimize the cabling of an AI data centre. The most importan
 summary: "Arranging 135 racks around six columns sounds like a packing puzzle. It contains an exact subproblem, an impolite auditor and a cliff."
 date: 2026-12-30
 order: 6
-field: cobalt
 project: gpu-hall-layout
 thumb: /assets/img/plates/hall.svg
 topics: "Combinatorial optimization, data centres"
@@ -64,11 +63,11 @@ The repair is a few lines of AutoLISP, about half of them comment:
 
 ## The cliff
 
-Late in the project I added a sensitivity check, as a sanity test. I had assumed columns 500 mm across. What if they were 600?
+One late check varied the assumptions. The design had assumed columns 500 mm across. What if they were 600?
 
 The room then holds 125 racks. The cluster needs 135. It does not fit.
 
-The building had been the background to the problem. A change of a hundred millimetres in something a structural engineer specified, probably years earlier and for reasons involving the roof, takes the project from a comfortable optimum to no solution of any kind. And it does so suddenly. Widening the cold aisles behaves the same way. The hall holds 142 racks at 1,800 mm, and 125 at 1,900. There is no gentle slope on which to notice that you are getting into trouble.
+The building had been the background to the problem. A change of a hundred millimetres in the size of a structural column takes the project from a comfortable optimum to no solution of any kind. And it does so suddenly. Widening the cold aisles behaves the same way. The hall holds 142 racks at 1,800 mm, and 125 at 1,900. There is no gentle slope on which to notice that you are getting into trouble.
 
 Optimization tends to train your attention on the smooth part of a problem, where a bit more effort buys a bit more improvement. Here the smooth part was worth twenty kilometres of cable, which is not nothing. But the first question ought to have been how far away the edge was.
 
