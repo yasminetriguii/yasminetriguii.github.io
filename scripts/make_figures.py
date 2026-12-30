@@ -26,15 +26,19 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA, OUT = ROOT / "data", ROOT / "_includes" / "figures"
 PLATES = ROOT / "assets" / "img" / "plates"
 
-# Standalone copies cannot see the stylesheet, so they carry the same rules themselves.
-PLATE_STYLE = """path{fill:none;stroke:#23211f;stroke-width:1.6}text{display:none}
-.flow{stroke-width:1.2;opacity:.55}.boundary{stroke:#6d1a2e;stroke-width:5}.rest,.run circle{fill:#23211f}
-.run path{stroke-width:5}.lost path{stroke:#6d1a2e}.lost circle{fill:#6d1a2e}
-.band{fill:#ead6d6}.up{fill:#f8f6f2;stroke:#23211f;stroke-width:2}.down{fill:#6d1a2e}
-.rounded{stroke:#6d1a2e;stroke-width:7}.exact{stroke-width:2.5}.diag{stroke:#8d867c;stroke-dasharray:3 5}
-.model circle{fill:#6d1a2e}.model path{stroke:#6d1a2e;stroke-width:3}.doctor circle{fill:#23211f}.doctor path{stroke-width:3}
-.wall{fill:none;stroke:#23211f;stroke-width:3}.column{fill:#6d1a2e}.cables path{stroke-width:1;opacity:.7}
-.racks rect{stroke:#23211f;stroke-width:1.4}.u1{fill:#e6cfcf}.u2{fill:#fff}.u3{fill:#d3cdc3}.u4{fill:#aaa399}.net{fill:#23211f}"""
+# Standalone copies cannot see the stylesheet, so each carries its rules and its project's colours.
+COLOURS = {  # ink, signal
+    "phase": ("#e9edfb", "#ff8a66"), "ones": ("#fdeaea", "#ffb199"),
+    "calibration": ("#2b1418", "#a81c2c"), "archive": ("#edf6ee", "#f4a85e"),
+    "hall": ("#14233b", "#b5301a"),
+}
+PLATE_STYLE = """path{fill:none;stroke:INK;stroke-width:1.6}text{display:none}
+.flow{stroke-width:1.3;opacity:.5}.boundary{stroke:HOT;stroke-width:5}.rest,.run circle{fill:INK}
+.run path{stroke-width:6}.lost path{stroke:HOT}.lost circle{fill:HOT}
+.rounded{stroke:HOT;stroke-width:9}.exact{stroke-width:4}.axis,.tick{stroke-width:2}.diag{stroke-dasharray:3 6;opacity:.6}
+.model circle{fill:HOT}.model path{stroke:HOT;stroke-width:5}.doctor circle{fill:INK}.doctor path{stroke-width:5}
+.wall{fill:none;stroke:INK;stroke-width:3}.column{fill:HOT}.cables path{stroke-width:1;opacity:.55}
+.racks rect{stroke:INK;stroke-width:1.4}.u1{fill:#8fb4d3}.u2{fill:#fff}.u3{fill:#f0c98a}.u4{fill:#5f86a8}.net{fill:INK}"""
 
 
 def rows(name):
@@ -51,8 +55,10 @@ def write(name, body, w, h, label, cls=""):
 
 def plate(name, body, w, h):
     body = re.sub(r' data-[ad]="[^"]*"', "", body)
+    ink, hot = COLOURS[name]
+    style = PLATE_STYLE.replace("INK", ink).replace("HOT", hot)
     (PLATES / f"{name}.svg").write_text(
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}"><style>{PLATE_STYLE}</style>{body}</svg>\n')
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}"><style>{style}</style>{body}</svg>\n')
 
 
 def text(x, y, s, anchor="start", cls=""):
@@ -162,7 +168,6 @@ def phase_portrait():
     write("phase", body, int(W), int(H),
           "Flow lines of a queueing model. Lines on the lower left run back to rest. "
           "Lines on the upper right leave the page.", "phase")
-
 
     def run(q, o):  # one start followed forward, for the plate
         sol = solve_ivp(lambda t, y: rhs(y[0], y[1]), (0, 40), (q, o), max_step=0.02,
@@ -338,16 +343,17 @@ def profiles():
 
     write("profiles", f'<path class="rest-dots" d="{dots(lambda i: i not in chosen)}"/>'
           f'<path class="flagged" d="{dots(chosen.__contains__)}"/>', cols * step, nrows * step,
-          "A field of 1,351 dots, one for each cost-centre fiscal profile. 68 are filled in burgundy.", "profiles")
+          "A field of 1,351 dots, one for each cost-centre fiscal profile. 68 are picked out in red.", "profiles")
 
 
 # --- Archive sizes ---------------------------------------------------------------------
 def archive_plate():
     side = 600
+    ink, hot = COLOURS["archive"]
     xz, arc = side / math.sqrt(18.2), side / math.sqrt(28.5)
-    plate("archive", f'<rect width="{side}" height="{side}" fill="#e4dfd6"/>'
-          f'<rect x="2" y="{side - xz - 2:.1f}" width="{xz:.1f}" height="{xz:.1f}" fill="none" stroke="#23211f" stroke-width="2.5" stroke-dasharray="8 6"/>'
-          f'<rect y="{side - arc:.1f}" width="{arc:.1f}" height="{arc:.1f}" fill="#6d1a2e"/>', side, side)
+    plate("archive", f'<rect width="{side}" height="{side}" fill="#2c5a4c"/>'
+          f'<rect x="2" y="{side - xz - 2:.1f}" width="{xz:.1f}" height="{xz:.1f}" fill="none" stroke="{ink}" stroke-width="3" stroke-dasharray="8 6"/>'
+          f'<rect y="{side - arc:.1f}" width="{arc:.1f}" height="{arc:.1f}" fill="{hot}"/>', side, side)
 
 
 if __name__ == "__main__":
