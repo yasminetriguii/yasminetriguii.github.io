@@ -28,17 +28,16 @@ PLATES = ROOT / "assets" / "img" / "plates"
 
 # Standalone copies cannot see the stylesheet, so each carries its rules and its project's colours.
 COLOURS = {  # ink, signal
-    "phase": ("#e9edfb", "#ff8a66"), "ones": ("#fdeaea", "#ffb199"),
-    "calibration": ("#2b1418", "#a81c2c"), "archive": ("#edf6ee", "#f4a85e"),
-    "hall": ("#14233b", "#b5301a"),
+    "phase": ("#edf1ff", "#ff7d5c"), "stream": ("#ffffff", "#ffffff"), "ones": ("#0a134a", "#c4260c"),
+    "calibration": ("#0b1550", "#d92f14"), "archive": ("#edf1ff", "#ff7d5c"), "hall": ("#ffffff", "#ff7d5c"),
 }
 PLATE_STYLE = """path{fill:none;stroke:INK;stroke-width:1.6}text{display:none}
-.flow{stroke-width:1.3;opacity:.5}.boundary{stroke:HOT;stroke-width:5}.rest,.run circle{fill:INK}
-.run path{stroke-width:6}.lost path{stroke:HOT}.lost circle{fill:HOT}
-.rounded{stroke:HOT;stroke-width:9}.exact{stroke-width:4}.axis,.tick{stroke-width:2}.diag{stroke-dasharray:3 6;opacity:.6}
-.model circle{fill:HOT}.model path{stroke:HOT;stroke-width:5}.doctor circle{fill:INK}.doctor path{stroke-width:5}
-.wall{fill:none}.column{fill:HOT}.cables path{stroke-width:1;opacity:.55}
-.racks rect{stroke:INK;stroke-width:1.4}.u1{fill:#8fb4d3}.u2{fill:#fff}.u3{fill:#f0c98a}.u4{fill:#5f86a8}.net{fill:INK}"""
+.flow{stroke-width:1.5;opacity:.5}.boundary{stroke:HOT;stroke-width:5}.rest,.run circle{fill:INK}
+.run path{stroke-width:7}.lost path{stroke:HOT}.lost circle{fill:HOT}
+.rounded{stroke:HOT;stroke-width:12}.exact{stroke-width:5}.axis,.tick{stroke-width:2.5}.diag{stroke-dasharray:3 6;opacity:.6}
+.model circle{fill:HOT}.model path{stroke:HOT;stroke-width:6}.doctor circle{fill:INK}.doctor path{stroke-width:6}
+.wall{fill:none}.column{fill:HOT}.cables path{stroke-width:1.2;opacity:.6}
+.racks rect{stroke:INK;stroke-width:1.6}.u1{fill:#1238e0}.u2{fill:#fff}.u3{fill:#9cbdff}.u4{fill:#4f74f2}.net{fill:#070d3a}"""
 
 
 def rows(name):
@@ -177,6 +176,7 @@ def phase_portrait():
         line = path(np.column_stack([sx(keep[:, 0]), sy(keep[:, 1])]))
         return f'<g class="run{" lost" if lost else ""}"><path d="{line}"/><circle cx="{sx(q):.0f}" cy="{sy(o):.0f}" r="11"/></g>'
 
+    plate("stream", body, int(W), int(H))
     plate("phase", body + run(112, 104) + run(176, 92), int(W), int(H))
     data = {"lam": LAM, "mu": MU, "c": C, "gamma": GAMMA, "theta": THETA, "qMax": Q_MAX,
             "oMax": O_MAX, "saddle": [round(qs, 2), os_], "step": 2,
@@ -343,7 +343,19 @@ def profiles():
 
     write("profiles", f'<path class="rest-dots" d="{dots(lambda i: i not in chosen)}"/>'
           f'<path class="flagged" d="{dots(chosen.__contains__)}"/>', cols * step, nrows * step,
-          "A field of 1,351 dots, one for each cost-centre fiscal profile. 68 are picked out in red.", "profiles")
+          "A field of 1,351 dots, one for each cost-centre fiscal profile. 68 are picked out in orange.", "profiles")
+
+
+def count(name, total, cols, label, one=None):
+    """A grid with exactly one dot per thing counted, drawn with a pattern to keep the file small."""
+    full, rest, r = total // cols, total % cols, 10
+    rects = f'<rect width="{cols * r}" height="{full * r}" fill="url(#{name})"/>'
+    if rest:
+        rects += f'<rect y="{full * r}" width="{rest * r}" height="{r}" fill="url(#{name})"/>'
+    if one:
+        rects += f'<circle class="one" cx="{one[0] * r + 5}" cy="{one[1] * r + 5}" r="13"/>'
+    write(name, f'<defs><pattern id="{name}" width="{r}" height="{r}" patternUnits="userSpaceOnUse">'
+          f'<circle cx="5" cy="5" r="2.9"/></pattern></defs>{rects}', cols * r, (full + bool(rest)) * r, label, "count-dots-svg")
 
 
 # --- Archive sizes ---------------------------------------------------------------------
@@ -351,7 +363,7 @@ def archive_plate():
     side = 600
     ink, hot = COLOURS["archive"]
     xz, arc = side / math.sqrt(18.2), side / math.sqrt(28.5)
-    plate("archive", f'<rect width="{side}" height="{side}" fill="#2c5a4c"/>'
+    plate("archive", f'<rect width="{side}" height="{side}" fill="#24338c"/>'
           f'<rect x="2" y="{side - xz - 2:.1f}" width="{xz:.1f}" height="{xz:.1f}" fill="none" stroke="{ink}" stroke-width="3" stroke-dasharray="8 6"/>'
           f'<rect y="{side - arc:.1f}" width="{arc:.1f}" height="{arc:.1f}" fill="{hot}"/>', side, side)
 
@@ -365,4 +377,6 @@ if __name__ == "__main__":
     surges()
     ones()
     profiles()
+    count("projects", 3600, 90, "3,600 dots, one for each project entered. One is picked out in orange.", (57, 13))
+    count("students", 3349, 85, "3,349 dots, one for each young person in the programs.")
     archive_plate()
