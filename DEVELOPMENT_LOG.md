@@ -108,7 +108,7 @@ White pages with one accent per project still looked like a template with the co
 | Decision | Reason |
 |---|---|
 | Everything printed in one blue ink at four strengths, with no black or grey | The colour is then the structure of the site and not decoration on it |
-| Orange only for what failed, was flagged or was lost | A second colour is useful when it always means the same thing |
+| Orange for the one thing to look at, usually a failure, a flag or a limit | A second colour is useful when it is rare |
 | Headings in Anybody, a typeface with variable width | The name can fill the screen, and long titles can narrow without shrinking |
 | The queueing model runs behind the introduction | The opening paragraph describes it, so the visitor can try the claim while reading it |
 | CT images shown as white on cobalt | An X-ray image is one channel of brightness, so any ink can print it |
@@ -131,3 +131,7 @@ Problems found:
 - The Markdown converter gives footnotes two roles that the accessibility checker rejects. The essay layout removes them.
 
 In the Codespace, 185 checks passed and 7 were skipped because they apply to one screen size only. Lighthouse, mobile settings, gave performance scores of 100 for the home page, 100 for Residuals, 100 for the first essay and 99 for the CT article. Accessibility, best practices and SEO were 100 on all four.
+
+On the live site one test clicked a figure before its script had arrived, and passed on its second try. The tests now wait for the network to settle.
+
+On a wide window the last letter of the name was cut off. The section hides its overflow, so the test for sideways scrolling could not see it. The name is now sized from the space between the margins, and a test measures it at seven widths.

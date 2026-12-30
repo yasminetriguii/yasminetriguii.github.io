@@ -101,3 +101,18 @@ test("the home page stays light", async ({ page }, info) => {
   await page.goto("/", { waitUntil: "networkidle" });
   expect(bytes / 1024, "kilobytes before scrolling").toBeLessThan(400);
 });
+
+test("the name fits inside the margins at any width", async ({ page }, info) => {
+  test.skip(info.project.name !== "desktop", "sets its own sizes");
+  for (const width of [320, 600, 768, 1280, 1440, 1820, 2560]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/");
+    await page.evaluate(() => document.fonts.ready);
+    const spare = await page.evaluate(() => {
+      const range = document.createRange(), hero = document.querySelector(".hero");
+      range.selectNodeContents(hero.querySelector("h1"));
+      return hero.getBoundingClientRect().right - parseFloat(getComputedStyle(hero).paddingRight) - range.getBoundingClientRect().right;
+    });
+    expect(spare, `room left at ${width} pixels`).toBeGreaterThanOrEqual(0);
+  }
+});

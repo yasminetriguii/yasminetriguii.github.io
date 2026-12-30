@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 
 test.beforeEach(async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/");
+  await page.goto("/", { waitUntil: "networkidle" }); // the figures load their scripts separately
 });
 
 test("a start beyond the boundary never recovers and one inside it does", async ({ page }) => {
@@ -107,7 +107,7 @@ test("every result can be opened at once", async ({ page }) => {
 test("results are readable without JavaScript", async ({ browser, baseURL }) => {
   const context = await browser.newContext({ javaScriptEnabled: false, baseURL });
   const page = await context.newPage();
-  await page.goto("/");
+  await page.goto("/", { waitUntil: "networkidle" }); // the figures load their scripts separately
   for (const r of await page.locator(".finding").all()) await expect(r).toBeVisible();
   await context.close();
 });
