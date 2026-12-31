@@ -1,72 +1,76 @@
 ---
 title: "A search engine that mostly says no"
-deck: "Finding one identifier among 104,815 log lines took five steps. Four of them were spent establishing where it could not be."
-summary: "It is possible to search a compressed archive without unpacking it, as long as you are willing to spend most of your effort on ruling things out."
+deck: "In 1970 a programmer worked out how to look up fewer words by keeping a list that was allowed to be wrong. The idea is now nearly everywhere."
+summary: "Finding one identifier among 104,815 log lines took five steps, and four of them were spent establishing where it could not be."
 date: 2026-12-30
-order: 5
+revised: 2026-12-31
+order: 8
 project: compressed-log-search
 thumb: /assets/img/plates/archive.svg
 topics: "Data structures, compression"
+about: [compression, search, uncertainty]
+lab: archive
+problem: false-alarms
+related: the-sum-that-stopped
 ---
 
-Here is a line from the sort of file that nobody reads until something has gone wrong:
+Suppose you are writing a program to hyphenate English, and it is 1970. There are half a million words to deal with. For nine in ten of them a few simple rules will do. The rest are exceptions and have to be looked up on a disk, which is slow, and they can't all be kept in memory, which is small. The maddening part is that you can't tell whether a word is an exception without looking it up.
+
+Burton Bloom, who used this example in a four-page paper that year, proposed keeping something smaller than a list of the exceptions.[^bloom] It would be a smudge of the list, a few bits for each word overlapping with the bits of all the others. You could ask it about any word. If it said no, the word was certainly not an exception, and you could use the rules. If it said yes, it might be mistaken, and you had better check the disk.
+
+What makes this clever is the direction of the mistakes. An unreliable list sounds useless. A list that is unreliable only when it says yes is a different thing entirely, because yes was going to cost you a trip to the disk anyway.
+
+## Two ways to keep a diary
+
+Here is a line from a diary that a computer kept.
 
 ```
 081109 203615 148 INFO dfs.DataNode$PacketResponder: PacketResponder 1 for block blk_38865049064139660 terminating
 ```
 
-A busy system writes millions of these. They are kept because one of them may matter some day, and keeping them is expensive in one of two ways. You can index them, in which case searching is quick and the index may be about as large as the logs. Or you can compress them, in which case storage is cheap and every question begins by unpacking everything.
+A large system writes millions of these, and they are kept in case one of them matters. You can index them, which makes searching quick and can take as much room as the diary itself. Or you can compress them, which makes storage cheap and means that every question starts with unpacking everything.
 
-I wanted to see how much of that choice was real.
+I built an engine to see how far one could go towards having both, and it turned into an exercise in saying no.
 
-## Not text, really
-
-Read a few thousand log lines in a row and they stop looking like language. The line above was produced by a print statement that some programmer wrote once. The words are always the same, and only the time, the thread and the block number change. In 104,815 lines from a Hadoop file system there turned out to be 31 different templates.
-
-So the first thing the engine does is take the lines apart. The fixed wording is stored once. Each changing position becomes a column, with dates beside dates and block numbers beside block numbers, and columns of similar things compress extremely well.
+Its first discovery is that this isn't really writing. The line above came from a print statement that a programmer wrote once, and only the time, the thread and the block number ever change. Among 104,815 lines from one Hadoop system there were 31 different sentences.
 
 {% include fig/template.html %}
 
-How much of the benefit comes from that rearrangement can be measured, because the compression algorithm underneath stays the same throughout. Given the plain text, my coder shrinks it 11.6 times, exactly level with gzip at its strongest setting. Given the columns, it reaches 24. If identifiers that appear in several kinds of message are also stored only once, it reaches 31.9.
+If you store each sentence once and put the changing parts in columns, dates with dates and numbers with numbers, then the same compressor that shrank the text 11.6 times will shrink the columns 24 times. With repeated identifiers stored only once, it reaches 31.9. The compressor hadn't improved. It had been given a better description of what it was looking at, and most of the compression turned out to be in the description.
 
-Nothing about the compressor improved along the way. It was handed a better description of the same data, and that was worth nearly three times as much as the algorithm on its own.
+## Where it cannot be
 
-## Asking what is impossible
-
-The same structure helps with searching, though the engine goes about it backwards. It doesn't look for the thing you asked for. It works through a series of increasingly specific reasons why the thing cannot be somewhere.
+Now ask for one block number. The engine doesn't look for it. It works down a list of reasons why it needn't.
 
 {% include fig/funnel.html %}
 
-First come the templates. If neither the fixed wording nor the fields of some message type could ever have produced the query, that message type is finished with. Then come the blocks, each holding 16,384 lines. A block that contains none of the surviving templates can be dropped.
+Some sentences could never contain a block number, so every line built from them is out. The remaining lines are stored in seven large blocks, and each carries a descendant of Bloom's smudge, called an xor filter.[^xor] It keeps an eight-bit fingerprint of every identifier in the block. If the fingerprint doesn't match, the identifier was never there. If it does, there is one chance in 256 that it is a coincidence.
 
-The third step does most of the work. Every block carries a small structure called an xor filter,[^xor] which has seen all the identifiers in the block and can answer one question about any other. Its two possible replies are *definitely not here* and *possibly here*. It keeps an 8-bit fingerprint for each identifier, arranged so that three table lookups combined with exclusive-or reproduce it:
+Six of the seven say no. The last is opened, 16,384 lines are unpacked, and 13 are handed over. On a log of 111 megabytes this takes 9.4 milliseconds, against 442 for unpacking everything and reading it.
 
+The strangest measurement is a different one. Asking for something that exists took about 4 milliseconds in one comparison. Asking for something that *doesn't* exist took 0.07. The engine is more than fifty times faster at telling you that you're wrong, and in an investigation, being told quickly that you're wrong is often what you need.
+
+<details class="working"><summary>How three lookups make a fingerprint</summary>
+<p>Each identifier <i>x</i> picks three places in a table <i>B</i>, and the table is filled in so that combining the three with exclusive-or gives back the identifier's fingerprint:</p>
 {% include math/logs-filter.html %}
+<p>For an identifier that was never stored, the three places hold numbers that have nothing to do with it, and they agree with its fingerprint by accident once in 256 times. The table costs just under ten bits for each identifier, about 15 per cent less than a Bloom filter of the same accuracy.</p>
+</details>
 
-If the fingerprint doesn't match, the identifier was never in the block. If it does match, then either it is there or a coincidence has occurred, and coincidences happen about once in 256 tries. For fewer than ten bits per identifier, that is a remarkable amount of certainty about absence.
+## Gossip about numbers
 
-Only then is anything decompressed. One block of seven is opened, 16,384 lines are rebuilt, and 13 are returned. On a 111 MB log the whole process takes 9.4 milliseconds, against 442 to unpack and scan everything. The time hardly changes as the log grows, because a bigger log mostly means more places to rule out, and ruling one out costs almost nothing.
+Saying no depends on knowing a little about everything, and an early version knew too little. It was superb with identifiers. Asked to count the ordinary word `PacketResponder`, it unpacked more than half the archive.
 
-The oddest measurement concerns failure. Searching for an identifier that exists takes about 4 milliseconds in the comparison I ran. Searching for one that doesn't exist takes 0.07. The engine is more than fifty times faster at telling you that you are wrong.
+Its reasoning couldn't be faulted. The word appears in the fixed part of several sentences, and those can be counted without unpacking anything. But it might also be hiding in one of the variable parts. The engine had no idea what those contained, so it opened them all and looked, including the ones that had never held anything but digits.
 
-## The word PacketResponder
+The cure was to let it keep some gossip. For each column, the file now notes which characters have ever been seen there, and how long the longest entry was. That is 128 bits and a number. A column that has only ever contained digits can't be sheltering a PacketResponder. The same question is now answered without opening anything, and the share of the archive unpacked fell from 55 per cent to zero.
 
-An early version was excellent with identifiers. Asked to count an ordinary word, one that belongs to the fixed wording of several templates, it rebuilt more than half of the log to give an answer.
+## Who gets the last word
 
-The reasoning was impeccable and useless. The word might appear in the fixed text of a template, which can be checked instantly. But it might also appear inside a variable, and since the engine knew nothing about what the variables contained, it had to treat every one of them as a suspect. That included the fields that had only ever held numbers.
+It is worth being clear about when all this is a bad idea. Under about 11 megabytes, just read the file. For fragments of words, the filters can't help. On some very small logs an ordinary compressor beat mine outright.
 
-The repair was to keep a little gossip. For each field, the file now records the set of characters that have ever appeared in it and the longest value it has held. That takes 128 bits and a length. A field that has only seen digits cannot be hiding `PacketResponder`. The same query is now answered without reading any log data at all. The share of lines rebuilt went from 55% to zero.
+And the filter is never believed when it says yes. Every line that survives is rebuilt and compared with the query, one character at a time, by code so dull that there is nowhere in it for a mistake to live. Across 2,000 random searches the results matched `grep` exactly.
 
-## An improvement that made things worse
+That division of labour is the real inheritance from 1970. Bloom's program had a clever part, which could be wrong, and a dull part, which couldn't. The clever part was allowed to decide only how much work the dull part had to do. It is a good arrangement, and there are newer kinds of clever program that would be easier to trust if somebody had built the dull half too.
 
-I should report the other direction too. The shared dictionary did nothing for one kind of synthetic log, because identifiers like `req-ab3f` and `req-7c01` were being sorted into different groups by whatever came before their first digit. Grouping them more sensibly raised the compression ratio on that log from 5.5 to 9.4.
-
-It also lowered the ratio on the Hadoop log, very slightly at the default block size and by about 7% with smaller blocks. I did not find out why. The change stayed because identifiers of that form are common in real services, and the development log says plainly that the cause was not isolated. It is still open.
-
-## Where you should not use it
-
-For anything under about 11 MB, scanning the raw text is faster, and you should do that. On very small files the structure has no time to repay its overhead, and a strong general-purpose compressor beat mine on five of eight samples of 2,000 lines. If you search for fragments of words instead of whole ones, the default filter cannot help, and the index that can costs about a third of the compression.
-
-The filters are also never allowed to decide anything. All they can do is excuse a block from being searched. Every line that survives is rebuilt and compared with the query as text, and across 2,000 random searches the results were identical to grep. It is quite a comfortable arrangement. The clever part of the program can only ever save time, and the part that decides whether you get the right answer is a string comparison.
-
+[^bloom]: B. H. Bloom, [Space/time trade-offs in hash coding with allowable errors](https://doi.org/10.1145/362686.362692), *Communications of the ACM* 13(7), 422–426, 1970.
 [^xor]: T. M. Graf and D. Lemire, [Xor filters: faster and smaller than Bloom and cuckoo filters](https://doi.org/10.1145/3376122), *ACM Journal of Experimental Algorithmics* 25, 2020. The Hadoop log is from [Loghub](https://arxiv.org/abs/2008.06448).
