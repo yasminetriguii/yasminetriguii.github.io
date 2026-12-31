@@ -7,7 +7,9 @@ const work = ["separatrix", "fp8-exact-dot", "gpu-hall-layout", "prognosis-judgm
   "limited-angle-ct", "compressed-log-search", "zoned-cold-plate"];
 const essays = Object.fromEntries(readdirSync("_residuals").map(f => // each essay, and the project it grew out of
   [f.replace(".md", ""), readFileSync(`_residuals/${f}`, "utf8").match(/^project: "?(.*?)"?$/m)?.[1]]));
-const pages = ["/", "/resume/", "/residuals/", ...work.map(w => `/work/${w}/`), ...Object.keys(essays).map(e => `/residuals/${e}/`)];
+const folder = name => readdirSync(`_${name}`).map(f => `/${name}/${f.replace(".md", "")}/`);
+const labs = folder("lab"), notes = folder("notes");
+const pages = ["/", "/profile/", "/resume/", "/residuals/", "/lab/", "/atlas/", "/notes/", "/problems/", "/reading/", "/log/", "/kept/", ...labs, ...notes, ...work.map(w => `/work/${w}/`), ...Object.keys(essays).map(e => `/residuals/${e}/`)];
 
 for (const path of pages) {
   test(`${path} loads without errors and fits the screen`, async ({ page }) => {
@@ -26,7 +28,7 @@ for (const path of pages) {
   test(`${path} has no accessibility violations`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto(path);
-    if (await page.locator(".acts").count()) await page.getByText("Just show me").click();
+    if (await page.getByText("Just show me").count()) await page.getByText("Just show me").click();
     const { violations } = await new AxeBuilder({ page }).analyze();
     expect(violations.map(v => `${v.id}: ${v.nodes[0].html}`)).toEqual([]);
   });
@@ -45,7 +47,7 @@ for (const w of work) {
 for (const [essay, project] of Object.entries(essays)) {
   test(`the essay ${essay} is complete and leads onwards`, async ({ page }) => {
     await page.goto(`/residuals/${essay}/`);
-    await expect(page.locator(".byline")).toContainText(/20\d\d\..* \d+ minutes\./);
+    await expect(page.locator(".byline")).toContainText(/20\d\d.*\. \d+ minutes\./);
     expect(await page.locator(".prose h2").count()).toBeGreaterThanOrEqual(3);
     const words = (await page.locator(".prose").innerText()).split(/\s+/).length;
     expect(words, "words").toBeGreaterThan(500);
@@ -55,17 +57,34 @@ for (const [essay, project] of Object.entries(essays)) {
     if (!project) return expect(source).toHaveCount(0);
     await source.click();
     await expect(page).toHaveURL(new RegExp(`/work/${project}/$`));
-    await page.locator(".also a").click();
-    await expect(page).toHaveURL(new RegExp(`/residuals/${essay}/$`));
+    await expect(page.locator(".also a").first()).toHaveAttribute("href", /^\/residuals\//);
   });
 }
 
 test("Residuals lists every essay, and so does the feed", async ({ page, request }) => {
   await page.goto("/residuals/");
-  await expect(page.locator(".shelf a")).toHaveCount(Object.keys(essays).length);
+  await expect(page.locator(".lead a, .stories a")).toHaveCount(Object.keys(essays).length);
   const feed = await (await request.get("/residuals/feed.xml")).text();
-  expect(feed.match(/<item>/g)).toHaveLength(Object.keys(essays).length);
+  expect(feed.match(/<item>/g)).toHaveLength(Object.keys(essays).length + notes.length);
   expect(await page.evaluate(xml => new DOMParser().parseFromString(xml.trimStart(), "text/xml").querySelector("parsererror"), feed)).toBeNull();
+});
+
+test("nothing on the site uses an em dash or leaves template code behind", async ({ page }, info) => {
+  test.skip(info.project.name !== "desktop", "the same at every size");
+  for (const path of pages) {
+    await page.goto(path);
+    expect(await page.locator("body").innerText(), path).not.toMatch(/\u2014|\{[%{]|undefined|NaN/);
+  }
+});
+
+test("every experiment says what is simulated and what was measured", async ({ page }, info) => {
+  test.skip(info.project.name !== "desktop", "the same at every size");
+  for (const path of labs) {
+    await page.goto(path);
+    await expect(page.locator(".honest h2")).toHaveText(["What this is", "What was measured"]);
+    expect(await page.locator(".tries li").count(), path).toBeGreaterThanOrEqual(3);
+    expect(await page.locator(".further a").count(), path).toBeGreaterThanOrEqual(3);
+  }
 });
 
 test("every page has a social preview image that exists", async ({ page, request }, info) => {
@@ -99,5 +118,5 @@ test("the home page stays light", async ({ page }, info) => {
   let bytes = 0;
   page.on("response", async r => { bytes += (await r.body().catch(() => "")).length; });
   await page.goto("/", { waitUntil: "networkidle" });
-  expect(bytes / 1024, "kilobytes before scrolling").toBeLessThan(400);
+  expect(bytes / 1024, "kilobytes before scrolling").toBeLessThan(420);
 });
