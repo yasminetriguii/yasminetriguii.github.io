@@ -1,7 +1,6 @@
-- { name: Projects, url: "/#work" }
 - { name: Residuals, url: "/residuals/" }
-- { name: Experience, url: "/#experience" }
-- { name: Research, url: "/#research" }
-- { name: Leadership, url: "/#community" }
+- { name: Laboratory, url: "/lab/" }
+- { name: Atlas, url: "/atlas/" }
+- { name: Projects, url: "/#work" }
+- { name: Profile, url: "/profile/" }
 - { name: Résumé, url: "/resume/" }
-- { name: Contact, url: "/#contact" }
