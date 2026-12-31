@@ -1,0 +1,11 @@
+---
+layout: null
+---
+[{% for e in site.residuals %}{"k":"Essay","t":{{ e.title | jsonify }},"u":"{{ e.url }}","d":{{ e.deck | jsonify }},"x":{{ e.content | markdownify | strip_html | normalize_whitespace | jsonify }}},
+{% endfor %}{% for e in site.lab %}{"k":"Experiment","t":{{ e.title | jsonify }},"u":"{{ e.url }}","d":{{ e.deck | jsonify }},"x":{{ e.content | markdownify | strip_html | normalize_whitespace | jsonify }}},
+{% endfor %}{% for e in site.work %}{"k":"Project","t":{{ e.title | jsonify }},"u":"{{ e.url }}","d":{{ e.finding | jsonify }},"x":{{ e.content | markdownify | strip_html | normalize_whitespace | jsonify }}},
+{% endfor %}{% for e in site.notes %}{"k":"Note","t":{{ e.title | jsonify }},"u":"{{ e.url }}","d":"","x":{{ e.content | markdownify | strip_html | normalize_whitespace | jsonify }}},
+{% endfor %}{% for e in site.data.problems %}{"k":"Problem","t":{{ e.title | jsonify }},"u":"/problems/#{{ e.key }}","d":{{ e.ask | jsonify }},"x":""},
+{% endfor %}{% for g in site.data.reading %}{% for e in g.items %}{"k":"Reading","t":{{ e.title | jsonify }},"u":"{{ e.url }}","d":{{ e.by | jsonify }},"x":{{ e.why | jsonify }}},
+{% endfor %}{% endfor %}{% for e in site.data.atlas.topics %}{"k":"Topic","t":{{ e.name | jsonify }},"u":"/atlas/#{{ e.id }}","d":{{ e.text | jsonify }},"x":""}{% unless forloop.last %},
+{% endunless %}{% endfor %}]
