@@ -6,6 +6,7 @@
     "build": "bundle exec jekyll build",
     "math": "node scripts/make_math.mjs",
     "resume": "node scripts/make_resume_pdf.js",
+    "lab-images": "node scripts/make_lab_images.js",
     "share": "node scripts/make_share_images.js",
     "test": "playwright test"
   },

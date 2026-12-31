@@ -1,5 +1,5 @@
 title: Yasmine Trigui
-description: Yasmine Trigui studies mathematics and computer science at the University of Ottawa. Work in machine learning, data engineering and computational research, from public health finance to CT imaging.
+description: Yasmine Trigui studies mathematics and computer science at the University of Ottawa. Essays, experiments you can run in the browser, and research in medical imaging, prediction, cloud reliability and optimization.
 url: https://yasminetriguii.github.io
 baseurl: ""
 lang: en-CA
@@ -18,11 +18,21 @@ collections:
   residuals:
     output: true
     permalink: /residuals/:name/
+  lab:
+    output: true
+    permalink: /lab/:name/
+  notes:
+    output: true
+    permalink: /notes/:name/
 
 defaults:
   - scope: { path: "", type: work }
     values: { layout: work }
   - scope: { path: "", type: residuals }
     values: { layout: essay }
+  - scope: { path: "", type: lab }
+    values: { layout: lab }
+  - scope: { path: "", type: notes }
+    values: { layout: note }
 
 exclude: [README.md, LICENSE, DEVELOPMENT_LOG.md, Gemfile, Gemfile.lock, package.json, package-lock.json, playwright.config.js, node_modules, vendor, tests, test-results, playwright-report, scripts, data]

@@ -1,0 +1,28 @@
+---
+layout: default
+---
+{% include topbar.html %}
+<main id="main" class="case experiment">
+  <header class="case-head">
+    <p class="series"><a href="/lab/">Laboratory</a></p>
+    <h1>{{ page.title }}</h1>
+    <p class="standfirst">{{ page.deck }}</p>
+  </header>
+  {% assign key = page.url | split: "/" | last %}<section class="bench field f-pale lab-{{ key }}" aria-label="The experiment"><div data-lab="{{ key }}"><p class="wait">This experiment runs in your browser and needs JavaScript.</p></div></section>
+  <div class="notes-beside">
+    <section class="tries" aria-labelledby="tr-h"><h2 id="tr-h">Things to try</h2><ul>{% for t in page.tries %}<li>{{ t }}</li>{% endfor %}</ul>{% include tools.html %}</section>
+    <div class="prose">
+{{ content }}
+    </div>
+  </div>
+  <section class="honest" aria-label="What is simulated and what was measured">
+    <div><h2>What this is</h2><p>{{ page.model }}</p></div>
+    <div><h2>What was measured</h2><p>{{ page.real }}</p></div>
+  </section>
+  <section class="after-essay" aria-labelledby="af-h">
+    <h2 id="af-h">If you want to go further</h2>
+    {% include further.html essay=page.essay work=page.project problem=page.problem about=page.about %}
+  </section>
+  {% assign items = site.lab | sort: "order" %}{% assign next = items[page.order] | default: items[0] %}<p class="next"><a href="{{ next.url }}"><span>Next experiment</span> <b>{{ next.title }}</b> {{ next.deck }}</a></p>
+</main>
+{% include contact.html %}

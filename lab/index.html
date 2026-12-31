@@ -1,0 +1,14 @@
+---
+layout: default
+title: Laboratory
+share: lab
+description: Seven experiments that run in your browser, on outages, CT scans, rounding, audits, forecasts, data centres and compression.
+---
+{% include topbar.html %}
+<main id="main">
+  <header class="case-head"><h1>Laboratory</h1><p class="standfirst">Seven experiments that run in your browser. Each is a working model of an idea from one of the projects or essays, and each can be broken. Pages say which parts are simulated and which were measured.</p></header>
+  {% assign labs = site.lab | sort: "order" %}<div class="benches">
+  {% for l in labs %}{% assign key = l.url | split: "/" | last %}<a class="bench-card b-{{ key }}" href="{{ l.url }}"><div class="pic field f-pale"><img src="/assets/img/lab/{{ key }}.webp" alt="" loading="lazy"></div><h2>{{ l.title }}</h2><p>{{ l.deck }}</p></a>
+  {% endfor %}</div>
+</main>
+{% include contact.html %}
