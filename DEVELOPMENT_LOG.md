@@ -167,3 +167,29 @@ Problems found while drafting:
 - Several captions still named colours from two designs ago.
 
 In the Codespace, 188 checks passed and 7 were skipped because they apply to one screen size only. Lighthouse, mobile settings, gave 100 for performance, accessibility, best practices and SEO on the home page, Residuals, the first essay and the CT project.
+
+## 10. Somewhere to explore
+
+The site presented seven projects well, and gave nobody a reason to come back. This round, on the `explore` branch, turned it into a publication, a laboratory and a map, with the professional pages kept and moved to one address.
+
+| Decision | Reason |
+|---|---|
+| Every essay rewritten, and three added | The old ones explained a project. Each now starts from something that would interest a person who has never heard of the project: an outage at Amazon, a stock index that lost half its value to rounding, a physicist asked to X-ray a mountain |
+| Residuals has its own front page, headline face and mark | It should be readable as a publication by itself. The mark is a real residual plot, of what physicians predicted against what happened |
+| Models kept apart from drawing in `assets/js/lab/` | The mathematics can be tested in Node without a page |
+| Each experiment states what is simulated and what was measured | A simulation that looks good is easily mistaken for a result |
+| Problem and experiment of the week chosen from the date | Nothing has to be published on a schedule, and nothing pretends to have been |
+| The notebook holds only dated work | An empty month will show as an empty month |
+| Bookmarks and progress stay in the browser | No accounts, no server and nothing to protect |
+| Professional material moved to `/profile/` | The front page serves the curious and the profile serves the evaluators. Old links such as `/#phac` are redirected |
+
+A new count was made for the first essay. Of 7,472 estimates by physicians in the SUPPORT data, 74% are multiples of ten, and 26 of the 157 patients given a 100% chance of living six months had died by then. The script is `scripts/essays/fifty.py`.
+
+Problems found:
+
+- The calibration slope in the forecaster experiment became "NaN" when confidence was turned all the way up. The fitting started from a guess that was too far away. It now starts from zero.
+- The same forecaster was overconfident even when set to be honest, because it ignored what it didn't know about each patient. An honest forecast is now pulled towards one half by the right amount.
+- The CT experiment first drew blurred grey holes, which contradicted the essay about clean edges. It was missing the term that pushes each pixel to solid or air.
+- The hall started at 37,977 metres and not at the 42,460 in the report. The page is right, since it has already given each server its best place. The text now says so.
+- A class called `work` was used both for project cards and for a number in the archive experiment, so the number inherited the layout of a card.
+- On a phone, racks ten pixels wide could not be dragged. A tap now chooses one and a second tap sends it somewhere.
