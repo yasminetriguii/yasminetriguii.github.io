@@ -1,0 +1,28 @@
+# The lab notebook. Newest first. Only things that happened, with the date they happened.
+- date: 2026-12-31
+  what: "Counted the numbers physicians use."
+  text: "Went back to the SUPPORT data with a different question and found that 74% of 7,472 estimates are multiples of ten. The counts are now [an essay](/residuals/what-fifty-per-cent-means/), and the script is in this site’s repository."
+- date: 2026-12-31
+  what: "Opened the laboratory."
+  text: "Seven experiments, each running the same kind of model as a project. The hall uses the project’s real rack positions and reproduces its totals to the metre."
+- date: 2026-12-24
+  what: "Published the data centre layout."
+  text: "The program that checks the drawings knows nothing about the solver. It rejected the tightest layout for running a cable tray through a row of columns. [Project](/work/gpu-hall-layout/)."
+- date: 2026-12-24
+  what: "Published the FP8 arithmetic unit."
+  text: "The design was broken on purpose in 25 ways, and two of the faults survived every random test. A directed case of 257 steps and an overflow test now catch them. [Project](/work/fp8-exact-dot/)."
+- date: 2026-12-23
+  what: "Published the limited-angle reconstructions."
+  text: "All 21 test objects, at seven angular ranges. The errors were where the theory of visible edges said they would be. [Project](/work/limited-angle-ct/)."
+- date: 2026-12-23
+  what: "Published Separatrix."
+  text: "A real service on Azure was overloaded 23 times. All 23 outcomes were as predicted, some of them by a narrow margin. [Project](/work/separatrix/)."
+- date: 2026-12-23
+  what: "Published the cold plate as unfinished."
+  text: "The simulations are done and the hardware isn’t, so the temperatures on that page are predictions. [Project](/work/zoned-cold-plate/)."
+- date: 2026-12-21
+  what: "Published the log search engine."
+  text: "One late fix is the best part. Searching for an ordinary word used to unpack 55% of the archive. Recording which characters each column has ever held brought it to zero. [Project](/work/compressed-log-search/)."
+- date: 2026-12-17
+  what: "Began the prognosis project."
+  text: "The first files went in on this date, and the finished analysis six days later. [Project](/work/prognosis-judgment/)."

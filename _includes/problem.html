@@ -1,0 +1,8 @@
+{% assign p = include.p %}<article class="puzzle" id="{{ p.key }}" data-answer="{{ p.answer }}" data-near="{{ p.near }}">
+  <h2>{{ p.title }}</h2>
+  <p>{{ p.ask }}</p>
+  <form><label>Your answer <input type="text" inputmode="decimal" autocomplete="off" name="n"></label>{% if p.unit != "" %} <span>{{ p.unit }}</span>{% endif %} <button>Check</button></form>
+  <p class="verdict" role="status"></p>
+  <details><summary>A hint</summary><p>{{ p.hint }}</p></details>
+  <details class="solution"><summary>The solution</summary><p>{{ p.solution }}</p>{{ p.more | markdownify }}</details>
+</article>

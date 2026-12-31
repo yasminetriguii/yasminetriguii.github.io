@@ -1,0 +1,14 @@
+---
+layout: default
+title: Lab notebook
+share: home
+description: A dated record of work on the projects and on this site, including the results that did not go as planned.
+---
+{% include topbar.html %}
+<main id="main">
+  <header class="case-head"><h1>Lab notebook</h1><p class="standfirst">What was finished, and when. Entries are added only when something has happened, so there will be gaps.</p></header>
+  {% assign days = site.data.log | group_by: "date" %}<ol class="log">
+  {% for d in days %}<li><time datetime="{{ d.name | date: "%Y-%m-%d" }}">{{ d.name | date: "%-d %B %Y" }}</time><div>{% for e in d.items %}<div><h2>{{ e.what }}</h2>{{ e.text | markdownify }}</div>{% endfor %}</div></li>
+  {% endfor %}</ol>
+</main>
+{% include contact.html %}

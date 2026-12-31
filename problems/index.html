@@ -1,0 +1,14 @@
+---
+layout: default
+title: Problems
+share: problems
+description: Twelve small problems about queues, scanners, rounding and evidence. One is chosen each week, and all of them have worked solutions.
+---
+{% include topbar.html %}
+<main id="main">
+  <header class="case-head"><h1>Problems</h1><p class="standfirst">Each of these can be done with a pencil in a few minutes, and most have an answer that isn’t the first one you think of. A different one is chosen every Monday. Nothing you type leaves your browser.</p></header>
+  <div class="puzzles">
+  {% for p in site.data.problems %}{% include problem.html p=p %}
+  {% endfor %}</div>
+</main>
+{% include contact.html %}
