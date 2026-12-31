@@ -1,0 +1,1 @@
+<p class="topics">{% for id in include.about %}{% assign t = site.data.atlas.topics | where: "id", id | first %}<a href="/atlas/#{{ id }}">{{ t.name }}</a>{% endfor %}</p>

@@ -1,0 +1,20 @@
+---
+layout: default
+---
+{% include topbar.html %}
+<main id="main" class="case essay">
+<article>
+  <header class="case-head">
+    <p class="series"><a href="/notes/">Notes</a></p>
+    <h1>{{ page.title }}</h1>
+    <p class="byline">{{ page.date | date: "%-d %B %Y" }}.</p>
+  </header>
+  <div class="prose">
+{{ content }}
+  <div class="footnotes"><p>{% if page.link %}<a href="{{ page.link }}">Source</a>: {% endif %}{{ page.source | markdownify | remove: "<p>" | remove: "</p>" }}</p></div>
+  </div>
+</article>
+<section class="after-essay" aria-label="Related topics">{% include topics.html about=page.about %}</section>
+{% assign items = site.notes | sort: "title" %}{% assign next = items[0] %}{% for n in items %}{% if n.url == page.url and forloop.last == false %}{% assign next = items[forloop.index] %}{% endif %}{% endfor %}<p class="next"><a href="{{ next.url }}"><span>Another note</span> <b>{{ next.title }}</b></a></p>
+</main>
+{% include contact.html %}

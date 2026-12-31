@@ -6,7 +6,7 @@
 <title>Residuals, by Yasmine Trigui</title>
 <link>{{ site.url }}/residuals/</link>
 <atom:link href="{{ site.url }}/residuals/feed.xml" rel="self" type="application/rss+xml"/>
-<description>Essays on the mathematics, failures and unexpected findings behind technical projects.</description>
+<description>Essays and notes about the part a model leaves unexplained.</description>
 <language>en-ca</language>
 {% assign essays = site.residuals | sort: "order" %}{% for e in essays %}<item>
 <title>{{ e.title | xml_escape }}</title>
@@ -14,6 +14,13 @@
 <guid>{{ site.url }}{{ e.url }}</guid>
 <pubDate>{{ e.date | date_to_rfc822 }}</pubDate>
 <description>{{ e.deck | xml_escape }}</description>
+</item>
+{% endfor %}{% for n in site.notes %}<item>
+<title>{{ n.title | xml_escape }}</title>
+<link>{{ site.url }}{{ n.url }}</link>
+<guid>{{ site.url }}{{ n.url }}</guid>
+<pubDate>{{ n.date | date_to_rfc822 }}</pubDate>
+<description>{{ n.content | markdownify | strip_html | truncatewords: 40 | xml_escape }}</description>
 </item>
 {% endfor %}</channel>
 </rss>
