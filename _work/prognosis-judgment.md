@@ -3,6 +3,8 @@ key: "prognosis-judgment"
 title: "What a doctor knows that a model does not"
 name: "Physician and model prognosis"
 order: 4
+about: [clinical-prediction, survival-analysis, calibration]
+lab: forecast
 essay: "right-about-different-people"
 description: "A survival analysis comparing physicians with a physiology-based model at predicting six-month outcomes in 7,472 patients."
 lead: "On paper, physicians and a statistical model were equally good at predicting who would survive six months. They were right about different patients."

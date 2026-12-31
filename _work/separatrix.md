@@ -3,6 +3,8 @@ key: "separatrix"
 title: "The outage that outlives its cause"
 name: "Separatrix"
 order: 1
+about: [queueing, cloud-reliability, dynamical-systems, markov-chains]
+lab: storm
 essay: "serve-everyone-help-nobody"
 description: "A queueing model that predicts the longest traffic surge a cloud service can survive, tested by collapsing a real service on Azure."
 lead: "Once enough clients are retrying, a cloud service can stay down at a load it was handling comfortably a minute earlier. I wanted to know exactly how long it has before that happens."

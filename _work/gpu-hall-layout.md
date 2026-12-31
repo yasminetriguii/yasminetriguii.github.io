@@ -3,6 +3,8 @@ key: "gpu-hall-layout"
 title: "Nearly half the cable was a choice"
 name: "GPU hall layout"
 order: 6
+about: [optimization, data-centres, verification]
+lab: hall
 essay: "a-hundred-millimetres-of-concrete"
 description: "Rack placement and cable routing for a 127-node GPU cluster, solved and audited inside AutoCAD."
 lead: "An AI cluster needs a great deal of cable, and it is easy to assume the hardware dictates how much. In this hall, the floor plan was responsible for almost half of it."

@@ -1,0 +1,21 @@
+---
+layout: default
+title: Atlas
+share: atlas
+description: A map of the subjects behind this site and the reasons they are connected, from queues and compression to CT scans and survival.
+---
+{% include topbar.html %}
+<main id="main">
+  <header class="case-head"><h1>Atlas</h1><p class="standfirst">Subjects are usually listed one under another, which hides the interesting part. On this map each line is a reason. Choose a point to read about it, or point at a line.</p></header>
+  <div class="atlas" data-atlas>
+    <div class="sheet">{% include map.html %}
+    <p class="why" role="status"></p></div>
+    <div class="places-list">
+    {% for t in site.data.atlas.topics %}<section id="{{ t.id }}" aria-labelledby="t-{{ t.id }}"><h2 id="t-{{ t.id }}">{{ t.name }}</h2><p>{{ t.text }}</p>
+      <h3>Connected to</h3><ul class="reasons">{% for l in site.data.atlas.links %}{% if l contains t.id %}{% if l[0] == t.id %}{% assign other = l[1] %}{% else %}{% assign other = l[0] %}{% endif %}{% assign o = site.data.atlas.topics | where: "id", other | first %}<li><a href="#{{ other }}">{{ o.name }}</a> {{ l[2] }}</li>{% endif %}{% endfor %}</ul>
+      {% capture found %}{% for x in site.residuals %}{% if x.about contains t.id %}<li><span>Essay</span> <a href="{{ x.url }}">{{ x.title }}</a></li>{% endif %}{% endfor %}{% for x in site.lab %}{% if x.about contains t.id %}<li><span>Experiment</span> <a href="{{ x.url }}">{{ x.title }}</a></li>{% endif %}{% endfor %}{% for x in site.work %}{% if x.about contains t.id %}<li><span>Project</span> <a href="{{ x.url }}">{{ x.title }}</a></li>{% endif %}{% endfor %}{% for x in site.notes %}{% if x.about contains t.id %}<li><span>Note</span> <a href="{{ x.url }}">{{ x.title }}</a></li>{% endif %}{% endfor %}{% for x in site.data.problems %}{% if x.topic == t.id %}<li><span>Problem</span> <a href="/problems/#{{ x.key }}">{{ x.title }}</a></li>{% endif %}{% endfor %}{% if t.also %}{% for x in t.also %}<li><span>{{ x.kind }}</span> <a href="{{ x.url }}">{{ x.title }}</a></li>{% endfor %}{% endif %}{% endcapture %}{% if found contains "<li>" %}<h3>On this site</h3><ul class="found">{{ found }}</ul>{% endif %}
+    </section>
+    {% endfor %}</div>
+  </div>
+</main>
+{% include contact.html %}
