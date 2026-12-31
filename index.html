@@ -3,15 +3,16 @@ layout: default
 home: true
 body: home
 ---
+<script>{const h=location.hash.slice(1);if(["experience","phac","vector","skyworks","education","research","assets","prototypes","community","technovation","outreach","medtech","philanthropy","index","certifications"].includes(h))location.replace("/profile/#"+h)}</script>
 {% include topbar.html %}
 <main id="main">
-{% assign projects = site.work | sort: "order" %}
+{% assign projects = site.work | sort: "order" %}{% assign essays = site.residuals | sort: "order" %}{% assign labs = site.lab | sort: "order" %}
 <section class="hero" aria-label="Introduction">
   <div>
     <h1>Yasmine Trigui</h1>
     <p class="say">I study mathematics and computer science in Ottawa, and work on problems where the data are incomplete and somebody still has to decide.</p>
     <p class="more">Which budgets a health agency should look at twice. What a scanner missed. How long an overloaded service has before it fails for good. Some of it has been my job and some is research I set myself. All of it is written up here, including the parts that went wrong.</p>
-    <p class="links"><a href="#work">See the projects</a> <a href="/residuals/">Read the essays</a> <a href="/resume/">Résumé</a></p>
+    <p class="links"><a href="/residuals/">Read the essays</a> <a href="/lab/">Try the experiments</a> <a href="/profile/">Professional profile</a></p>
   </div>
   <figure>
     {% include figures/scan.svg %}
@@ -19,171 +20,54 @@ body: home
   </figure>
 </section>
 
-<dl class="facts">
-  <div><dt>Studying</dt><dd><a href="#education"><b>University of Ottawa</b>Honours mathematics and honours computer science</a></dd></div>
-  <div><dt>Work, 2026</dt><dd><a href="#phac"><b>Public Health Agency of Canada</b>Data engineering and data science</a></dd></div>
-  <div><dt>Research, 2026</dt><dd><a href="#vector"><b>TELUS and Vector Institute</b>Synthetic health data</a></dd></div>
-  <div><dt>Leading</dt><dd><a href="#medtech"><b>Medical Technology Society</b>President, University of Ottawa</a></dd></div>
-  <div><dt>Next</dt><dd><a href="#skyworks"><b>Skyworks Solutions</b>Incoming data analyst co-op</a></dd></div>
-</dl>
+
+<section class="section front" id="residuals" aria-labelledby="rs-h">
+  {% assign lead = essays[0] %}<a class="lead-story" href="{{ lead.url }}"><figure class="field f-pale"><img src="{{ lead.thumb }}" alt=""></figure><p class="series">From Residuals</p><h2>{{ lead.title }}</h2><p>{{ lead.deck }}</p></a>
+  <div class="beside">
+    <h2 id="rs-h">Also in Residuals</h2>
+    <ul>{% for e in essays offset: 1 limit: 4 %}<li><a href="{{ e.url }}"><h3>{{ e.title }}</h3><p>{{ e.deck }}</p></a></li>
+    {% endfor %}</ul>
+    <p class="links"><a href="/residuals/">All {{ site.residuals | size }} essays</a> <a href="/notes/">Short notes</a></p>
+  </div>
+</section>
+
+<section class="section full field f-pale weekly" aria-label="This week">
+  <div class="week-problem"><p class="series">Problem of the week</p>
+  {% for p in site.data.problems %}<div class="week" data-week{% unless forloop.first %} hidden{% endunless %}>{% include problem.html p=p %}</div>
+  {% endfor %}<p class="links"><a href="/problems/">All {{ site.data.problems | size }} problems</a></p></div>
+  <div class="week-lab"><p class="series">This week’s experiment</p>
+  {% for l in labs %}{% assign key = l.url | split: "/" | last %}<a class="week" data-week href="{{ l.url }}"{% unless forloop.first %} hidden{% endunless %}><div class="pic"><img src="/assets/img/lab/{{ key }}.webp" alt="" loading="lazy"></div><h2>{{ l.title }}</h2><p>{{ l.deck }}</p></a>
+  {% endfor %}<p class="links"><a href="/lab/">All {{ site.lab | size }} experiments</a></p></div>
+</section>
 
 <section class="section" id="work" aria-labelledby="work-h">
   <header>
     <h2 id="work-h">Projects</h2>
-    <p>Seven questions I wanted a measured answer to, in medical imaging, cloud reliability, chip arithmetic and data centre design. Each page opens with something to try.</p>
+    <p>Seven questions I wanted a measured answer to, each with its data, code and mistakes in public.</p>
   </header>
   <div class="works">
   {% for p in projects %}<a class="work w-{{ p.key }}" href="{{ p.url }}"><div class="pic field f-{% if p.key == "separatrix" %}ink{% else %}pale{% endif %}"><img src="{{ p.plate }}" alt="" loading="lazy"></div><h3>{{ p.title }}</h3><p>{{ p.finding }}</p></a>
   {% endfor %}</div>
 </section>
 
-<section class="section full field f-pale side" id="residuals" aria-labelledby="rs-h">
-  <header>
-    <h2 id="rs-h">Residuals</h2>
-    <p>In statistics, a residual is what a model leaves unexplained. These essays cover that part of each project.</p>
-  </header>
-  <div>
-{% include shelf.html limit=4 %}
-  <p class="links after"><a href="/residuals/">All {{ site.residuals | size }} essays</a></p>
-  </div>
+<section class="section full field f-ink teaser" aria-labelledby="at-h">
+  <div><h2 id="at-h">Everything here is connected to something else</h2>
+  <p>A queue at a post office and a compressed file have an ancestor in common, and it is a Markov chain. The atlas is a map of {{ site.data.atlas.topics | size }} subjects and the {{ site.data.atlas.links | size }} reasons that join them, with the essays, experiments and projects that belong to each.</p>
+  <p class="links"><a href="/atlas/">Open the atlas</a> <button type="button" data-surprise>Surprise me</button></p></div>
+  <a href="/atlas/" tabindex="-1" aria-hidden="true">{% include map.html small=true %}</a>
 </section>
 
-<section class="section side" id="experience" aria-labelledby="exp-h">
-  <header><h2 id="exp-h">Experience</h2></header>
-  <div>
-  <article id="phac">
-    <figure class="dots">{% include figures/profiles.svg %}<figcaption>One dot for each of 1,351 cost-centre profiles, with the 68 flagged for review picked out. The counts are real and the positions are random.</figcaption></figure>
-    <div class="role">
-      <div>
-        <p class="kind k-work">Employment</p>
-        <p class="where"><b>Public Health Agency of Canada</b>{% include logo.html of="phac" %}Data Scientist, Financial Modernization and Data Analytics, December 2026<br>Data Engineer, Data Analytics and Modelling, July to November 2026</p>
-      </div>
-      <div>
-        <h3>Which of 1,351 budgets deserves a second look</h3>
-        <p>A laboratory and a policy office can spend the same budget on very different schedules, and both can be right. With no record of which profiles had been a problem before, there was nothing for a classifier to learn from. I compared each one with its own history and with centres that behave alike, using K-Means and Isolation Forest in PySpark. The pipeline flagged 68 for a person to review.</p>
-        <div class="tasks">
-          <div><h4>The data underneath</h4><p>I built and tuned the Microsoft Fabric pipelines behind Power BI reports with more than 500 users and 2,500 views a month. One variance took a transaction-by-transaction reconciliation in SQL to trace back to how funds had been mapped.</p></div>
-          <div><h4>Approvals out of the inbox</h4><p>A Power Apps tracker replaced approvals by email. I presented it to more than 150 senior stakeholders, and 21 federal organizations expressed interest.</p></div>
-          <div><h4>An assistant that says how sure it is</h4><p>With the National Research Council, I led the proposal for a tool that answers coding questions from more than 1,000 reference documents and scores its own confidence. It has not been deployed.</p></div>
-          <div><h4>Where AI would help</h4><p>In R, I assessed where artificial intelligence could support the agency’s financial operations. A business case for the director became a full project.</p></div>
-        </div>
-      </div>
-    </div>
-  </article>
+<section class="section side pro" aria-labelledby="pro-h">
+  <header><h2 id="pro-h">Work and study</h2></header>
+  <div><dl class="facts inset">
+  <div><dt>Studying</dt><dd><a href="/profile/#education"><b>University of Ottawa</b>Honours mathematics and honours computer science</a></dd></div>
+  <div><dt>Work, 2026</dt><dd><a href="/profile/#phac"><b>Public Health Agency of Canada</b>Data engineering and data science</a></dd></div>
+  <div><dt>Research, 2026</dt><dd><a href="/profile/#vector"><b>TELUS and Vector Institute</b>Synthetic health data</a></dd></div>
+  <div><dt>Leading</dt><dd><a href="/profile/#medtech"><b>Medical Technology Society</b>President, University of Ottawa</a></dd></div>
+  <div><dt>Next</dt><dd><a href="/profile/#skyworks"><b>Skyworks Solutions</b>Incoming data analyst co-op</a></dd></div>
+</dl>
 
-  <article class="role" id="vector">
-    <div>
-      <p class="kind k-research">Research affiliation</p>
-      <p class="where"><b>TELUS and Vector Institute</b>{% include logo.html of="vector" %}Undergraduate Research Assistant with Dr. Colin Bellinger, May to September 2026</p>
-    </div>
-    <div>
-      <h3>The privacy problem in synthetic patients</h3>
-      <p>Artificial health records let researchers share the statistics without the patients. A generator that copies its training data too faithfully can still give people away, so I studied how both sides are tested, and wrote a technical briefing on HALO and NVIDIA’s NeMo tools.</p>
-      <figure class="sketch"><svg viewBox="0 0 440 176" role="img" aria-label="Synthetic records are tested twice. A model trained on them is evaluated on real patients, and an attacker tries to tell whether a given patient was in the original data."><rect class="solid" x="1" y="56" width="112" height="64"/><text x="57" y="84" text-anchor="middle" style="fill:#fff">Synthetic</text><text x="57" y="105" text-anchor="middle" style="fill:#fff">records</text><path d="M113 74C160 74 150 34 194 34h18m-9-6 9 6-9 6M113 102c47 0 37 40 81 40h18m-9-6 9 6-9 6"/><rect x="214" y="2" width="224" height="64"/><text x="228" y="29" style="font-weight:600">Are they useful?</text><text x="228" y="51">Test on real patients</text><rect x="214" y="110" width="224" height="64"/><text x="228" y="137" style="font-weight:600">Are they private?</text><text x="228" y="159">Try to find who is in them</text></svg></figure>
-    </div>
-  </article>
-
-  <article class="role" id="skyworks">
-    <div>
-      <p class="kind k-next">Incoming, not yet started</p>
-      <p class="where"><b>Skyworks Solutions</b>{% include logo.html of="skyworks" %}Data Analyst co-op, Ottawa</p>
-    </div>
-    <div>
-      <h3>Next, the evidence behind a chip</h3>
-      <p>Skyworks makes analog semiconductors for phones, cars and networks. The role is in quality systems and the production part approval process, where a manufacturer has to show from a sample that every part will meet specification.</p>
-    </div>
-  </article>
-
-  <article class="role" id="education">
-    <div>
-      <p class="kind k-study">Education</p>
-      <p class="where"><b>University of Ottawa</b>{% include logo.html of="uottawa" %}September 2025 to April 2030</p>
-    </div>
-    <div>
-      <h3>Honours BSc Mathematics and Honours BSc Computer Science</h3>
-      <p>The computer science degree is in the data science option. Courses so far include honours linear algebra, calculus, discrete mathematics, data structures and algorithms, digital systems, computer architecture and technical report writing.</p>
-    </div>
-  </article>
-
-  <div class="scale">
-    <div class="years" aria-hidden="true">{% for y in site.data.timeline.years %}<span style="--at:{{ y.at }}">{{ y.label }}</span>{% endfor %}</div>
-    <ul>
-    {% for item in site.data.timeline.items %}<li class="k-{{ item.kind }}"><a href="#{{ item.id }}"><span class="what">{{ item.what }}</span> <span class="when">{{ item.when }}</span><span class="bar" aria-hidden="true" style="--from:{{ item.from }};--to:{{ item.to }}"></span></a></li>
-    {% endfor %}</ul>
-  </div>
-  </div>
-</section>
-
-<section class="section full field f-pale side" id="research" aria-labelledby="res-h">
-  <header>
-    <h2 id="res-h">Research interests</h2>
-  </header>
-  <div>
-  <p class="standfirst">Computational medicine, and neurological conditions in particular, where the evidence is indirect, the measurements are noisy and an error in a model can become part of someone’s care.</p>
-  <p style="max-width:40rem;margin-bottom:3rem">Two projects lead there. The <a href="/work/prognosis-judgment/">prognosis study</a> found that a physician and a model can be equally accurate and still disagree about the patient in front of them. The <a href="/work/limited-angle-ct/">CT work</a> showed that a reconstruction can draw a clean edge where the scanner measured nothing. Next, I would like to study how a clinician should weigh a prediction, and how health data can be shared without exposing the people in it.</p>
-  <div class="pieces">
-    <article class="piece" id="assets">
-      <p class="kind k-research">Independent research</p>
-      <h3>What a volatile asset can prove</h3>
-      <p class="where">Advisory input from Dr. David Moffette, November 2024 to May 2026</p>
-      <p>Canadian proof-of-funds rules assume that money holds its value until it is needed. I built a framework that compares five digital assets across more than seven kinds of risk, with GARCH volatility models fitted to over ten years of prices and an eight-criterion decision model. Suitability turned out to depend as much on how an asset behaves over time as on what it is worth today.</p>
-    </article>
-    <article class="piece" id="prototypes">
-      <p class="kind k-research">Projects in development</p>
-      <h3>Groundwork and ClaimWeave</h3>
-      <p class="where">Hackathon prototypes, since November 2026</p>
-      <p>Groundwork, a team entry to the IBM AI Builders Challenge, turns customer feedback into engineering tickets and checks their code references against the real codebase. ClaimWeave, for LaunchPad Hacks, matches evidence of income, residency and enrolment to the rules of three fictional benefit programs, using synthetic data.</p>
-    </article>
-  </div>
-  </div>
-</section>
-
-<section class="section side" id="community" aria-labelledby="com-h">
-  <header><h2 id="com-h">Leadership and community</h2></header>
-  <div class="pieces">
-    <article class="piece" id="technovation">
-      <figure class="counted">{% include figures/projects.svg %}<figcaption>3,600 dots, for the more than 3,600 projects entered in 2026. The darker one stands for the team I mentored, a global semifinalist.</figcaption></figure>
-      <p class="kind k-lead">Volunteering</p>
-      {% include logo.html of="technovation" %}<h3>From competitor to mentor</h3>
-      <p class="where">Technovation Girls, 2019 to 2026</p>
-      <p>After three seasons as a competitor I came back as a mentor, helping a team choose a problem, build the product and defend it to judges. They reached the 2026 global semifinals from a field in over 100 countries.</p>
-    </article>
-    <article class="piece" id="outreach">
-      <figure class="counted">{% include figures/students.svg %}<figcaption>One dot for each of the 3,349 young people the programs welcomed.</figcaption></figure>
-      <p class="kind k-work">Employment</p>
-      <h3>Teaching engineering by letting it break</h3>
-      <p class="where">Engineering Outreach, University of Ottawa. Instructor, May to July 2026</p>
-      <p>Hands-on sessions for young people, including cybersecurity exercises on the IBM Cyber Range, Go ENG Girl for girls and non-binary students in Grades 7 to 12, and four workshops at Girl Guide Engineering Day.</p>
-    </article>
-    <article class="piece" id="medtech">
-      <p class="kind k-lead">Student leadership</p>
-      <h3>Running a student society</h3>
-      <p class="where">Medical Technology Society, University of Ottawa. President, 2026 to 2027</p>
-      <p>In fall 2026 the society raised more than $1,000 for CHEO, Ottawa’s children’s hospital, and local businesses gave about $1,400 in goods. Winter brings a pitch competition judged by professionals, a campus eyeglasses drive and a research portfolio I created on the executive.</p>
-    </article>
-    <article class="piece" id="philanthropy">
-      <p class="kind k-lead">Volunteering</p>
-      <h3>Asking on someone else’s behalf</h3>
-      <p class="where">uO BetterHope and Children’s Village of Ottawa-Carleton</p>
-      <p>For uO BetterHope, a student club, I approach businesses for donations behind causes such as care packages for children at CHEO. In summer 2025 I supported camps for young people from low-income families.</p>
-    </article>
-  </div>
-</section>
-
-<section class="section" id="index" aria-labelledby="ix-h">
-  <header>
-    <h2 id="ix-h">Tools and methods</h2>
-    <p>Each one links to where I used it.</p>
-  </header>
-  <div class="entries">
-  {% for group in site.data.skills %}
-    <div class="group"><h3>{{ group.group }}</h3>
-    <ul>{% for e in group.entries %}
-      <li><b>{{ e.term }}</b> {% for ref in e.refs %}{% assign r = site.data.refs[ref] %}<a href="{{ r.url }}">{{ r.name }}</a>{% unless forloop.last %}, {% endunless %}{% endfor %}</li>{% endfor %}
-    </ul></div>
-  {% endfor %}
-  </div>
-  <p class="aside" id="certifications">Certifications: TCPS 2: CORE, on the ethics of research with people. Standard First Aid with CPR and AED, Level C, valid to May 2028. WHMIS, December 2024.</p>
+  <p class="links after"><a href="/profile/">Full profile and timeline</a> <a href="/resume/">Résumé</a> <a href="/log/">Lab notebook</a></p></div>
 </section>
 </main>
 {% include contact.html %}

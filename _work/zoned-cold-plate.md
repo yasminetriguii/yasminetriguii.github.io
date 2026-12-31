@@ -3,6 +3,7 @@ key: "zoned-cold-plate"
 title: "One cold plate, two very different sources of heat"
 name: "Zoned cold plate"
 order: 7
+about: [thermal-design, ai-hardware, optimization]
 essay: "four-errors-that-raised-no-error"
 description: "A liquid cold plate for a 1,200 W accelerator, with separate channel patterns over the processor and the memory. In progress."
 lead: "An AI accelerator puts a hot processor and cooler memory under the same piece of copper. Most of the design effort went into treating them differently."

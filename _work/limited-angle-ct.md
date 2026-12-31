@@ -3,6 +3,8 @@ key: "limited-angle-ct"
 title: "Rebuilding a scan when most of the circle is missing"
 name: "Limited-angle CT"
 order: 2
+about: [inverse-problems, medical-imaging, numerical-linear-algebra]
+lab: scan
 essay: "what-a-clean-image-hides"
 description: "CT reconstruction from 30 to 90 degrees of real X-ray data using total variation and convex optimization, without training data."
 lead: "CT assumes the scanner can travel all the way around its subject. Often it cannot, and what goes missing is lost in a very particular way."

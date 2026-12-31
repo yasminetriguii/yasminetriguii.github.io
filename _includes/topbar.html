@@ -1,14 +1,15 @@
 <header class="topbar">
   <a class="mark" href="/"{% if page.home %} aria-current="page"{% endif %}>Yasmine Trigui</a>
   <nav aria-label="Site">
-    {% for link in site.data.nav %}<a href="{{ link.url }}"{% if page.url == link.url or page.collection == "residuals" and link.name == "Residuals" %} aria-current="page"{% endif %}>{{ link.name }}</a>
+    {% for link in site.data.nav %}<a href="{{ link.url }}"{% if page.url == link.url or page.collection == "residuals" and link.name == "Residuals" or page.collection == "lab" and link.name == "Laboratory" %} aria-current="page"{% endif %}>{{ link.name }}</a>
     {% endfor %}
   </nav>
+  <button class="find" type="button" data-search aria-label="Search the site"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M12.6 12.6 18 18"/></svg></button>
   <details class="menu">
     <summary>Menu</summary>
     <nav aria-label="Site menu">
       {% for link in site.data.nav %}<a href="{{ link.url }}">{{ link.name }}</a>
-      {% endfor %}
+      {% endfor %}<a href="/kept/">Kept for later</a>
     </nav>
   </details>
 </header>

@@ -76,5 +76,56 @@ function edges(f) {
   draw();
 }
 
-const all = { safeguards, stagnation, stated, edges };
+const words = n => n.toLocaleString("en-CA");
+/** The numbers physicians chose, against the numbers a model gave to the same people. */
+function fifty(f) {
+  const counts = new Map(JSON.parse(f.dataset.counts).map(([i, ...rest]) => [i, rest])), input = f.querySelector("input"), svg = f.querySelector("svg");
+  const draw = () => {
+    const i = +input.value, [n, lived, model] = counts.get(i) ?? [0, 0, 0], x = (i + .5) * 1000 / 101;
+    f.querySelector("output").value = `${i}%`;
+    svg.querySelectorAll(".doctors rect").forEach(r => r.classList.toggle("on", +r.dataset.i === i));
+    svg.querySelector(".here").setAttribute("d", `M${x} ${Math.min(300, 312 - n * .27)}V460`);
+    f.querySelector(".reads").textContent = n > 4 ? `${words(n)} patients were given ${i}% by their physician. Of those, ${Math.round(100 * lived / n)}% were alive six months later.`
+      : n ? `Only ${n} of 7,472 patients ${n === 1 ? "was" : "were"} given ${i}% by a physician. The model gave it to ${words(model)}.` : `No physician wrote ${i}%. The model gave it to ${words(model)} patients.`;
+  };
+  input.addEventListener("input", draw);
+  svg.addEventListener("click", e => { const b = svg.getBoundingClientRect(); input.value = Math.floor((e.clientX - b.left) / b.width * 101); draw(); });
+  draw();
+}
+
+/** The rule of three on a logarithmic scale. */
+function nothing(f) {
+  const input = f.querySelector("input"), say = x => { const p = 10 ** (Math.floor(Math.log10(x)) - (x < 100 ? 1 : 2)); return words(Math.round(x / p) * p); };
+  const draw = () => {
+    const n = Math.round(10 ** (1 + 6 * input.value / 1000)), rate = 1 - .05 ** (1 / n);
+    f.querySelector("output").value = say(n);
+    f.querySelector(".big").textContent = `1 in ${1 / rate < 10 ? Math.round(1 / rate) : say(1 / rate)}`;
+    f.querySelector(".here").setAttribute("d", `M${input.value} 40V100`);
+  };
+  input.addEventListener("input", draw);
+  draw();
+}
+
+/** A round cloud in which nothing is wrong, and a rule that finds as many outliers as it is asked for. */
+function anomalies(f) {
+  const input = f.querySelector("input"), g = f.querySelector("svg g");
+  let points;
+  const fresh = () => {
+    const normal = () => Math.sqrt(-2 * Math.log(1 - Math.random())) * Math.cos(2 * Math.PI * Math.random());
+    points = Array.from({ length: 200 }, () => [normal(), normal()]).sort((a, b) => Math.hypot(...b) - Math.hypot(...a));
+    g.innerHTML = points.map(([x, y]) => `<circle cx="${(82 * x).toFixed(1)}" cy="${(66 * y).toFixed(1)}" r="6"/>`).join("");
+    draw();
+  };
+  const draw = () => {
+    const n = 2 * input.value;
+    f.querySelector("output").value = `${input.value}%`;
+    f.querySelector(".big").textContent = `${n} found`;
+    [...g.children].forEach((c, i) => c.classList.toggle("odd", i < n));
+  };
+  input.addEventListener("input", draw);
+  f.querySelector("button").addEventListener("click", fresh);
+  fresh();
+}
+
+const all = { safeguards, stagnation, stated, edges, fifty, nothing, anomalies };
 export default root => root.querySelectorAll("[data-fig]").forEach(f => all[f.dataset.fig]?.(f));

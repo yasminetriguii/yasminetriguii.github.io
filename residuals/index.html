@@ -2,16 +2,29 @@
 layout: default
 title: Residuals
 share: residuals
-description: Essays by Yasmine Trigui on the mathematics, failures and unexpected findings behind her technical projects.
+body: residuals
+description: A publication by Yasmine Trigui about the part a model leaves unexplained. Essays on medicine, machines, probability and the ways calculations go wrong.
 ---
 {% include topbar.html %}
 <main id="main">
-  <header class="case-head">
+  <header class="masthead field f-pale">
+    {% include fig/mark.html %}
     <h1>Residuals</h1>
-    <p class="standfirst">In statistics, a residual is what is left over once a model has explained everything it can. Usually it is noise. Sometimes it is the most interesting thing in the data, and these essays are about the second kind.</p>
+    <p>In statistics, a residual is what is left over once a model has explained everything it can. Usually it is noise. These essays are about the other times.</p>
+    <p class="key">Above, the risk that physicians gave to 7,472 patients, against how many died. The upright lines are the residuals. <a href="/residuals/right-about-different-people/">The story behind it</a></p>
   </header>
-  <div class="section" style="padding-top:0">
-{% include shelf.html %}
+  {% assign essays = site.residuals | sort: "order" %}{% assign lead = essays[0] %}
+  <div class="lead">
+    <a href="{{ lead.url }}"><figure class="field f-pale"><img src="{{ lead.thumb }}" alt=""></figure>
+    <div><h2>{{ lead.title }}</h2><p>{{ lead.deck }}</p>{% assign words = lead.content | strip_html | number_of_words %}<p class="meta">{{ lead.topics }}. {{ words | divided_by: 220 | round }} minutes.</p></div></a>
   </div>
+  <ol class="stories">
+  {% for e in essays offset: 1 %}<li><a href="{{ e.url }}"><h2>{{ e.title }}</h2><p>{{ e.deck }}</p>{% assign words = e.content | strip_html | number_of_words %}<p class="meta">{{ e.topics }}. {{ words | divided_by: 220 | round }} minutes.</p></a></li>
+  {% endfor %}</ol>
+  <section class="section side" aria-labelledby="nt-h">
+    <header><h2 id="nt-h">Notes</h2><p>One idea each, two minutes or less.</p></header>
+    <div>{% include notes.html %}</div>
+  </section>
+  <p class="section follow">Residuals has <a href="/residuals/feed.xml">an RSS feed</a>, which carries the essays and the notes. There is no mailing list.</p>
 </main>
 {% include contact.html %}

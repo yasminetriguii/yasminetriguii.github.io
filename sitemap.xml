@@ -2,9 +2,9 @@
 ---
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>{{ site.url }}/</loc></url>
-<url><loc>{{ site.url }}/resume/</loc></url>{% for w in site.work %}
-<url><loc>{{ site.url }}{{ w.url }}</loc></url>{% endfor %}
-<url><loc>{{ site.url }}/residuals/</loc></url>{% for e in site.residuals %}
-<url><loc>{{ site.url }}{{ e.url }}</loc></url>{% endfor %}
-</urlset>
+{% assign fixed = "/ /residuals/ /lab/ /atlas/ /profile/ /resume/ /notes/ /problems/ /reading/ /log/" | split: " " %}{% for u in fixed %}<url><loc>{{ site.url }}{{ u }}</loc></url>
+{% endfor %}{% for x in site.residuals %}<url><loc>{{ site.url }}{{ x.url }}</loc><lastmod>{{ x.revised | default: x.date | date: "%Y-%m-%d" }}</lastmod></url>
+{% endfor %}{% for x in site.lab %}<url><loc>{{ site.url }}{{ x.url }}</loc></url>
+{% endfor %}{% for x in site.notes %}<url><loc>{{ site.url }}{{ x.url }}</loc></url>
+{% endfor %}{% for x in site.work %}<url><loc>{{ site.url }}{{ x.url }}</loc></url>
+{% endfor %}</urlset>

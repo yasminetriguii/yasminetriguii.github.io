@@ -1,0 +1,3 @@
+<ul class="noted">
+{% for n in site.notes limit: include.limit %}<li><a href="{{ n.url }}"><b>{{ n.title }}</b> <span>{{ n.content | markdownify | strip_html | truncatewords: 24 }}</span></a></li>
+{% endfor %}</ul>

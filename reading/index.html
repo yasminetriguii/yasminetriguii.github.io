@@ -1,0 +1,15 @@
+---
+layout: default
+title: Reading list
+share: residuals
+description: Papers and essays that go with this site, with a sentence or two on what each one does and why it is worth the time.
+---
+{% include topbar.html %}
+<main id="main">
+  <header class="case-head"><h1>Reading list</h1><p class="standfirst">The papers behind the essays, and some that go well with them. All of them can be read without a degree in the subject, although a few ask for patience.</p></header>
+  {% for g in site.data.reading %}<section class="section side reads-list" aria-labelledby="g{{ forloop.index }}"><header><h2 id="g{{ forloop.index }}">{{ g.group }}</h2></header>
+  <ul>{% for i in g.items %}<li><h3><a href="{{ i.url }}">{{ i.title }}</a></h3><p class="where">{{ i.by }}</p><p>{{ i.why }}</p></li>
+  {% endfor %}</ul></section>
+  {% endfor %}
+</main>
+{% include contact.html %}

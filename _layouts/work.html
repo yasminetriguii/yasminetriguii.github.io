@@ -19,7 +19,8 @@ layout: default
 <ul class="evidence">
 {% for e in page.evidence %}<li><a href="{{ e.url }}">{{ e.name }}</a></li>
 {% endfor %}</ul>
-{% assign e = site.residuals | where_exp: "x", "x.url contains page.essay" | first %}{% if e %}<div class="also"><p>There is a longer essay about this in Residuals.</p><p><a href="{{ e.url }}"><b>{{ e.title }}</b></a></p></div>{% endif %}
+{% assign e = site.residuals | where_exp: "x", "x.url contains page.essay" | first %}{% if e %}<div class="also"><p>There is a longer essay about this in Residuals.</p><p><a href="{{ e.url }}"><b>{{ e.title }}</b></a></p></div>{% endif %}{% assign l = site.lab | where_exp: "x", "x.url contains page.lab" | first %}{% if page.lab and l %}<div class="also"><p>You can experiment with the idea in the laboratory.</p><p><a href="{{ l.url }}"><b>{{ l.title }}</b></a></p></div>{% endif %}
+{% include topics.html about=page.about %}
   </div>
   {% assign items = site.work | sort: "order" %}{% assign next = items[page.order] | default: items[0] %}
   <p class="next"><a href="{{ next.url }}"><span>Next project</span> <b>{{ next.title }}</b> {{ next.finding }}</a></p>

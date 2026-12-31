@@ -1,0 +1,63 @@
+# The atlas. Topics are the points and links are the lines between them, each with the reason it exists.
+# x and y are positions on a 1200 by 760 map. at says which side of the point the name goes: r, l, t or b.
+topics:
+- { id: queueing, name: "Queueing theory", x: 150, y: 150, at: t, text: "The mathematics of waiting in line. It explains why a service that is 70% busy feels instant and one that is 95% busy feels broken, although the second has only a third more to do." }
+- { id: cloud-reliability, name: "Cloud reliability", x: 120, y: 330, at: r, text: "Large systems rarely fail because a part breaks. More often every part does what it was told, and the instructions turn out to be bad for each other when everything is slow at once." }
+- { id: dynamical-systems, name: "Dynamical systems", x: 330, y: 240, at: b, text: "The study of where things end up if you leave them alone. Some systems have two resting places, and then the interesting object is the line between them." }
+- { id: markov-chains, name: "Markov chains", x: 350, y: 70, at: r, text: "A process that remembers only where it is and not how it got there. A surprising number of real processes are close enough." }
+- { id: data-centres, name: "Data centres", x: 100, y: 520, at: r, text: "Buildings whose main products are heat and cable. A good deal of what looks like computing is decided by columns, aisles and pipes." }
+- { id: thermal-design, name: "Cooling", x: 170, y: 690, at: r, text: "A modern AI chip gives off about as much heat as a kitchen appliance from an area the size of a playing card. All of it has to go somewhere, continuously." }
+- { id: optimization, name: "Optimization", x: 420, y: 560, at: b, text: "Finding the best of many possibilities, and preferably being able to prove it. Half the skill is noticing which part of a hopeless problem is secretly an easy one." }
+- { id: ai-hardware, name: "AI hardware", x: 330, y: 420, at: l, text: "Chips that do one thing, multiply and add, an extraordinary number of times. To go faster they use shorter numbers, and shorter numbers misbehave in interesting ways.", also: [{ kind: Next, title: "The evidence behind a chip", url: "/profile/#skyworks" }] }
+- { id: computer-arithmetic, name: "Computer arithmetic", x: 545, y: 400, at: b, text: "Computers can store only some numbers, so nearly every sum is slightly wrong. The errors usually cancel. The exceptions have cost money, and in one case lives." }
+- { id: verification, name: "Finding out you are wrong", x: 600, y: 240, at: t, text: "Testing, checking and proof. The subject is less about being careful than about arranging for a mistake to produce something impossible." }
+- { id: uncertainty, name: "Uncertainty", x: 800, y: 330, at: t, text: "Saying how much you don’t know, in a form that someone else can use. It is a different skill from being right, and it can be tested separately." }
+- { id: calibration, name: "Calibration", x: 985, y: 270, at: r, text: "Whether things that are given a 70% chance happen seven times in ten. Weather forecasters are good at it. Most other people aren’t, and never find out." }
+- { id: clinical-prediction, name: "Clinical prediction", x: 1030, y: 400, at: b, text: "Estimating what will happen to a patient, by judgment or by equation. The most useful moments are often the ones when the two disagree." }
+- { id: survival-analysis, name: "Survival analysis", x: 1070, y: 150, at: t, text: "Statistics for questions that begin with how long. Its founding trick is a fair way of counting people whose story you didn’t see the end of." }
+- { id: computational-medicine, name: "Computational medicine", x: 960, y: 530, at: b, text: "Using mathematics where the evidence is indirect and somebody’s care depends on the result. A small error in a model can become a large one in a life.", also: [{ kind: Interests, title: "Where this work is heading", url: "/profile/#research" }] }
+- { id: health-data-privacy, name: "Private health data", x: 1080, y: 650, at: b, text: "Medical records are most useful when shared and most dangerous when shared. Synthetic patients are one attempt to have both, and it has to be tested like any other claim.", also: [{ kind: Research, title: "The privacy problem in synthetic patients", url: "/profile/#vector" }] }
+- { id: medical-imaging, name: "Medical imaging", x: 790, y: 610, at: b, text: "Pictures of the inside of a person, nearly all of which are calculated and not seen. It helps to know which parts were measured." }
+- { id: inverse-problems, name: "Inverse problems", x: 690, y: 510, at: t, text: "Working backwards from effects to causes. You have the shadow and want the object. There may be several objects with that shadow, and the mathematics can say which." }
+- { id: numerical-linear-algebra, name: "Numerical linear algebra", x: 590, y: 640, at: b, text: "Solving enormous systems of equations on machines that round. It sits quietly underneath scanners, search engines and neural networks." }
+- { id: anomaly-detection, name: "Anomaly detection", x: 690, y: 120, at: t, text: "Ranking things by how strange they are. It is only as good as the answer to the question, strange compared with what?", also: [{ kind: Work, title: "Which of 1,351 budgets deserves a second look", url: "/profile/#phac" }] }
+- { id: public-finance, name: "Public spending", x: 860, y: 90, at: r, text: "Governments spend through thousands of small accounts, each with its own rhythm. Knowing which rhythm is normal is most of the work of noticing when one changes.", also: [{ kind: Work, title: "Which of 1,351 budgets deserves a second look", url: "/profile/#phac" }] }
+- { id: compression, name: "Compression", x: 500, y: 130, at: t, text: "Making something smaller without losing any of it, by describing it better. A compressor is a machine for predicting what comes next." }
+- { id: search, name: "Search", x: 455, y: 285, at: r, text: "Finding a thing quickly mostly means having good reasons not to look in the other places." }
+links:
+- [queueing, cloud-reliability, "A server is a queue with a time limit. Nearly every way that one can fail slowly has a counterpart in a post office."]
+- [queueing, dynamical-systems, "Let the retries feed back into the queue, and a line of customers acquires two resting states and a border between them."]
+- [queueing, markov-chains, "The number of people in a line is the standard first example of a Markov chain, since the next change depends only on how many are there now."]
+- [markov-chains, dynamical-systems, "One describes a system by its average and the other by its odds. Near a tipping point they disagree, and the odds are the ones to believe."]
+- [cloud-reliability, dynamical-systems, "The question of whether an outage will end by itself is a question about which side of a curve the system is on."]
+- [cloud-reliability, data-centres, "The software assumes that the building will be fine. The building assumes much the same about the software."]
+- [data-centres, thermal-design, "The number of racks in a room is limited by how much heat can be carried out of it."]
+- [data-centres, optimization, "Once a few racks have been placed, the best place for all the others can be found exactly, by a method first used for moving earth."]
+- [thermal-design, optimization, "Cooling channels have a best shape for every pattern of heat, and it is almost never the uniform one."]
+- [thermal-design, ai-hardware, "The hottest square centimetre decides how fast the whole chip may run."]
+- [data-centres, ai-hardware, "The cable lengths exist because thousands of chips have to agree on a sum before any of them can go on."]
+- [ai-hardware, computer-arithmetic, "Shorter numbers make a faster chip. They also make it matter in which order the chip adds them up."]
+- [computer-arithmetic, verification, "Rounding is where two correct designs can differ, so a checker has to know exactly which answer the rules require."]
+- [computer-arithmetic, numerical-linear-algebra, "Half of the subject is arranging a calculation so that the rounding errors stay small."]
+- [verification, uncertainty, "A test that has never failed is evidence, and there is a formula for how much."]
+- [verification, anomaly-detection, "Both look for something wrong without knowing what it will be. One at least gets to choose the inputs."]
+- [verification, search, "The filter is allowed to be wrong as long as a duller piece of code checks it. The arrangement works for tests, too."]
+- [uncertainty, calibration, "Calibration is how you find out whether somebody’s uncertainty means anything."]
+- [uncertainty, anomaly-detection, "A flag is a guess that has been cut off at a line, and the line hides how sure the guess was."]
+- [uncertainty, inverse-problems, "When several objects fit the same measurements, an honest picture would show all of them."]
+- [uncertainty, compression, "Shannon measured information and uncertainty with the same number. What you could have predicted doesn’t need to be stored."]
+- [calibration, clinical-prediction, "A doctor’s percentage is useful in a calculation only after you know how it compares with what happens."]
+- [calibration, survival-analysis, "If some patients left before the end, checking a forecast takes more care than counting."]
+- [clinical-prediction, survival-analysis, "The question is rarely whether. It is how long."]
+- [clinical-prediction, computational-medicine, "A prediction becomes medicine at the moment when someone acts on it, and that is where the difficult questions start."]
+- [computational-medicine, medical-imaging, "A scan is a calculation that a surgeon may have to rely on."]
+- [computational-medicine, health-data-privacy, "Models of illness are learned from ill people, who have a say in who sees their records."]
+- [clinical-prediction, health-data-privacy, "A predictor trained on artificial patients has to be judged on real ones."]
+- [medical-imaging, inverse-problems, "A CT image is the solution of an inverse problem with a few hundred thousand unknowns."]
+- [inverse-problems, numerical-linear-algebra, "Working backwards turns small errors in the measurements into large ones in the answer. Linear algebra says by how much, and in which directions."]
+- [inverse-problems, optimization, "When the data can’t decide, you ask for the simplest object that fits, and that is an optimization problem."]
+- [optimization, numerical-linear-algebra, "Most optimizers spend nearly all of their time solving linear equations."]
+- [anomaly-detection, public-finance, "Thousands of budgets, no list of past problems, and a few people to look into them. It is a natural place to need a ranking."]
+- [compression, search, "If the compressed form keeps its structure, you can ask it questions without unpacking it."]
+- [compression, markov-chains, "Guess the next letter from the last few and you have a Markov chain. It was one of the first models of English."]
+- [cloud-reliability, search, "When something fails at night, the evidence is one line in a few hundred million."]

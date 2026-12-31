@@ -1,0 +1,9 @@
+{% assign lab = site.lab | where_exp: "x", "x.url contains include.lab" | first %}{% assign essay = site.residuals | where_exp: "x", "x.url contains include.essay" | first %}{% assign work = site.work | where: "key", include.work | first %}{% assign puzzle = site.data.problems | where: "key", include.problem | first %}<aside class="further" aria-label="Where to go from here">
+<ul>
+{% if include.lab and lab %}<li><a href="{{ lab.url }}"><span>Experiment</span> <b>{{ lab.title }}</b> {{ lab.deck }}</a></li>
+{% endif %}{% if include.essay and essay %}<li><a href="{{ essay.url }}"><span>Essay</span> <b>{{ essay.title }}</b> {{ essay.deck }}</a></li>
+{% endif %}{% if include.work and work %}<li><a href="{{ work.url }}"><span>Project</span> <b>{{ work.title }}</b> {{ work.finding }}</a></li>
+{% endif %}{% if include.problem and puzzle %}<li><a href="/problems/#{{ puzzle.key }}"><span>Problem</span> <b>{{ puzzle.title }}</b> {{ puzzle.ask | truncatewords: 22 }}</a></li>
+{% endif %}</ul>
+{% include topics.html about=include.about %}
+</aside>

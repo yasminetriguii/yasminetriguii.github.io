@@ -2,18 +2,25 @@
 layout: default
 ---
 {% include topbar.html %}
+<div class="progress" aria-hidden="true"><span></span></div>
 <main id="main" class="case essay">
 <article>
   <header class="case-head">
     <p class="series"><a href="/residuals/">Residuals</a></p>
     <h1>{{ page.title }}</h1>
     <p class="standfirst">{{ page.deck }}</p>
-    {% assign words = content | strip_html | number_of_words %}<p class="byline">{{ page.date | date: "%-d %B %Y" }}. {{ page.topics }}. {{ words | divided_by: 220 | round }} minutes.{% if page.project %}{% assign p = site.work | where: "key", page.project | first %}<span><a href="{{ p.url }}">The project behind it</a> <a href="{{ p.repo }}">Code and data</a></span>{% endif %}</p>
+    {% assign words = content | strip_html | number_of_words %}<p class="byline">Yasmine Trigui. {{ page.date | date: "%-d %B %Y" }}{% if page.revised %}, revised {{ page.revised | date: "%-d %B" }}{% endif %}. {{ page.topics }}. {{ words | divided_by: 220 | round }} minutes.{% if page.project %}{% assign p = site.work | where: "key", page.project | first %}<span><a href="{{ p.url }}">The project behind it</a> <a href="{{ p.repo }}">Code and data</a></span>{% endif %}</p>
+    {% include tools.html %}
   </header>
   <div class="prose">
 {{ content | remove: ' role="doc-noteref"' | remove: ' role="doc-endnote"' }}
   </div>
 </article>
+<section class="after-essay" aria-labelledby="af-h">
+  <h2 id="af-h">If you want to go further</h2>
+  {% include further.html lab=page.lab essay=page.related problem=page.problem about=page.about %}
+  <p class="follow">New essays are announced by <a href="/residuals/feed.xml">RSS</a>. There is no mailing list and nothing here tracks you.</p>
+</section>
 {% assign items = site.residuals | sort: "order" %}{% assign next = items[page.order] | default: items[0] %}<p class="next"><a href="{{ next.url }}"><span>Next in Residuals</span> <b>{{ next.title }}</b> {{ next.deck }}</a></p>
 </main>
 {% include contact.html %}

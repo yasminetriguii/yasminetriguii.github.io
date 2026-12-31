@@ -1,0 +1,122 @@
+# The problem of the week. The page picks one from the ISO week number, so the list works like a carousel and needs no upkeep.
+# Add a problem anywhere in the list. answer is a number; near is how far off still counts.
+- key: proofreaders
+  title: "The mistakes nobody found"
+  topic: verification
+  ask: "Two people proofread the same manuscript without speaking to each other. The first finds 20 mistakes and the second finds 15. Ten of them are the same mistakes. About how many are there altogether, including the ones neither of them found?"
+  answer: 30
+  near: 0.5
+  unit: mistakes
+  hint: "How good is the first reader? The second one has just given them a test."
+  solution: "The second reader found 15 mistakes, and the first had caught 10 of those, so the first reader seems to catch about two thirds of whatever is there. They caught 20. If 20 is two thirds, there are about 30 altogether, and 5 are still in the manuscript."
+  more: "George Pólya published this in 1976 as “Probabilities in proofreading”. Ecologists had been using the same sum to count fish."
+- key: middle-rack
+  title: "Where to put the switch"
+  topic: optimization
+  ask: "Five racks stand along one wall, at 1, 2, 6, 9 and 20 metres from the door. Each needs its own cable to a network switch, which can go anywhere along the wall. How many metres from the door should the switch stand to use the least cable?"
+  answer: 6
+  near: 0.01
+  unit: metres
+  hint: "Put it somewhere, then move it one metre to the right. Which cables get longer?"
+  solution: "At 6 metres. Take one step right from there and three cables get longer while two get shorter. Step left and it is again three against two. The best place is the middle rack, the median, and not the average, which is 7.6."
+  more: "The odd part is that the last rack could be 20 metres away or 2,000 and the switch would stay where it is."
+- key: spare-capacity
+  title: "How many second chances"
+  topic: queueing
+  ask: "A service can answer 100 requests a second and normally receives 70. When a request is slow, its client may send it again. On average, how many extra attempts per request can there be before the service has no hope of keeping up?"
+  answer: 0.4286
+  near: 0.01
+  unit: extra attempts
+  hint: "What is the largest number of attempts it can answer each second? How many of those are left over for repeats?"
+  solution: "There is room for 30 repeats a second, shared among 70 requests, so 30/70, or about 0.43 each. In general it is 1/ρ − 1, where ρ is the load."
+  more: "Many clients are set to retry three times, which is seven times that. It does no harm at all until the day everything is slow."
+- key: enough-tests
+  title: "Enough nothing"
+  topic: uncertainty
+  ask: "You want to be 95% sure that a program fails less than once in 1,000 runs. How many runs in a row must it complete without failing?"
+  answer: 2995
+  near: 6
+  unit: runs
+  hint: "If it really failed once in 1,000 runs, how likely would a clean streak of n runs be?"
+  solution: "A program that fails once in 1,000 has a chance of 0.999 to the power n of surviving n runs. That drops below 5% at n = 2,995. The shortcut is three divided by the rate, which gives 3,000."
+  more: "To be sure about one in a million you would need three million."
+- key: first-missing-number
+  title: "The first number that isn't there"
+  topic: computer-arithmetic
+  ask: "A chip stores numbers with eight significant binary digits. It can hold 1, 2, 3 and so on exactly, up to a point. What is the smallest positive whole number that it can't hold?"
+  answer: 257
+  near: 0
+  unit: ""
+  hint: "Eight binary digits can write every whole number up to 255. What about 256?"
+  solution: "Everything up to 255 fits in eight digits. 256 is a 1 followed by eight zeros, and only the 1 has to be stored, so that fits too. 257 is 100000001, which needs nine. It is rounded to 256."
+  more: "In ordinary double precision the first missing whole number is 9,007,199,254,740,993, which is why large identifiers in web applications sometimes come back wrong by one."
+- key: five-per-cent
+  title: "A very good detector"
+  topic: anomaly-detection
+  ask: "One record in every hundred has something wrong with it. A detector catches 90% of those, and wrongly flags 5% of the good ones. It has just flagged a record. What is the chance, in per cent, that something is wrong with it?"
+  answer: 15.4
+  near: 0.5
+  unit: per cent
+  hint: "Imagine 10,000 records and count both kinds of flag."
+  solution: "Of 10,000 records, 100 are bad and 90 of them are flagged. Of the 9,900 good ones, 495 are flagged too. So 90 of the 585 flags are right, which is about 15%."
+  more: "Improving the detector from 90% to 100% raises this to about 17%. Cutting false flags from 5% to 1% raises it to 48%."
+- key: false-alarms
+  title: "Knocking on the wrong door"
+  topic: search
+  ask: "An archive is split into 1,000 blocks. Each keeps an eight-bit fingerprint of every word in it, so that a word which isn't there still matches by accident once in 256 times. You search for a word that isn't in the archive at all. How many blocks will be opened for nothing, on average?"
+  answer: 3.9
+  near: 0.11
+  unit: blocks
+  hint: "Each block makes its mistake independently."
+  solution: "1,000 divided by 256, which is about 3.9. The other 996 are ruled out without being touched."
+  more: "Every extra bit halves it. Sixteen bits would open one block by mistake in about every 66 searches."
+- key: hexagon
+  title: "Scanning a hexagon"
+  topic: inverse-problems
+  ask: "A scanner can see an edge only if one of its rays runs along that edge. You want to see all six sides of a regular hexagonal plate, and you may choose where to start. How many degrees must the scanner turn through, at the least?"
+  answer: 120
+  near: 0.5
+  unit: degrees
+  hint: "Opposite sides are parallel. How many different directions are there?"
+  solution: "The sides point in three directions, 60 degrees apart, and after 180 degrees the directions repeat. Starting exactly on one of them, you reach the third after 120 degrees."
+  more: "For a square it is 90. For a circle, whose edge points every way there is, you need the whole 180."
+- key: two-examiners
+  title: "Both of them right"
+  topic: clinical-prediction
+  ask: "Two forecasters answer the same 100 questions, and each gets exactly 80 right. What is the smallest number that both of them could have got right?"
+  answer: 60
+  near: 0
+  unit: questions
+  hint: "Make their mistakes overlap as little as possible."
+  solution: "Each makes 20 mistakes. If no question defeats both, the mistakes cover 40 questions and the other 60 were right on both papers. If they make the same 20 mistakes, the answer is 80. Their scores can't tell you which."
+  more: "In the first case, somebody who always knew which of the two to believe would score 100."
+- key: birthdays
+  title: "A party of fingerprints"
+  topic: compression
+  ask: "A program gives every file a fingerprint chosen at random from 256 possibilities. How many files does it take before it is more likely than not that two of them share a fingerprint?"
+  answer: 20
+  near: 0
+  unit: files
+  hint: "Count pairs of files, not files."
+  solution: "Twenty. With 20 files there are 190 pairs, each with a 1 in 256 chance of matching. The exact chance of at least one match passes 50% there, at 53%."
+  more: "A good rule is 1.2 times the square root of the number of possibilities. With 365 birthdays it gives 23."
+- key: little
+  title: "Counting heads in a bakery"
+  topic: queueing
+  ask: "A bakery serves 30 customers an hour. Whenever you look through the window there are, on average, 5 people inside. How many minutes does the average customer spend there?"
+  answer: 10
+  near: 0.1
+  unit: minutes
+  hint: "Imagine that everybody stays for exactly the same time. How many arrive while one is inside?"
+  solution: "Ten. If each stayed 10 minutes, then 5 more would arrive in that time and 5 would always be inside. The surprise is that it stays true when some people buy a roll and others order a wedding cake."
+  more: "It is called Little’s law, and there is [a note about it](/notes/five-people-in-a-bakery/)."
+- key: vancouver
+  title: "Losing an index"
+  topic: computer-arithmetic
+  ask: "A stock index is recalculated 3,000 times a day. Each time, the digits after the third decimal place are cut off, which loses 0.00045 points on average. After how many trading days has the index lost 100 points?"
+  answer: 74
+  near: 1
+  unit: days
+  hint: "How much goes missing in one day?"
+  solution: "1.35 points a day, so 100 points in about 74 days. This happened in Vancouver, where it went on for nearly two years."
+  more: "Rounding to the nearest instead would have lost nothing on average. [The essay](/residuals/the-sum-that-stopped/) starts from there."
